@@ -1,0 +1,34 @@
+# Environment & Secrets
+.env
+*.env
+.venv/
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Project Storage & Local DB
+backend/data/db/*.db
+backend/data/chroma/
+backend/data/tiktok_session/
+storage/downloads/*
+storage/products/*
+storage/raw_generations/*
+storage/final_packages/*
+!storage/**/.gitkeep
+!backend/data/**/.gitkeep
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.env.local
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
+
