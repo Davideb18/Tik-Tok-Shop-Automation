@@ -106,3 +106,4 @@ PYTHONPATH=. pytest backend/tests/ -v
 ## 📄 Licenza
 
 Distribuito sotto licenza MIT.
+
