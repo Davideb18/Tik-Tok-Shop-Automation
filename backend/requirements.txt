@@ -10,7 +10,11 @@ python-dotenv>=1.0.1
 pillow>=10.2.0
 pytest>=8.0.0
 pytest-asyncio>=0.23.0
+aiofiles>=23.2.1
 python-multipart>=0.0.20
 playwright>=1.40.0
 beautifulsoup4>=4.12.0
-
+imageio-ffmpeg>=0.5.1
+yt-dlp>=2025.1.0
+edge-tts>=7.0.0
+pypdf>=4.0.0

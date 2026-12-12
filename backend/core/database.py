@@ -232,7 +232,7 @@ def save_competitor_analysis(analysis_data: Dict[str, Any]) -> str:
 
     with get_db_connection() as conn:
         conn.execute("""
-            INSERT INTO competitor_analyses (
+            INSERT OR REPLACE INTO competitor_analyses (
                 id, product_id, source_url, media_type, slide_or_scene_count,
                 hook_type, hook_text, visual_setting, estimated_creator_demographic,
                 conversion_triggers, full_gemini_analysis_json
@@ -251,6 +251,20 @@ def save_competitor_analysis(analysis_data: Dict[str, Any]) -> str:
             full_report_json
         ))
     return analysis_id
+
+
+def get_competitor_analyses(product_id: str) -> List[Dict[str, Any]]:
+    """Retrieve all competitor reverse-engineering analyses for a product."""
+    with get_db_connection() as conn:
+        cursor = conn.execute(
+            "SELECT * FROM competitor_analyses WHERE product_id = ? ORDER BY created_at DESC",
+            (product_id,)
+        )
+        rows = cursor.fetchall()
+        for r in rows:
+            r["conversion_triggers"] = json.loads(r["conversion_triggers"] or "[]")
+            r["full_gemini_analysis_json"] = json.loads(r["full_gemini_analysis_json"] or "{}")
+        return rows
 
 
 def save_campaign(campaign_data: Dict[str, Any]) -> str:
@@ -299,12 +313,68 @@ def update_campaign_status(campaign_id: str, status: str, public_url: Optional[s
             )
 
 
+def get_campaign(campaign_id: str) -> Optional[Dict[str, Any]]:
+    """Retrieve a single campaign with deserialized JSON blueprints."""
+    with get_db_connection() as conn:
+        cursor = conn.execute("SELECT * FROM campaigns WHERE id = ?", (campaign_id,))
+        row = cursor.fetchone()
+        if not row:
+            return None
+        row["slide_or_scene_blueprint_json"] = json.loads(row["slide_or_scene_blueprint_json"] or "{}")
+        row["generation_prompts_json"] = json.loads(row["generation_prompts_json"] or "{}")
+        return row
+
+
+def list_campaigns(
+    product_id: Optional[str] = None,
+    status: Optional[str] = None,
+    limit: int = 50
+) -> List[Dict[str, Any]]:
+    """List campaigns filtered optionally by product_id and/or status."""
+    with get_db_connection() as conn:
+        if product_id and status:
+            cursor = conn.execute(
+                "SELECT * FROM campaigns WHERE product_id = ? AND status = ? ORDER BY created_at DESC LIMIT ?",
+                (product_id, status, limit)
+            )
+        elif product_id:
+            cursor = conn.execute(
+                "SELECT * FROM campaigns WHERE product_id = ? ORDER BY created_at DESC LIMIT ?",
+                (product_id, limit)
+            )
+        elif status:
+            cursor = conn.execute(
+                "SELECT * FROM campaigns WHERE status = ? ORDER BY created_at DESC LIMIT ?",
+                (status, limit)
+            )
+        else:
+            cursor = conn.execute(
+                "SELECT * FROM campaigns ORDER BY created_at DESC LIMIT ?",
+                (limit,)
+            )
+        rows = cursor.fetchall()
+        for r in rows:
+            r["slide_or_scene_blueprint_json"] = json.loads(r["slide_or_scene_blueprint_json"] or "{}")
+            r["generation_prompts_json"] = json.loads(r["generation_prompts_json"] or "{}")
+        return rows
+
+
+def get_performance_history(campaign_id: str) -> List[Dict[str, Any]]:
+    """Retrieve chronological performance logs for a campaign."""
+    with get_db_connection() as conn:
+        cursor = conn.execute(
+            "SELECT * FROM performance_logs WHERE campaign_id = ? ORDER BY logged_at ASC",
+            (campaign_id,)
+        )
+        return cursor.fetchall()
+
+
 def save_campaign_asset(asset_data: Dict[str, Any]) -> str:
     """Record an asset generated for a campaign."""
     asset_id = asset_data.get("id") or str(uuid.uuid4())
     with get_db_connection() as conn:
         conn.execute("""
-            INSERT INTO campaign_assets (
+            INSERT OR REPLACE INTO campaign_assets (
                 id, campaign_id, asset_type, file_path, sequence_order, qa_score
             ) VALUES (?, ?, ?, ?, ?, ?)
         """, (

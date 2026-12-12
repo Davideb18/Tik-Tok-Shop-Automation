@@ -55,6 +55,9 @@ storage/raw_generations/*
 storage/final_packages/*
 !storage/final_packages/.gitkeep
 
+storage/app_clips/*
+storage/drop_zone/*
+
 # ==============================================================================
 # FRONTEND / NODE
 # ==============================================================================
