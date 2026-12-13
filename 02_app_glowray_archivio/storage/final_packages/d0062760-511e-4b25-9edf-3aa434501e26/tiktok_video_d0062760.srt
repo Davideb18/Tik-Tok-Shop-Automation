@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+POV: quest'estate niente scottature, solo dorato
+
+2
+00:00:04,000 --> 00:00:08,600
+legge l'UV live e divide i minuti fronte/schiena
+
+3
+00:00:08,600 --> 00:00:13,100
+e ti avvisa a voce quando girarti (GlowRay)

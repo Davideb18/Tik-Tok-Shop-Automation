@@ -1,0 +1,42 @@
+{
+  "campaign_id": "d4ad8d51-57b7-4f7e-880e-230ab8e2243e",
+  "creative_archetype": "MYTH_BUSTING_STORYTIME",
+  "instructions": "Opzionale 0€ con il tuo Google AI Pro: incolla uno di questi prompt su gemini.google.com (Nano Banana) o labs.google/flow (Veo), poi trascina il file nella Drop-Zone.",
+  "scenes": [
+    {
+      "scene": 1,
+      "headline": "la felpa pesante da 10/10 trovata per caso sul TikTok Shop",
+      "image_prompt_nano_banana": "Candid iPhone 15 mirror selfie in bright Italian bedroom wearing the exact garment from reference image",
+      "video_prompt_google_flow": "Candid iPhone 15 mirror selfie in bright Italian bedroom wearing the exact garment from reference image",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/products/test_shop_ref.jpg"
+    },
+    {
+      "scene": 2,
+      "headline": "cade dritta sui fianchi senza fare l'effetto sacco",
+      "image_prompt_nano_banana": "Casual hallway mirror photo shot on iPhone wearing the exact garment from reference image, relaxed fit",
+      "video_prompt_google_flow": "Casual hallway mirror photo shot on iPhone wearing the exact garment from reference image, relaxed fit",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/products/test_shop_ref.jpg"
+    },
+    {
+      "scene": 3,
+      "headline": "interno felpato pesante (zero effetto lucido sintetico)",
+      "image_prompt_nano_banana": "Close-up natural daylight iPhone photo of the exact garment from reference image on wooden bed/hanger",
+      "video_prompt_google_flow": "Close-up natural daylight iPhone photo of the exact garment from reference image on wooden bed/hanger",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/products/test_shop_ref.jpg"
+    },
+    {
+      "scene": 4,
+      "headline": "lavata 3 volte ed è rimasta identica, prendi la tua taglia abituale",
+      "image_prompt_nano_banana": "Gym locker room mirror selfie shot on iPhone wearing the exact garment from reference image",
+      "video_prompt_google_flow": "Gym locker room mirror selfie shot on iPhone wearing the exact garment from reference image",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/products/test_shop_ref.jpg"
+    },
+    {
+      "scene": 5,
+      "headline": "è taggata nel carrello arancione qui sotto finché ci sono le taglie",
+      "image_prompt_nano_banana": "Clean natural daylight mirror shot wearing the exact garment from reference image",
+      "video_prompt_google_flow": "Clean natural daylight mirror shot wearing the exact garment from reference image",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/products/test_shop_ref.jpg"
+    }
+  ]
+}

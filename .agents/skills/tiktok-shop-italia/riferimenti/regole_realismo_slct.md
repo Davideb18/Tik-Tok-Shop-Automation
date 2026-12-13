@@ -19,6 +19,6 @@ Ogni prompt visivo deve seguire esattamente questi 4 blocchi:
    - **VIETATO**: aprire tappi a vite, spalmare creme sul viso, usare pennelli trucco sugli occhi, aprire cerniere, cambiare 3 azioni complesse nella stessa clip.
 
 ## 3. Strategia Video 8-12 Secondi Senza Artefatti
-- **Passo A**: genera prima il fotogramma iniziale 9:16 con **Nano Banana 3** allegando `[Foto Avatar Sofia]` + `[Foto Prodotto Ritagliata]`.
+- **Passo A**: genera prima il fotogramma iniziale 9:16 con **Nano Banana 3** allegando `[Foto Prodotto Ritagliata]` (più la foto avatar reale dell'utente solo se configurata in `01_tiktok_shop/dati/profilo_avatar.json`).
 - **Passo B**: verifica in 3 secondi che mani e confezione siano fedeli.
 - **Passo C**: passa quel fotogramma a **Google Flow Veo** (*Frames to Video*) chiedendo **8-10 secondi** con **un solo micro-movimento continuo** (oppure 2 clip semplici da 4-5s unite in sequenza direttamente nell'app TikTok insieme a 1 foto reale ravvicinata del prodotto).

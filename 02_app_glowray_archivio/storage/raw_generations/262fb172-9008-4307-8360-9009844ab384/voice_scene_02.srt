@@ -1,0 +1,19 @@
+1
+00:00:00,040 --> 00:00:02,598
+Prima di mettermi al
+
+2
+00:00:02,598 --> 00:00:05,938
+sole apro GlowRay, legge
+
+3
+00:00:05,938 --> 00:00:08,345
+l'UV qui in spiaggia
+
+4
+00:00:08,345 --> 00:00:09,850
+e mi dice i
+
+5
+00:00:09,850 --> 00:00:13,340
+minuti precisi per lato.

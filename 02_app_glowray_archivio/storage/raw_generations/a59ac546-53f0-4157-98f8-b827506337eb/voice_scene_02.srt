@@ -1,0 +1,7 @@
+1
+00:00:00,040 --> 00:00:03,564
+legge l'UV live e
+
+2
+00:00:03,564 --> 00:00:10,360
+divide i minuti fronte/schiena

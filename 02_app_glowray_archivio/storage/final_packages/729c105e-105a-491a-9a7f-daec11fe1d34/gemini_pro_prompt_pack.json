@@ -1,0 +1,28 @@
+{
+  "campaign_id": "729c105e-105a-491a-9a7f-daec11fe1d34",
+  "creative_archetype": "POV_RELATABLE_PROBLEM_TO_DEMO",
+  "instructions": "Opzionale 0€ con il tuo Google AI Pro: incolla uno di questi prompt su gemini.google.com (Nano Banana) o labs.google/flow (Veo), poi trascina il file nella Drop-Zone.",
+  "scenes": [
+    {
+      "scene": 1,
+      "headline": "POV: quest'estate niente scottature, solo dorato",
+      "image_prompt_nano_banana": "Raw iPhone summer beach sunbathing POV golden skin sunlight",
+      "video_prompt_google_flow": "Gentle handheld summer beach POV movement",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_real_beach_hook.jpg"
+    },
+    {
+      "scene": 2,
+      "headline": "legge l'UV live e divide i minuti fronte/schiena",
+      "image_prompt_nano_banana": "iPhone showing Sun Coach UV 8 screen outdoors",
+      "video_prompt_google_flow": "Smooth app interaction starting tanning session",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_sun_coach.jpg"
+    },
+    {
+      "scene": 3,
+      "headline": "e ti avvisa a voce quando girarti (GlowRay)",
+      "image_prompt_nano_banana": "iPhone showing yellow Back Side 1 flip timer ring",
+      "video_prompt_google_flow": "Active timer ticking down on screen",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_timer_flip.jpg"
+    }
+  ]
+}

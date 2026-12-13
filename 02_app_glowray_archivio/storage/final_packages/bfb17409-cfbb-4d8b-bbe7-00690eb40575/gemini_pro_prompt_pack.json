@@ -1,0 +1,28 @@
+{
+  "campaign_id": "bfb17409-cfbb-4d8b-bbe7-00690eb40575",
+  "creative_archetype": "SOCIAL_COMPETITION_FOMO",
+  "instructions": "Opzionale 0€ con il tuo Google AI Pro: incolla uno di questi prompt su gemini.google.com (Nano Banana) o labs.google/flow (Veo), poi trascina il file nella Drop-Zone.",
+  "scenes": [
+    {
+      "scene": 1,
+      "headline": "volevo stare all'ombra oggi...",
+      "image_prompt_nano_banana": "Candid vertical iPhone shot of a young woman sunbathing on beach towel with sunglasses",
+      "video_prompt_google_flow": "Subtle handheld iPhone movement as she looks into the lens under summer sun",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_real_beach_hook.jpg"
+    },
+    {
+      "scene": 2,
+      "headline": "...ma devo battere le mie amiche nella classifica abbronzatura",
+      "image_prompt_nano_banana": "Close-up iPhone held in hand outdoors showing the SunTan Map with friends pins at the beach",
+      "video_prompt_google_flow": "Thumb scrolling through friends tanning sessions on the map",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_suntan_map.jpg"
+    },
+    {
+      "scene": 3,
+      "headline": "ti calcola i cicli perfetti senza bruciarti (GlowRay su App Store)",
+      "image_prompt_nano_banana": "Hand holding iPhone showing Sun Coach UV 8 personalized tanning plan",
+      "video_prompt_google_flow": "Tapping Start Session on the phone screen",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_sun_coach.jpg"
+    }
+  ]
+}

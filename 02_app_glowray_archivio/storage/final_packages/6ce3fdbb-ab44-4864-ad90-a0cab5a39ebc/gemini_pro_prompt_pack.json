@@ -1,0 +1,42 @@
+{
+  "campaign_id": "6ce3fdbb-ab44-4864-ad90-a0cab5a39ebc",
+  "creative_archetype": "POV_RELATABLE_PROBLEM_TO_DEMO",
+  "instructions": "Opzionale 0€ con il tuo Google AI Pro: incolla uno di questi prompt su gemini.google.com (Nano Banana) o labs.google/flow (Veo), poi trascina il file nella Drop-Zone.",
+  "scenes": [
+    {
+      "scene": 1,
+      "headline": "il motivo per cui torni dal mare rossa invece che abbronzata",
+      "image_prompt_nano_banana": "Raw candid iPhone photo of tanned young woman on beach towel, golden summer sunlight, sunglasses",
+      "video_prompt_google_flow": "Raw candid iPhone photo of tanned young woman on beach towel, golden summer sunlight, sunglasses",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_real_beach_hook.jpg"
+    },
+    {
+      "scene": 2,
+      "headline": "andare a caso con gli orari quando l'UV è a 8 ti brucia in 18 minuti",
+      "image_prompt_nano_banana": "Woman's hand holding iPhone at the beach displaying the exact Sun Coach UV 8 screen from reference",
+      "video_prompt_google_flow": "Woman's hand holding iPhone at the beach displaying the exact Sun Coach UV 8 screen from reference",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_sun_coach.jpg"
+    },
+    {
+      "scene": 3,
+      "headline": "da quando uso il timer che suona per girarmi prendo il doppio del colore",
+      "image_prompt_nano_banana": "Close-up iPhone resting on beach towel next to sunscreen showing the exact Back Side 1 timer screen",
+      "video_prompt_google_flow": "Close-up iPhone resting on beach towel next to sunscreen showing the exact Back Side 1 timer screen",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_timer_flip.jpg"
+    },
+    {
+      "scene": 4,
+      "headline": "e puoi pure sfidare le tue amiche sulla mappa estiva",
+      "image_prompt_nano_banana": "Hand holding iPhone outdoors showing the exact SunTan Map screen with friend pins",
+      "video_prompt_google_flow": "Hand holding iPhone outdoors showing the exact SunTan Map screen with friend pins",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_suntan_map.jpg"
+    },
+    {
+      "scene": 5,
+      "headline": "l'app si chiama GlowRay sull'App Store",
+      "image_prompt_nano_banana": "Hand holding iPhone in golden hour beach light showing the GlowRay ranking screen",
+      "video_prompt_google_flow": "Hand holding iPhone in golden hour beach light showing the GlowRay ranking screen",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_community.jpg"
+    }
+  ]
+}

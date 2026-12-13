@@ -1,0 +1,28 @@
+{
+  "campaign_id": "d4974c7a-c358-4403-8eea-a1e5ee1a9156",
+  "creative_archetype": "UGC_SELFIE_HANDHELD_APP",
+  "instructions": "Opzionale 0€ con il tuo Google AI Pro: incolla uno di questi prompt su gemini.google.com (Nano Banana) o labs.google/flow (Veo), poi trascina il file nella Drop-Zone.",
+  "scenes": [
+    {
+      "scene": 1,
+      "headline": "pov: hai smesso di tornare dal mare color aragosta",
+      "image_prompt_nano_banana": "Raw candid iPhone 15 front-camera shot of a naturally tanned 22-year-old Italian woman lying on a striped beach towel under bright summer sun, lowering sunglasses slightly, wet beach hair, real skin freckles and pores, authentic summer vibe",
+      "video_prompt_google_flow": "Handheld iPhone selfie video: she lowers her sunglasses slightly, smiles naturally and speaks casually to the camera while sunlit waves shimmer softly behind her",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_real_beach_hook.jpg"
+    },
+    {
+      "scene": 2,
+      "headline": "imposto fototipo e UV e mi crea il piano perfetto",
+      "image_prompt_nano_banana": "Candid over-the-shoulder / selfie perspective at the beach: a young tanned woman's natural right hand holds an iPhone showing the exact Sun Coach UV timer screen from the reference image, her thumb about to tap Start Session, sunlit beach towel in soft background",
+      "video_prompt_google_flow": "Natural handheld camera movement: her thumb taps the Start Session button on the iPhone screen while holding the phone steady in bright beach sunlight",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_sun_coach.jpg"
+    },
+    {
+      "scene": 3,
+      "headline": "e suona da sola appena è il momento di girarti",
+      "image_prompt_nano_banana": "Close-up raw iPhone photo on a sunlit beach towel next to sunglasses: a woman's hand picks up her iPhone displaying the exact yellow countdown timer Back Side 1 screen from the reference image, warm golden afternoon sunlight",
+      "video_prompt_google_flow": "She picks up the iPhone from the beach towel as the timer screen glows, smiling at the notification; authentic handheld iPhone footage",
+      "reference_image": "/Users/davide/Desktop/Personal_project/Tik Tok Shop Automation/storage/app_clips/glowray/ui_reference_frames/glowray_ui_timer_flip.jpg"
+    }
+  ]
+}

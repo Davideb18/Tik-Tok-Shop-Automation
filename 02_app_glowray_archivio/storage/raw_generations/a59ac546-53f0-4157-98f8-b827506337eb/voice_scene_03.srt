@@ -1,0 +1,7 @@
+1
+00:00:00,040 --> 00:00:03,537
+e ti avvisa a
+
+2
+00:00:03,537 --> 00:00:10,530
+voce quando girarti (GlowRay)
