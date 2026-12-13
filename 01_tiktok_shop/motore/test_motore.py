@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 from datetime import date
+import io
 import json
 from pathlib import Path
 import shutil
@@ -12,6 +13,7 @@ import tempfile
 import threading
 import unittest
 from unittest.mock import patch
+import zipfile
 
 from motore.catalogo_prodotti import (
     CARTELLA_PRODOTTI_MEDIA,
@@ -23,8 +25,11 @@ from motore.catalogo_prodotti import (
     ottieni_classifica_prodotti,
 )
 from motore.consegna_e_risultati import (
+    crea_zip_slide_pronte,
     importa_screenshot_statistiche,
+    invia_diretto_in_bozze_tiktok,
     salva_slide_pronte_1080x1920,
+    salva_video_prodotto,
 )
 from motore.gemini_api import CARTELLA_PACCHETTI, config, contesto_ssl
 from motore.generatore import genera_piano_studio, sanifica_prompt_visivo
@@ -312,6 +317,11 @@ class TestTikTokShopStudioV2(unittest.TestCase):
         self.assertIn("--primary: #0284c7", html)
         self.assertIn("--bg: #f2f7fc", html)
         self.assertNotIn("Zero Dati Finti", html)
+        self.assertIn("BORDO_NERO_TIKTOK", html)
+        self.assertIn("scaricaZipSlidePronte", html)
+        self.assertIn("sincronizzaSlideCanvas", html)
+        self.assertIn("mandaInBozzeTikTok", html)
+        self.assertNotIn("id=\"tab4\"", html)
 
         c_st, body_st = chiama_http(b"GET /api/stato HTTP/1.0\r\nHost: localhost\r\n\r\n")
         self.assertEqual(c_st, 200)
@@ -324,6 +334,168 @@ class TestTikTokShopStudioV2(unittest.TestCase):
         ctx = contesto_ssl()
         if Path("/etc/ssl/cert.pem").exists():
             self.assertGreater(len(ctx.get_ca_certs()), 50)
+
+    def test_09_ricerca_mercato_usa_chiamata_standard_free_tier_senza_grounding_429(self) -> None:
+        from motore.catalogo_prodotti import cerca_opportunita_mercato_italia
+
+        finta_ris = {
+            "opportunita": [
+                {
+                    "nome_prodotto": "Portagioie da Viaggio Compatto in Velluto",
+                    "categoria": "Moda & Regali",
+                    "fascia_prezzo_reale_eur": 14.90,
+                    "perché_vende_ora_in_italia": "Regalo economico e compatto perfetto per viaggi natalizi.",
+                    "parole_ricerca_marketplace": "portagioie viaggio velluto",
+                    "variante_singola_bloccata_en": "a compact pastel cream velvet travel jewelry box with zipper",
+                }
+            ]
+        }
+        with patch("motore.catalogo_prodotti._raccogli_segnali_web_italia_gratis", return_value=(["Idee regalo Natale"], [])) as _, patch(
+            "motore.catalogo_prodotti.chiama_gemini_json",
+            return_value=(finta_ris, {"modello_usato": "gemini-3.5-flash-lite", "durata_sec": 1.2}),
+        ) as mock_gem:
+            out = cerca_opportunita_mercato_italia(quanti=1, aggiungi_al_catalogo=True)
+            self.assertEqual(len(out["trovati"]), 1)
+            self._prod_creati.append(out["trovati"][0]["id_prodotto"])
+            # Verifica che usa_ricerca_google sia False per non attivare HTTP 429 sul piano gratuito
+            self.assertFalse(mock_gem.call_args.kwargs.get("usa_ricerca_google", True))
+
+    def test_10_anti_cliche_ai_e_realismo_telefono(self) -> None:
+        sporco = (
+            "Subject: pink hand warmer next to fairy lights, an open notebook with handwritten notes, "
+            "a potted succulent and a steaming mug. Lighting: golden hour. Camera: shallow depth of field, creamy bokeh."
+        )
+        pulito = sanifica_prompt_visivo(sporco).lower()
+        for vietato in ("fairy lights", "open notebook", "handwritten", "potted succulent", "steaming mug", "shallow depth of field", "creamy bokeh", "golden hour"):
+            self.assertNotIn(vietato, pulito)
+        self.assertIn("deep f/2.4 wide smartphone focus", pulito)
+
+    def test_11_archivio_zip_slide_pronte_e_download_http(self) -> None:
+        img = self._crea_jpeg_temp()
+        try:
+            with patch(
+                "motore.catalogo_prodotti.chiama_gemini_json",
+                return_value=({"nome_prodotto": "Scaldamani Rosa", "prezzo_visibile_eur": 12.90, "commissione_eur": 2.10}, {}),
+            ):
+                prod = aggiungi_prodotto_multifoto([img])
+                self._prod_creati.append(prod["id_prodotto"])
+
+            b64_img = "data:image/jpeg;base64," + base64.b64encode(img.read_bytes()).decode("ascii")
+            salva_slide_pronte_1080x1920(prod["id_prodotto"], [b64_img, b64_img, b64_img, b64_img])
+            b64_vid = "data:video/mp4;base64," + base64.b64encode(b"\x00\x00\x00\x18ftypmp42fakevideo").decode("ascii")
+            salva_video_prodotto(prod["id_prodotto"], b64_vid, "clip.mp4")
+
+            dati_zip = crea_zip_slide_pronte(prod["id_prodotto"])
+            with zipfile.ZipFile(io.BytesIO(dati_zip), "r") as zf:
+                nomi = zf.namelist()
+                self.assertEqual(len([n for n in nomi if n.endswith("_1080x1920.jpg")]), 4)
+                self.assertIn("descrizione_tiktok.txt", nomi)
+                self.assertEqual(len([n for n in nomi if n.endswith(".mp4")]), 1)
+
+            # Verifica endpoint HTTP /api/studio/scarica-zip binario
+            c_s, s_s = socket.socketpair()
+            try:
+                srv = type("Srv", (), {"server_name": "localhost", "server_port": 8080})()
+                th = threading.Thread(
+                    target=lambda: (GestorePannello(s_s, ("127.0.0.1", 0), srv), s_s.close()),
+                    daemon=True,
+                )
+                th.start()
+                req = f"GET /api/studio/scarica-zip?id_prodotto={prod['id_prodotto']} HTTP/1.0\r\nHost: localhost\r\n\r\n".encode("ascii")
+                c_s.sendall(req)
+                c_s.shutdown(socket.SHUT_WR)
+                raw_resp = b""
+                while True:
+                    chunk = c_s.recv(65536)
+                    if not chunk:
+                        break
+                    raw_resp += chunk
+                th.join(timeout=3)
+                head, _, body_bytes = raw_resp.partition(b"\r\n\r\n")
+                self.assertIn(b"200", head.splitlines()[0])
+                self.assertIn(b"application/zip", head.lower())
+                with zipfile.ZipFile(io.BytesIO(body_bytes), "r") as zf_http:
+                    self.assertIn("descrizione_tiktok.txt", zf_http.namelist())
+            finally:
+                c_s.close()
+        finally:
+            img.unlink(missing_ok=True)
+
+    def test_12_invio_diretto_bozze_tiktok_postiz_e_api_ufficiale(self) -> None:
+        img = self._crea_jpeg_temp()
+        try:
+            with patch(
+                "motore.catalogo_prodotti.chiama_gemini_json",
+                return_value=({"nome_prodotto": "Specchio LED", "prezzo_visibile_eur": 19.90, "commissione_eur": 3.20}, {}),
+            ):
+                prod = aggiungi_prodotto_multifoto([img])
+                self._prod_creati.append(prod["id_prodotto"])
+
+            b64_img = "data:image/jpeg;base64," + base64.b64encode(img.read_bytes()).decode("ascii")
+            salva_slide_pronte_1080x1920(prod["id_prodotto"], [b64_img, b64_img])
+            b64_vid = "data:video/mp4;base64," + base64.b64encode(b"\x00\x00\x00\x18ftypmp42fakevideo").decode("ascii")
+            salva_video_prodotto(prod["id_prodotto"], b64_vid, "video.mp4")
+
+            chiamate_postiz = []
+
+            class _RespMock:
+                def __init__(self, payload: dict):
+                    self._raw = json.dumps(payload).encode("utf-8")
+
+                def read(self) -> bytes:
+                    return self._raw
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args):
+                    return False
+
+            def finto_urlopen_postiz(req, timeout=30, context=None):
+                chiamate_postiz.append((req.get_method(), req.full_url, req.data))
+                if req.full_url.endswith("/integrations"):
+                    return _RespMock([{"id": "chan_tt_1", "identifier": "tiktok"}])
+                if req.full_url.endswith("/upload"):
+                    return _RespMock({"id": "up_1", "path": "https://cdn.postiz.com/slide.jpg"})
+                if req.full_url.endswith("/posts"):
+                    corpo_post = json.loads(req.data.decode("utf-8"))
+                    self.assertEqual(
+                        corpo_post["posts"][0]["settings"]["content_posting_method"],
+                        "UPLOAD",
+                    )
+                    return _RespMock([{"postId": "draft_99"}])
+                raise AssertionError(f"URL inatteso: {req.full_url}")
+
+            with patch(
+                "motore.consegna_e_risultati.carica_env",
+                return_value={"POSTIZ_API_KEY": "pk_test", "POSTIZ_URL": "https://api.postiz.com/public/v1"},
+            ), patch("urllib.request.urlopen", side_effect=finto_urlopen_postiz):
+                esito_p = invia_diretto_in_bozze_tiktok(prod["id_prodotto"], tipo_contenuto="FOTO")
+                self.assertTrue(esito_p["inviato"])
+                self.assertEqual(esito_p["elementi_inviati"], 2)
+
+            # Strada 2: Token Ufficiale TikTok diretto per Video MP4 -> Inbox Draft
+            chiamate_tt = []
+
+            def finto_urlopen_tiktok(req, timeout=30, context=None):
+                chiamate_tt.append((req.get_method(), req.full_url))
+                if "inbox/video/init" in req.full_url:
+                    return _RespMock({"data": {"publish_id": "pub_123", "upload_url": "https://upload.tiktokapis.com/put/123"}})
+                if "upload.tiktokapis.com" in req.full_url:
+                    self.assertEqual(req.get_method(), "PUT")
+                    return _RespMock({})
+                raise AssertionError(f"URL TikTok inatteso: {req.full_url}")
+
+            with patch(
+                "motore.consegna_e_risultati.carica_env",
+                return_value={"TIKTOK_ACCESS_TOKEN": "act_test_token"},
+            ), patch("urllib.request.urlopen", side_effect=finto_urlopen_tiktok):
+                esito_tt = invia_diretto_in_bozze_tiktok(prod["id_prodotto"], tipo_contenuto="VIDEO")
+                self.assertTrue(esito_tt["inviato"])
+                self.assertEqual(esito_tt["publish_id"], "pub_123")
+                self.assertEqual(len(chiamate_tt), 2)
+        finally:
+            img.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

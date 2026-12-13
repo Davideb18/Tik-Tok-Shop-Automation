@@ -34,10 +34,17 @@ from .libreria_avatar import ottieni_avatar, scegli_casting_per_prodotto
 
 SOSTITUZIONI_POSITIVE = [
     (r"\bno\s+text\b|\bno\s+logos?\b|\bno\s+watermarks?\b", "clean unobstructed frame"),
-    (r"\bno\s+blurry\s+\w+\b|\bnot\s+blurry\b", "crisp natural optical focus"),
+    (r"\bno\s+blurry\s+\w+\b|\bnot\s+blurry\b", "deep across-the-room smartphone focus"),
     (r"\bno\s+extra\s+fingers?\b|\bno\s+deformed\s+hands?\b|\bdo\s+not\s+distort\b", "anatomically natural five-finger grip"),
-    (r"\bno\s+cgi\b|\bno\s+plastic\s+look\b|\bno\s+studio\s+lighting\b", "authentic unedited smartphone daylight"),
-    (r"\bno\s+(?:sudden\s+jumps?|flickering|artifacts?|warping|morphing|glitches?|cuts?|stickers?|badges?)\b", "smooth clean natural presentation"),
+    (r"\bno\s+cgi\b|\bno\s+plastic\s+look\b|\bno\s+studio\s+lighting\b", "ordinary unedited indoor phone lighting"),
+    (r"\bno\s+(?:sudden\s+jumps?|flickering|artifacts?|warping|morphing|glitches?|cuts?|stickers?|badges?)\b", "smooth natural motion"),
+    # Elimina i cliché visivi che fanno sembrare le foto generate dall'AI
+    (r"\bfairy\s+lights?\b|\bstring\s+lights?\b|\bchristmas\s+lights?\b", "plain plaster wall and radiator"),
+    (r"\bopen\s+notebook\b|\bhandwritten\s+notes?\b|\bopen\s+journal\b|\bopen\s+book\b", "closed laptop corner"),
+    (r"\bpotted\s+succulent\b|\bsucculent\s+plant\b|\bsmall\s+plant\b", "ordinary phone charging cable"),
+    (r"\bsteaming\s+mug\b|\bsteaming\s+cup\b|\bwisps\s+of\s+steam\b", "plain ceramic mug without visible steam"),
+    (r"\bshallow\s+depth\s+of\s+field\b|\bcreamy\s+bokeh\b|\bblurred\s+background\b|\bsoftly\s+blurred\b", "deep f/2.4 wide smartphone focus where background furniture stays sharp"),
+    (r"\bgolden\s+hour\b|\bwarm\s+cinematic\b", "neutral overcast daytime window light"),
 ]
 
 SOSTITUZIONI_POLICY_IT = [
@@ -63,12 +70,12 @@ def sanifica_testo_tiktok(testo: str) -> str:
 
 
 def _blinda_singolo_oggetto_reale(prompt_en: str, descrizione_variante_en: str) -> str:
-    """Forza l'ancoraggio alla singola unità fisica reale eliminando bollini e collage del venditore."""
+    """Forza estetica grezza da scatto casuale iPhone (tutto a fuoco, zero oggetti da set AI) + singola variante reale."""
     p = sanifica_prompt_visivo(prompt_en)
     ancora = (
-        f"Using ONLY ONE single physical item matching the attached product reference image "
+        f"Casual unposed quick smartphone snapshot of ONLY ONE single physical item matching the attached product reference image "
         f"({descrizione_variante_en or 'identical shape, material, color, and real details'}), "
-        f"photographed cleanly in a real lived-in Italian room completely free of promotional graphics: "
+        f"placed slightly off-center with natural fabric creases in a normal everyday Italian room: "
     )
     if "attached product reference image" not in p.lower() and "attached reference image" not in p.lower():
         if p.startswith("Subject:"):
@@ -114,8 +121,8 @@ def genera_piano_studio(
         "L'utente allegherà sia la Foto Prodotto sia la Foto Avatar."
         if usa_persona
         else (
-            "NON inserire volti umani: usa solo inquadrature in prima persona (POV) con mani naturali curate "
-            "e l'oggetto ambientato su scrivania, comodino, divano o tavolo di una vera casa italiana luminosa."
+            "NON inserire volti umani. Quando compaiono mani, usa SEMPRE una sola mano femminile giovane e naturale "
+            "(20-28 anni, unghie corte curate semplici, MAI mani maschili e MAI due mani appoggiate rigide simmetriche sul tavolo)."
         )
     )
 
@@ -134,15 +141,22 @@ Progetta il contenuto completo per vendere questo prodotto sul mercato italiano:
 - Richiesta extra utente: "{angolo_utente or 'massima semplicità e conversione'}"
 {f"- Lezioni apprese dai video precedenti del profilo: {lezioni}" if lezioni else ""}
 
-REGOLE OBBLIGATORIE:
-1. Niente foto grezze del venditore: progetta 4 Slide fotografiche coerenti rifatte con AI stile vero iPhone 16 Pro:
-   - Slide 1 (Hook Problema/Situazione — SENZA prodotto): mostra solo il momento quotidiano riconoscibile in cui nasce il bisogno (es. mani fredde alla scrivania, disordine trucco, preparazione regalo), così ferma lo scroll e non inventa oggetti.
-   - Slide 2 (L'Oggetto Reale Ambientato): mostra UNA SOLA unità dell'oggetto reale ("{variante_en}") nel suo ambiente d'uso naturale in casa italiana, ripulito da ogni scritta pubblicitaria o bollino del venditore.
-   - Slide 3 (Dettaglio Ravvicinato Qualità): primo piano nitido da iPhone tenuto in mano o appoggiato che esalta morbidezza, materiale o funzione pratica dell'oggetto reale.
-   - Slide 4 (Chiusura Desiderio / Idea Regalo + Carrello): inquadratura finale accogliente dell'oggetto reale con invito naturale al carrello arancione.
-2. Tutti i prompt visivi devono essere in inglese con struttura "Subject: ... Lighting: ... Camera: ... Technical: ..." e ZERO parole negative (vietato usare 'no text', 'no blurry', 'no stickers', 'no extra fingers').
-3. I testi italiani da stampare sulle 4 slide devono essere brevissimi (massimo 10-13 parole, colloquiali, grandi e immediati da leggere su smartphone).
-4. Progetta anche `idea_video_particolare`: un format video originale di 9-10 secondi (diverso dalla solita televendita) che sta funzionando su TikTok per questo genere di oggetto, più il prompt Video 10s con 1 solo movimento semplice e realistico (compatibile sia con Google Flow sia con Kling 3.0).
+REGOLE OBBLIGATORIE PER FOTO CHE SEMBRANO SCATTATE DAVVERO COL TELEFONO (ZERO EFFETTO AI FINTO):
+1. VIETATI TUTTI GLI OGGETTI CLICHÉ DA IMMAGINE AI: non mettere MAI lucine natalizie sul tavolo, piantine grasse in vasetto, tazze col fumo/vapore visibile, quaderni o libri aperti (che generano scritte finte!), composizioni centrate da catalogo.
+2. IMPONI DIFETTI OTTICI REALI DA TELEFONO:
+   - Tutto a fuoco (`deep f/2.4 wide 26mm iPhone focus across the whole room, background radiator/wall/chair clearly sharp rather than blurred bokeh`).
+   - Luce normale e imperfetta di stanza italiana (luce grigia invernale da finestra laterale o normale lampadina di casa, niente luce dorata cinematografica!).
+   - Inquadratura leggermente decentrata e spontanea presa dall'alto stando seduti o in piedi (`slightly off-center casual phone snap, slight natural downward angle, subtle everyday clutter like a white USB-C cable or closed laptop edge, natural fabric wrinkles and slight compression`).
+3. Struttura delle 4 Foto:
+   - Slide 1 (Hook Situazione Reale — SENZA prodotto): foto spontanea in prima persona del momento reale del bisogno (es. una mano femminile con manica di felpa appoggiata vicino alla tastiera del portatile in una stanza invernale normale).
+   - Slide 2 (L'Oggetto Reale Appoggiato al Volo): UNA SOLA unità dell'oggetto reale ("{variante_en}") buttata in modo naturale non centrato su divano, letto un po' stropicciato o scrivania vera di casa, tutto a fuoco, zero oggetti messi in posa.
+   - Slide 3 (Macro Ravvicinata con Mano Femminile che Tocca il Materiale): inquadratura molto ravvicinata dall'alto dove le dita di UNA mano femminile giovane premono leggermente il materiale/superficie dell'oggetto reale per far percepire la consistenza vera.
+   - Slide 4 (In Mano in Prima Persona Pronta all'Uso): una mano femminile giovane tiene l'oggetto reale in modo naturale in camera/salotto normale con luce diurna neutra.
+4. Prompt visivi in inglese con "Subject: ... Lighting: ... Camera: ... Technical: ..." e ZERO parole negative.
+5. SCRITTE ITALIANE VERE DA TIKTOK (NON FRASI DA TELEVENDITA!):
+   - VIETATE frasi da pubblicità tipo "Prendi il tuo a un prezzo piccolissimo prima che finisca!" o "Offerta imperdibile!".
+   - Scrivi come una ragazza italiana vera di 24 anni su TikTok: tono spontaneo, ironico o pratico, 8-12 parole massimo (es. "io che studiavo col ghiaccio alle dita finché non ho scoperto questo", "pensavo fosse solo carino e invece scalda sul serio in 2 minuti", "ve l'ho lasciato nel carrello arancione qui sotto").
+6. Progetta anche `idea_video_particolare` e `video_10_secondi` (1 solo movimento minimo realistico con mano femminile che preme o gira leggermente l'oggetto, tutto a fuoco, luce naturale neutra).
 
 Restituisci ESCLUSIVAMENTE questo JSON valido:
 {{

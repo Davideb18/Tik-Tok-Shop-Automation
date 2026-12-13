@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TikTok Shop Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f2f7fc;
@@ -27,7 +30,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
       font-size: 16px;
@@ -53,7 +56,7 @@
       color: #fff; font-weight: 800; font-size: 19px;
       display: flex; align-items: center; justify-content: center;
     }
-    .logo-wrap h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--text); }
+    .logo-wrap h1 { margin: 0; font-size: 20px; font-weight: 800; }
     .logo-wrap p { margin: 1px 0 0; font-size: 14px; color: var(--text-soft); }
 
     .nav-steps {
@@ -61,15 +64,15 @@
       margin: 20px auto 0;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
-    @media (max-width: 920px) { .nav-steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 820px) { .nav-steps { grid-template-columns: 1fr; } }
     .step-tab {
       background: var(--surface);
       border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 18px;
+      padding: 15px 18px;
       cursor: pointer;
       text-align: left;
       transition: all .15s ease;
@@ -90,8 +93,8 @@
       border-radius: 999px;
       margin-bottom: 4px;
     }
-    .step-tab strong { display: block; font-size: 16px; color: var(--text); }
-    .step-tab span { font-size: 13px; color: var(--text-soft); }
+    .step-tab strong { display: block; font-size: 17px; color: var(--text); }
+    .step-tab span { font-size: 13.5px; color: var(--text-soft); }
 
     main {
       max-width: 1280px;
@@ -129,18 +132,10 @@
     button:hover { background: var(--primary-hover); }
     button:active { transform: scale(0.99); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-    button.sec {
-      background: var(--primary-light);
-      color: var(--primary-hover);
-    }
+    button.sec { background: var(--primary-light); color: var(--primary-hover); }
     button.sec:hover { background: #bae6fd; }
-    button.ghost {
-      background: #ffffff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-    }
+    button.ghost { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
     button.ghost:hover { background: var(--surface-soft); border-color: #94a3b8; }
-    button.danger { background: var(--red-bg); color: var(--red); }
 
     input, select, textarea {
       width: 100%;
@@ -153,9 +148,7 @@
       color: var(--text);
     }
     input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
+      outline: none; border-color: var(--primary); background: #fff;
     }
     label { display: block; font-size: 14px; font-weight: 600; color: var(--text-soft); margin: 12px 0 6px; }
 
@@ -163,27 +156,19 @@
       border: 2.5px dashed #7dd3fc;
       background: #f0f9ff;
       border-radius: 18px;
-      padding: 28px 20px;
+      padding: 26px 20px;
       text-align: center;
       cursor: pointer;
       transition: all .15s;
     }
-    .drop-area:hover, .drop-area.drag {
-      background: #e0f2fe;
-      border-color: var(--primary);
-    }
-    .drop-area strong { display: block; font-size: 18px; color: var(--primary-hover); margin-bottom: 4px; }
+    .drop-area:hover, .drop-area.drag { background: #e0f2fe; border-color: var(--primary); }
+    .drop-area strong { display: block; font-size: 17px; color: var(--primary-hover); margin-bottom: 4px; }
     .drop-area span { font-size: 14px; color: var(--text-soft); }
 
-    .thumb-tray {
-      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;
-    }
+    .thumb-tray { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .thumb-item {
-      position: relative;
-      width: 78px; height: 78px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid var(--border);
+      position: relative; width: 78px; height: 78px;
+      border-radius: 12px; overflow: hidden; border: 2px solid var(--border);
     }
     .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
     .thumb-item button {
@@ -199,11 +184,7 @@
       border-radius: 18px;
       padding: 18px 22px;
       margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
 
     .prod-card {
@@ -233,24 +214,14 @@
       object-fit: cover; border: 1px solid var(--border); background: var(--surface-soft);
     }
     .pill {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
     }
     .pill-VERDE { background: var(--green-bg); color: var(--green); }
     .pill-GIALLO { background: var(--amber-bg); color: var(--amber); }
     .pill-ROSSO { background: var(--red-bg); color: var(--red); }
     .pill-blue { background: var(--primary-light); color: var(--primary-hover); }
 
-    .banner {
-      padding: 15px 20px;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      font-weight: 600;
-      display: none;
-    }
+    .banner { padding: 15px 20px; border-radius: 16px; margin-bottom: 18px; font-weight: 600; display: none; }
     .banner.busy { background: var(--primary-light); color: var(--primary-hover); border: 1.5px solid #7dd3fc; }
     .banner.err { background: var(--red-bg); color: var(--red); border: 1.5px solid #fca5a5; }
 
@@ -262,73 +233,30 @@
       margin-bottom: 14px;
     }
     details summary {
-      cursor: pointer;
-      font-size: 14px;
-      color: var(--primary);
-      font-weight: 600;
-      margin-top: 10px;
+      cursor: pointer; font-size: 14px; color: var(--primary); font-weight: 700; margin-top: 10px;
     }
     pre {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: #334155;
-      margin: 8px 0 0;
+      background: #f1f5f9; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; font-size: 13px; white-space: pre-wrap; word-break: break-word; color: #334155; margin: 8px 0 0;
     }
 
     .canvas-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 16px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px;
     }
     @media (max-width: 960px) { .canvas-grid { grid-template-columns: 1fr 1fr; } }
     .canvas-slot {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 12px; text-align: center;
     }
     .canvas-slot canvas {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      border-radius: 12px;
-      background: #e2e8f0;
-      display: block;
-      margin-bottom: 8px;
+      width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #e2e8f0; display: block; margin-bottom: 8px;
     }
-
-    .avatar-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 16px;
-    }
-    .avatar-card {
-      background: var(--surface-soft);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .avatar-card.selected { border-color: var(--primary); background: var(--primary-light); }
 
     #toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #0f172a;
-      color: #fff;
-      padding: 13px 20px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0,0,0,.18);
-      display: none;
-      z-index: 999;
+      position: fixed; bottom: 24px; right: 24px;
+      background: #0f172a; color: #fff; padding: 13px 20px; border-radius: 14px;
+      font-size: 15px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,.18);
+      display: none; z-index: 999;
     }
   </style>
 </head>
@@ -342,7 +270,7 @@
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span class="pill pill-blue" id="statoMotore">Motore AI pronto</span>
+      <span class="pill pill-blue" id="statoMotore">Motore pronto</span>
       <button class="ghost" id="btnVerificaAI" style="padding:9px 14px;font-size:14px;">Controlla Connessione</button>
     </div>
   </header>
@@ -356,17 +284,12 @@
     <button class="step-tab" id="tab2" onclick="apriPasso(2)">
       <span class="step-num">PASSO 2</span>
       <strong>Crea Foto e Video</strong>
-      <span>Istruzioni pronte e slide 1080×1920</span>
+      <span>Foto realistiche, scritta TikTok e ZIP pronto</span>
     </button>
     <button class="step-tab" id="tab3" onclick="apriPasso(3)">
       <span class="step-num">PASSO 3</span>
-      <strong>Persone e Stili</strong>
-      <span>Solo mani oppure i tuoi volti salvati</span>
-    </button>
-    <button class="step-tab" id="tab4" onclick="apriPasso(4)">
-      <span class="step-num">PASSO 4</span>
-      <strong>Invia e Risultati</strong>
-      <span>Manda all'iPhone e controlla le vendite</span>
+      <strong>Manda in Bozze TikTok</strong>
+      <span>Invia dritto alle Bozze dell'app e vedi vendite</span>
     </button>
   </nav>
 
@@ -379,18 +302,18 @@
       <div class="grid-2">
         <div class="card">
           <h2>Aggiungi un Prodotto da Valutare</h2>
-          <p class="sub">Puoi incollare con <strong>Cmd + V</strong> anche più screenshot dello stesso prodotto (foto pulite, prezzo, commissione e recensioni) prima di premere Analizza.</p>
+          <p class="sub">Incolla con <strong>Cmd + V</strong> uno o più screenshot della pagina TikTok Shop (foto pulite, prezzo, commissione e recensioni), poi premi Analizza.</p>
 
           <div class="drop-area" id="dropProdotto" onclick="document.getElementById('inputFotoProdotto').click()">
             <strong>Premi Cmd + V oppure clicca qui per scegliere le foto</strong>
-            <span>Aggiungi 1, 2 o più immagini della pagina TikTok Shop</span>
+            <span>Puoi caricare insieme anche 2, 3 o 5 screenshot dello stesso prodotto</span>
             <input type="file" id="inputFotoProdotto" accept="image/*" multiple style="display:none" />
           </div>
 
           <div class="thumb-tray" id="vassoioFoto"></div>
 
           <label>Nota facoltativa (es. prezzo reale o dettaglio utile)</label>
-          <input id="notaProdotto" placeholder="Facoltativo: es. venduto a 14,90€ con spedizione veloce" />
+          <input id="notaProdotto" placeholder="Facoltativo: es. prezzo normale 12,90€" />
 
           <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
             <button id="btnAnalizzaProdotto" style="flex:1;">Analizza e Metti in Classifica</button>
@@ -400,20 +323,20 @@
 
         <div class="card">
           <h2>Scopri Cosa Vende Oggi</h2>
-          <p class="sub">Fai cercare al sistema gli oggetti più richiesti in Italia facili da mostrare in foto e video, oppure carica lo screenshot di una classifica.</p>
+          <p class="sub">Fai cercare gli oggetti più richiesti in Italia facili da mostrare in foto e video, oppure carica lo screenshot di una classifica TikTok.</p>
 
           <button class="sec" id="btnCercaMercato" style="width:100%;margin-bottom:12px;">
             Cerca 4 Prodotti Vincenti in Italia Oggi
           </button>
 
           <button class="ghost" style="width:100%;" onclick="document.getElementById('inputListaShot').click()">
-            Importa Elenco Prodotti da Screenshot Classifica
+            Importa Elenco da Screenshot Classifica
           </button>
           <input type="file" id="inputListaShot" accept="image/*" multiple style="display:none" />
 
           <div style="margin-top:18px;padding:14px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--border);font-size:14px;color:var(--text-soft);">
-            <strong style="color:var(--text);display:block;margin-bottom:4px;">Come sceglie i migliori:</strong>
-            Premia oggetti pratici e idee regalo che si capiscono in 2 secondi (fascia 12€–32€) e mette in guardia dalle creme viso che nessuno compra senza vederle provate dal vivo.
+            <strong style="color:var(--text);display:block;margin-bottom:4px;">Lingua consigliata per questo profilo:</strong>
+            Usa sempre <strong>100% Italiano</strong> su questo account (il Carrello Arancione TikTok Shop Italia appare solo in Italia). Per pubblicizzare l'app in inglese ti conviene aprire un secondo profilo nuovo dedicato.
           </div>
         </div>
       </div>
@@ -431,53 +354,18 @@
       <div id="contenutoStudio"></div>
     </section>
 
-    <!-- ==================== PASSO 3: PERSONE & STILI (AVATAR) ==================== -->
+    <!-- ==================== PASSO 3: BOZZE TIKTOK & RISULTATI ==================== -->
     <section id="vista3" style="display:none;">
-      <div class="grid-2">
-        <div class="card">
-          <h2>I Tuoi Stili Visivi e Persone</h2>
-          <p class="sub">Per gli oggetti da casa o scrivania funziona benissimo "Solo Mani & Casa Vera". Quando vuoi un volto ricorrente, crealo a destra e caricalo qui.</p>
-          <div class="avatar-grid" id="grigliaAvatar"></div>
-        </div>
-
-        <div class="card">
-          <h2>Crea una Nuova Persona su Misura</h2>
-          <p class="sub">Il sistema studia chi compra il tuo prodotto in Italia e ti prepara la descrizione perfetta per generare il volto su Google Flow.</p>
-
-          <label>Per quale tipo di prodotti ti serve?</label>
-          <input id="avNicchia" placeholder="Es. Accessori invernali e idee regalo ragazza" />
-
-          <button class="sec" id="btnProgettaAvatar" style="width:100%;margin-top:14px;">
-            1. Prepara Istruzioni per il Nuovo Volto
-          </button>
-
-          <div id="boxProgettoAvatar" style="margin-top:14px;"></div>
-
-          <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
-
-          <h3>2. Carica la Foto del Volto Generato</h3>
-          <label>Nome semplice per riconoscerlo</label>
-          <input id="avNome" placeholder="Es. Ragazza Studio Inverno" />
-          <button style="width:100%;margin-top:12px;" onclick="document.getElementById('inputFotoAvatar').click()">
-            Scegli Foto e Salva in Libreria
-          </button>
-          <input type="file" id="inputFotoAvatar" accept="image/*" style="display:none" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PASSO 4: INVIA AL TELEFONO & RISULTATI ==================== -->
-    <section id="vista4" style="display:none;">
       <div class="grid-equal">
         <div class="card">
-          <h2>Manda Subito sull'iPhone</h2>
-          <p class="sub">Invia le slide 1080×1920 già pronte e la descrizione completa direttamente nella tua chat Telegram sul telefono, pronte da caricare su TikTok.</p>
-          <div id="boxInvioTelefono"></div>
+          <h2>Invia Direttamente nelle Bozze del Tuo TikTok</h2>
+          <p class="sub">Manda le slide 1080×1920 o il video MP4 dritti nelle <strong>Bozze / Notifiche</strong> della tua app TikTok: apri la notifica sull'iPhone, aggiungi il Carrello Arancione e pubblichi in 15 secondi.</p>
+          <div id="boxBozzeTikTok"></div>
         </div>
 
         <div class="card">
           <h2>Controlla Cosa Sta Vendendo</h2>
-          <p class="sub">Fai uno screenshot delle statistiche di un video da TikTok Studio e caricalo qui: il sistema legge i numeri e migliora i prossimi contenuti.</p>
+          <p class="sub">Carica uno screenshot delle statistiche di TikTok Studio: il sistema legge visualizzazioni, click sul carrello e vendite per migliorare i prossimi post.</p>
           <label>Associa al prodotto (facoltativo)</label>
           <select id="selProdottoStat"></select>
           <button class="sec" style="width:100%;margin-top:14px;" onclick="document.getElementById('inputShotStat').click()">
@@ -489,23 +377,23 @@
       </div>
 
       <div class="card">
-        <h2>Collegamenti Rapidi (Opzionali)</h2>
-        <p class="sub">Oggi lavori a <strong>0€</strong> con Google Flow. Se vuoi ricevere i file su Telegram (gratis) o in futuro collegare la generazione video automatica, inserisci qui i codici.</p>
+        <h2>Configura Invio Automatico alle Bozze TikTok (Una Volta Sola)</h2>
+        <p class="sub">Per far arrivare sia Caroselli Foto sia Video direttamente nelle Bozze dell'app TikTok, collega il tuo account TikTok su <strong>Postiz</strong> e incolla qui la chiave API (oppure usa il Token TikTok diretto per i soli video MP4, o Telegram gratis).</p>
         <div class="grid-equal">
           <div>
-            <label>Telegram — Codice Bot (@BotFather, gratuito)</label>
-            <input id="cfgTgToken" placeholder="Es. 123456789:ABC..." />
-            <label>Telegram — Il Tuo Chat ID</label>
-            <input id="cfgTgChat" placeholder="Es. 987654321" />
+            <label>Chiave API Postiz (consigliato: manda Foto e Video in Bozze TikTok)</label>
+            <input id="cfgPostiz" placeholder="Incolla qui la tua API Key di Postiz" />
+            <label>Token Diretto TikTok Developer (alternativa gratuita solo per Video MP4)</label>
+            <input id="cfgTikTokToken" placeholder="Facoltativo: Access Token con permesso video.upload" />
           </div>
           <div>
-            <label>Futuro — Chiave fal.ai (per Kling Video automatico)</label>
-            <input id="cfgFal" placeholder="Lascia vuoto finché lavori a 0€ con Google Flow" />
-            <label>Futuro — Chiave Postiz (per invio diretto in Bozze TikTok)</label>
-            <input id="cfgPostiz" placeholder="Lascia vuoto finché carichi dal telefono" />
+            <label>Telegram — Codice Bot (@BotFather, invio rapido alternativo)</label>
+            <input id="cfgTgToken" placeholder="Facoltativo: 123456789:ABC..." />
+            <label>Telegram — Il Tuo Chat ID</label>
+            <input id="cfgTgChat" placeholder="Facoltativo: 987654321" />
           </div>
         </div>
-        <button class="ghost" id="btnSalvaConnettori" style="margin-top:16px;">Salva Collegamenti</button>
+        <button id="btnSalvaConnettori" style="margin-top:16px;">Salva Collegamenti</button>
       </div>
     </section>
   </main>
@@ -519,7 +407,10 @@
     let prodottoSelezionatoId = '';
     let avatarSelezionatoId = 'pov_mani_casa';
     let immaginiCanvasCaricate = [null, null, null, null];
-    let mostraScritteCanvas = true;
+    let canvasDaSalvare = false;
+    let stileScritta = 'BORDO_NERO_TIKTOK'; // BORDO_NERO_TIKTOK | BOX_SCURO | NESSUNA
+    let posizioneScritta = 'ALTO'; // ALTO | CENTRO | BASSO
+    let filtroFotoVera = true;
 
     function avvisa(testo) {
       const t = document.getElementById('toast');
@@ -528,28 +419,19 @@
       clearTimeout(window._timerToast);
       window._timerToast = setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
-
     function attesa(msg) {
       const b = document.getElementById('boxAttesa');
-      if (msg) {
-        b.textContent = msg;
-        b.style.display = 'block';
-        errore('');
-      } else {
-        b.style.display = 'none';
-      }
+      if (msg) { b.textContent = msg; b.style.display = 'block'; errore(''); }
+      else { b.style.display = 'none'; }
     }
-
     function errore(msg) {
       const e = document.getElementById('boxErrore');
       if (msg) { e.textContent = msg; e.style.display = 'block'; }
       else { e.style.display = 'none'; }
     }
-
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
     async function copiaTesto(testo, nome) {
       try { await navigator.clipboard.writeText(testo); }
       catch (_) {
@@ -558,7 +440,6 @@
       }
       avvisa('Copiato: ' + nome);
     }
-
     function fileInBase64(file) {
       return new Promise((res, rej) => {
         const r = new FileReader();
@@ -568,15 +449,17 @@
       });
     }
 
-    window.apriPasso = (n) => {
+    window.apriPasso = async (n) => {
+      if (n === 3 && canvasDaSalvare && prodottoSelezionatoId) {
+        await sincronizzaSlideCanvas(prodottoSelezionatoId);
+      }
       passoCorrente = n;
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 3; i++) {
         document.getElementById('vista' + i).style.display = i === n ? 'block' : 'none';
         document.getElementById('tab' + i).className = 'step-tab' + (i === n ? ' active' : '');
       }
       if (n === 2) disegnaStudio();
-      if (n === 3) disegnaAvatar();
-      if (n === 4) disegnaInvioERisultati();
+      if (n === 3) disegnaBozzeERisultati();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -592,28 +475,24 @@
       }
       disegnaClassifica();
       if (passoCorrente === 2) disegnaStudio();
-      if (passoCorrente === 3) disegnaAvatar();
-      if (passoCorrente === 4) disegnaInvioERisultati();
+      if (passoCorrente === 3) disegnaBozzeERisultati();
     }
 
-    // -------------------- VASSOIO MULTI-FOTO PASSO 1 --------------------
+    // -------------------- PASSO 1 --------------------
     async function aggiungiFotoAlVassoio(fileList) {
       for (const f of Array.from(fileList || [])) {
         if (!f.type.startsWith('image/')) continue;
-        const b64 = await fileInBase64(f);
-        fotoInVassoio.push({ nome: f.name || 'foto.jpg', base64: b64 });
+        fotoInVassoio.push({ nome: f.name || 'foto.jpg', base64: await fileInBase64(f) });
       }
       disegnaVassoio();
     }
-
     function disegnaVassoio() {
       const box = document.getElementById('vassoioFoto');
-      const btnSvuota = document.getElementById('btnSvuotaVassoio');
-      btnSvuota.style.display = fotoInVassoio.length ? 'inline-block' : 'none';
+      document.getElementById('btnSvuotaVassoio').style.display = fotoInVassoio.length ? 'inline-block' : 'none';
       box.innerHTML = fotoInVassoio.map((f, i) => `
         <div class="thumb-item">
           <img src="${f.base64}" alt="Foto ${i + 1}" />
-          <button onclick="rimuoviFotoVassoio(${i})" title="Togli">×</button>
+          <button onclick="rimuoviFotoVassoio(${i})">×</button>
         </div>
       `).join('');
     }
@@ -628,7 +507,7 @@
       }
       if (files.length) {
         aggiungiFotoAlVassoio(files);
-        avvisa(`Aggiunta foto (${fotoInVassoio.length + files.length - files.length + 1}) — premi Analizza quando hai finito!`);
+        avvisa('Screenshot aggiunto — premi Analizza quando hai finito!');
       }
     });
 
@@ -644,7 +523,7 @@
         errore('Incolla almeno uno screenshot del prodotto con Cmd + V prima di premere Analizza.');
         return;
       }
-      attesa(`Lettura di ${fotoInVassoio.length || 1} immagini e calcolo convenienza in corso...`);
+      attesa(`Lettura di ${fotoInVassoio.length || 1} immagini e calcolo convenienza...`);
       try {
         const resp = await fetch('/api/prodotti/aggiungi', {
           method: 'POST',
@@ -662,13 +541,13 @@
         disegnaVassoio();
         prodottoSelezionatoId = d.prodotto.id_prodotto;
         await aggiornaDati();
-        avvisa('Prodotto valutato e aggiunto in classifica!');
+        avvisa('Prodotto aggiunto in classifica!');
       } catch (e) { errore(e.message); }
       finally { attesa(''); }
     };
 
     document.getElementById('btnCercaMercato').onclick = async () => {
-      attesa('Ricerca sul mercato italiano dei 4 oggetti più richiesti oggi (10-25 secondi)...');
+      attesa('Ricerca sul mercato italiano dei 4 oggetti più richiesti oggi...');
       try {
         const resp = await fetch('/api/prodotti/cerca-mercato', {
           method: 'POST',
@@ -678,7 +557,7 @@
         const d = await resp.json();
         if (!resp.ok) throw new Error(d.errore || 'Errore ricerca mercato');
         await aggiornaDati();
-        avvisa(`Aggiunti ${(d.trovati || []).length} prodotti consigliati dal mercato!`);
+        avvisa(`Trovati ${(d.trovati || []).length} prodotti consigliati!`);
       } catch (e) { errore(e.message); }
       finally { attesa(''); }
     };
@@ -699,12 +578,11 @@
         const d = await resp.json();
         if (!resp.ok) throw new Error(d.errore || 'Errore importazione');
         await aggiornaDati();
-        avvisa(`Importati ${d.estratti} prodotti in classifica!`);
+        avvisa(`Importati ${d.estratti} prodotti!`);
       } catch (err) { errore(err.message); }
       finally { attesa(''); }
     });
 
-    // -------------------- DISEGNA CLASSIFICA PASSO 1 --------------------
     function disegnaClassifica() {
       const cls = (statoApp || {}).classifica || {};
       const lista = cls.prodotti_ordinati || [];
@@ -730,21 +608,16 @@
       ` : '';
 
       boxL.innerHTML = lista.map(p => {
-        const imgUrl = p.percorso_foto_riferimento
-          ? '/api/immagine?percorso=' + encodeURIComponent(p.percorso_foto_riferimento)
-          : '';
+        const imgUrl = p.percorso_foto_riferimento ? '/api/immagine?percorso=' + encodeURIComponent(p.percorso_foto_riferimento) : '';
         const pr = p.prezzo_reale_eur != null ? `${p.prezzo_reale_eur.toFixed(2)}€` : 'Prezzo da verificare in app';
         const gu = p.commissione_eur != null ? `Guadagno ~${p.commissione_eur.toFixed(2)}€/vendita` : 'Controlla % in app';
         const orig = p.origine === 'MERCATO_WEB_LIVE'
-          ? `<span class="pill pill-blue" style="margin-left:6px;">Trovato sul Mercato · Cerca in app: "${esc(p.parole_ricerca_marketplace || p.nome_prodotto)}"</span>`
+          ? `<span class="pill pill-blue" style="margin-left:6px;">Cerca sull'app TikTok: "${esc(p.parole_ricerca_marketplace || p.nome_prodotto)}"</span>`
           : '';
 
         return `
           <div class="prod-card">
-            <div class="score-circle score-${esc(p.semaforo)}">
-              ${p.punteggio_profitto}
-              <small>su 100</small>
-            </div>
+            <div class="score-circle score-${esc(p.semaforo)}">${p.punteggio_profitto}<small>su 100</small></div>
             ${imgUrl ? `<img class="prod-img" src="${imgUrl}" alt="Foto" />` : `<div class="prod-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-soft);text-align:center;padding:4px;">Senza foto</div>`}
             <div>
               <div style="margin-bottom:4px;">
@@ -753,7 +626,7 @@
               </div>
               <strong style="font-size:18px;display:block;">${esc(p.nome_prodotto)}</strong>
               <div style="font-size:14px;color:var(--text-soft);margin-top:2px;">
-                <strong>${pr}</strong> · <strong>${gu}</strong> · Consegna: ${esc(p.finestra_consegna)} · Formato ideale: <strong>${esc(p.etichetta_formato)}</strong>
+                <strong>${pr}</strong> · <strong>${gu}</strong> · Consegna: ${esc(p.finestra_consegna)}
               </div>
               ${(p.note_strategiche || []).slice(0, 2).map(n => `<div style="font-size:13px;color:var(--text-soft);margin-top:3px;">• ${esc(n)}</div>`).join('')}
             </div>
@@ -771,24 +644,18 @@
       immaginiCanvasCaricate = [null, null, null, null];
       apriPasso(2);
       const prod = (((statoApp || {}).classifica || {}).prodotti_ordinati || []).find(x => x.id_prodotto === idP);
-      if (prod && !prod.piano_creativo) {
-        await avviaGenerazioneStudio(idP);
-      }
+      if (prod && !prod.piano_creativo) await avviaGenerazioneStudio(idP);
     };
 
     window.eliminaProd = async (idP) => {
-      await fetch('/api/prodotti/elimina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id_prodotto: idP })
-      });
+      await fetch('/api/prodotti/elimina', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id_prodotto: idP }) });
       if (prodottoSelezionatoId === idP) prodottoSelezionatoId = '';
       await aggiornaDati();
     };
 
-    // -------------------- PASSO 2: STUDIO CREATIVO & CANVAS 1080x1920 --------------------
+    // -------------------- PASSO 2: STUDIO & STILE TESTO TIKTOK REALE --------------------
     async function avviaGenerazioneStudio(idP) {
-      attesa('Preparazione delle 4 foto rifatte pulite, dell\'idea video particolare e dei testi in italiano...');
+      attesa('Creazione istruzioni foto realistiche da telefono (senza effetto AI) e testi spontanei TikTok...');
       try {
         const resp = await fetch('/api/studio/genera', {
           method: 'POST',
@@ -798,7 +665,7 @@
         const d = await resp.json();
         if (!resp.ok) throw new Error(d.errore || 'Errore creazione contenuti');
         await aggiornaDati();
-        avvisa('Contenuti pronti!');
+        avvisa('Nuove istruzioni realistiche pronte!');
       } catch (e) { errore(e.message); }
       finally { attesa(''); }
     }
@@ -807,7 +674,7 @@
       const box = document.getElementById('contenutoStudio');
       const lista = (((statoApp || {}).classifica || {}).prodotti_ordinati || []);
       if (!lista.length) {
-        box.innerHTML = `<div class="card"><h2>Scegli prima un prodotto</h2><p class="sub">Torna al Passo 1 e aggiungi o cerca un prodotto per iniziare.</p><button onclick="apriPasso(1)">Vai al Passo 1</button></div>`;
+        box.innerHTML = `<div class="card"><h2>Scegli prima un prodotto</h2><p class="sub">Vai al Passo 1 per scegliere il prodotto.</p><button onclick="apriPasso(1)">Vai al Passo 1</button></div>`;
         return;
       }
       const prod = lista.find(x => x.id_prodotto === prodottoSelezionatoId) || lista[0];
@@ -821,7 +688,7 @@
       const galleria = (prod.galleria_immagini || []).map((g, idx) => {
         const u = '/api/immagine?percorso=' + encodeURIComponent(g);
         const sel = idx === (prod.indice_foto_riferimento || 0) ? 'border-color:var(--primary);border-width:3px;' : '';
-        return `<img src="${u}" onclick="cambiaFotoRif('${esc(prod.id_prodotto)}', ${idx})" title="Clicca per usare questa foto come riferimento" style="width:62px;height:62px;object-fit:cover;border-radius:11px;border:1.5px solid var(--border);cursor:pointer;${sel}" />`;
+        return `<img src="${u}" onclick="cambiaFotoRif('${esc(prod.id_prodotto)}', ${idx})" style="width:60px;height:60px;object-fit:cover;border-radius:10px;border:1.5px solid var(--border);cursor:pointer;${sel}" />`;
       }).join('');
 
       const urlFotoPulita = prod.percorso_foto_riferimento
@@ -832,34 +699,50 @@
         <div class="card">
           <div class="grid-equal" style="align-items:end;">
             <div>
-              <label style="margin-top:0;">Prodotto su cui stai lavorando</label>
-              <select onchange="prodottoSelezionatoId=this.value;disegnaStudio();">${selettoreProd}</select>
+              <label style="margin-top:0;">Prodotto attivo</label>
+              <select onchange="prodottoSelezionatoId=this.value;immaginiCanvasCaricate=[null,null,null,null];disegnaStudio();">${selettoreProd}</select>
             </div>
             <div>
-              <label style="margin-top:0;">Stile visivo / Persona</label>
+              <label style="margin-top:0;">Chi mostra l'oggetto? (di base: Solo Mano Femminile & Casa Vera)</label>
               <div style="display:flex;gap:10px;">
                 <select onchange="avatarSelezionatoId=this.value;">${selettoreAv}</select>
-                <button onclick="avviaGenerazioneStudio('${esc(prod.id_prodotto)}')" style="white-space:nowrap;">Rigenera Contenuto</button>
+                <button onclick="avviaGenerazioneStudio('${esc(prod.id_prodotto)}')" style="white-space:nowrap;">Rigenera Istruzioni</button>
               </div>
             </div>
           </div>
 
-          ${urlFotoPulita ? `
-            <div style="margin-top:18px;padding:14px;border-radius:16px;background:var(--surface-soft);border:1px solid var(--border);display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-              <img src="${urlFotoPulita}" style="width:84px;height:84px;object-fit:cover;border-radius:14px;border:1px solid var(--border);" />
-              <div style="flex:1;min-width:220px;">
-                <strong style="display:block;font-size:16px;">Foto Prodotto di Riferimento</strong>
-                <span style="font-size:14px;color:var(--text-soft);">Scarica questa foto: ti servirà da allegare su Google Flow così il prodotto creato sarà identico al tuo (senza bollini).</span>
-                ${galleria ? `<div style="display:flex;gap:8px;margin-top:8px;align-items:center;"><span style="font-size:12px;color:var(--text-soft);">Cambia foto:</span>${galleria}</div>` : ''}
+          <details style="margin-top:12px;">
+            <summary>Opzionale: vuoi creare e salvare un volto ricorrente per i tuoi video?</summary>
+            <div style="margin-top:10px;padding:14px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--border);" class="grid-equal">
+              <div>
+                <input id="avNicchiaInline" placeholder="Es. Ragazza universitaria 22 anni stile naturale" style="margin-bottom:8px;" />
+                <button class="sec" onclick="creaPromptVoltoInline()" style="width:100%;">1. Genera Istruzioni Volto per Flow</button>
+                <div id="boxPromptVoltoInline" style="margin-top:8px;"></div>
               </div>
-              <a href="${urlFotoPulita}" download="${esc(prod.slug)}_prodotto.jpg"><button class="sec">Scarica Foto Prodotto</button></a>
+              <div>
+                <input id="avNomeInline" placeholder="Nome per salvarla (es. Chiara)" style="margin-bottom:8px;" />
+                <button class="ghost" style="width:100%;" onclick="document.getElementById('inFotoAvInline').click()">2. Carica la Foto del Volto Generato</button>
+                <input type="file" id="inFotoAvInline" accept="image/*" style="display:none" onchange="caricaFotoVoltoInline(this.files[0])" />
+              </div>
             </div>
-          ` : `<div style="margin-top:14px;font-size:14px;color:var(--amber);">Questo è uno spunto trovato dal mercato: quando lo trovi sull'app TikTok, carica il suo screenshot nel Passo 1 per avere anche la foto prodotto ritagliata.</div>`}
+          </details>
+
+          ${urlFotoPulita ? `
+            <div style="margin-top:16px;padding:14px;border-radius:16px;background:var(--surface-soft);border:1px solid var(--border);display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+              <img src="${urlFotoPulita}" style="width:80px;height:80px;object-fit:cover;border-radius:14px;border:1px solid var(--border);" />
+              <div style="flex:1;min-width:220px;">
+                <strong style="display:block;font-size:16px;">Foto Riferimento del Tuo Prodotto</strong>
+                <span style="font-size:14px;color:var(--text-soft);">Scaricala e allegala su Google Flow sulle Foto 2, 3 e 4 per mantenere il prodotto identico.</span>
+                ${galleria ? `<div style="display:flex;gap:8px;margin-top:8px;align-items:center;">${galleria}</div>` : ''}
+              </div>
+              <a href="${urlFotoPulita}" download="${esc(prod.slug)}_riferimento.jpg"><button class="sec">Scarica Foto Prodotto</button></a>
+            </div>
+          ` : ''}
         </div>
       `;
 
       if (!piano) {
-        html += `<div class="card" style="text-align:center;"><h3>Contenuto non ancora generato</h3><p class="sub">Premi il pulsante qui sotto per preparare subito le 4 foto pulite, l'idea video e le scritte in italiano.</p><button onclick="avviaGenerazioneStudio('${esc(prod.id_prodotto)}')">Prepara Foto, Video e Testi Ora</button></div>`;
+        html += `<div class="card" style="text-align:center;"><button onclick="avviaGenerazioneStudio('${esc(prod.id_prodotto)}')">Prepara Foto, Video e Testi Ora</button></div>`;
         box.innerHTML = html;
         return;
       }
@@ -873,7 +756,7 @@
       html += `
         <div class="winner-banner">
           <div>
-            <span class="pill pill-blue" style="margin-bottom:6px;">IDEA VIDEO PARTICOLARE CONSIGLIATA</span>
+            <span class="pill pill-blue" style="margin-bottom:6px;">IDEA VIDEO ORIGINALE CONSIGLIATA</span>
             <h3 style="margin:4px 0;">${esc(idea.titolo_format)}</h3>
             <div style="font-size:15px;color:var(--text-soft);margin-bottom:6px;">${esc(idea.perche_spacca)}</div>
             ${(idea.come_funziona_in_3_passi || []).map(x => `<div style="font-size:14px;">• ${esc(x)}</div>`).join('')}
@@ -881,9 +764,8 @@
         </div>
 
         <div class="card">
-          <h2>A. Carosello di 4 Foto Rifatte Pulite (su Google Flow)</h2>
-          <p class="sub">Tutte e 4 le foto vengono rifatte pulite in una casa vera: copia le istruzioni qui sotto su Google Flow (modalità Immagine / Nano Banana 3) seguendo il bollino azzurro sugli allegati.</p>
-
+          <h2>A. Genera le 4 Foto Realistiche (Stile Foto Casuale da Telefono)</h2>
+          <p class="sub">Queste istruzioni eliminano lucine finte, quaderni con scritte inventate e sfocature artificiali, creando foto tutto-a-fuoco come scattate al volo col tuo iPhone.</p>
           <div class="grid-equal">
             ${(piano.carosello_4_slide || []).map((s, idx) => `
               <div class="slide-box">
@@ -891,13 +773,10 @@
                   <strong style="font-size:16px;">${esc(s.titolo_slide)}</strong>
                   <span class="pill pill-blue">${esc((s.allegati_richiesti || []).join(' + '))}</span>
                 </div>
-                <div style="font-size:15px;margin-bottom:12px;">Scritta sulla foto: <strong>"${esc(s.testo_sulla_foto_it)}"</strong></div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button onclick="copiaTesto(window._pianoAttivo.carosello_4_slide[${idx}].prompt_inglese, 'Istruzioni Foto ${s.numero}')">Copia Istruzioni Foto ${s.numero}</button>
-                  <button class="ghost" style="padding:10px 14px;" onclick="copiaTesto(window._pianoAttivo.carosello_4_slide[${idx}].testo_sulla_foto_it, 'Scritta Foto ${s.numero}')">Copia Solo Scritta</button>
-                </div>
+                <div style="font-size:15px;margin-bottom:12px;">Scritta TikTok: <strong>"${esc(s.testo_sulla_foto_it)}"</strong></div>
+                <button onclick="copiaTesto(window._pianoAttivo.carosello_4_slide[${idx}].prompt_inglese, 'Istruzioni Foto ${s.numero}')">Copia Istruzioni Foto ${s.numero}</button>
                 <details>
-                  <summary>Mostra istruzioni complete</summary>
+                  <summary>Vedi istruzioni inglesi</summary>
                   <pre>${esc(s.prompt_inglese)}</pre>
                 </details>
               </div>
@@ -906,16 +785,35 @@
         </div>
 
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
             <div>
-              <h2>B. Impagina e Stampa le Scritte sulle 4 Foto (1080×1920)</h2>
-              <p class="sub" style="margin-bottom:0;">Carica qui le 4 immagini scaricate da Google Flow: vengono ritagliate in formato verticale TikTok con la scritta già posizionata lontano dal carrello.</p>
+              <h2>B. Stampa Scritte Stile Vero TikTok & Scarica ZIP</h2>
+              <p class="sub" style="margin-bottom:0;">Carica le foto generate: applica la vera scritta bianca con bordo nero di TikTok e un micro-filtro sensore iPhone che toglie la patina artificiale.</p>
             </div>
-            <div style="display:flex;gap:10px;align-items:center;">
-              <button class="ghost" onclick="mostraScritteCanvas=!mostraScritteCanvas;ridisegnaTuttiCanvas();">
-                Scritte sulle Foto: <strong id="lblSwitchTesto">${mostraScritteCanvas ? 'ATTIVE' : 'SPENTE'}</strong>
+            <button onclick="scaricaZipSlidePronte('${esc(prod.id_prodotto)}')">Scarica Tutte le Slide Pronte (.ZIP)</button>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;padding:12px 14px;background:var(--surface-soft);border-radius:14px;border:1px solid var(--border);">
+            <div style="flex:1;min-width:210px;">
+              <label style="margin:0 0 4px;">Stile della Scritta</label>
+              <select onchange="stileScritta=this.value;canvasDaSalvare=true;ridisegnaTuttiCanvas();">
+                <option value="BORDO_NERO_TIKTOK" ${stileScritta==='BORDO_NERO_TIKTOK'?'selected':''}>Bianco con Bordo Nero (Vero TikTok — Consigliato)</option>
+                <option value="BOX_SCURO" ${stileScritta==='BOX_SCURO'?'selected':''}>Riquadro Scuro Morbido Unico</option>
+                <option value="NESSUNA" ${stileScritta==='NESSUNA'?'selected':''}>Nessuna Scritta (Foto Pulita)</option>
+              </select>
+            </div>
+            <div style="min-width:170px;">
+              <label style="margin:0 0 4px;">Posizione Scritta</label>
+              <select onchange="posizioneScritta=this.value;canvasDaSalvare=true;ridisegnaTuttiCanvas();">
+                <option value="ALTO" ${posizioneScritta==='ALTO'?'selected':''}>In Alto (Libera il Prodotto)</option>
+                <option value="CENTRO" ${posizioneScritta==='CENTRO'?'selected':''}>Al Centro</option>
+                <option value="BASSO" ${posizioneScritta==='BASSO'?'selected':''}>Sopra il Carrello</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button class="ghost" onclick="filtroFotoVera=!filtroFotoVera;canvasDaSalvare=true;this.querySelector('strong').textContent=filtroFotoVera?'ATTIVO':'SPENTO';ridisegnaTuttiCanvas();">
+                Filtro Sensore iPhone Vero: <strong>${filtroFotoVera ? 'ATTIVO' : 'SPENTO'}</strong>
               </button>
-              <button onclick="scaricaESalvaSlidePronte('${esc(prod.id_prodotto)}')">Scarica Tutte le Slide Pronte</button>
             </div>
           </div>
 
@@ -923,11 +821,14 @@
             ${(piano.carosello_4_slide || []).map((s, idx) => `
               <div class="canvas-slot">
                 <canvas id="cv_${idx}" width="1080" height="1920"></canvas>
-                <button class="sec" style="width:100%;padding:9px;font-size:14px;margin-bottom:8px;" onclick="document.getElementById('upCv_${idx}').click()">
-                  Carica Foto ${idx + 1}
-                </button>
+                <div style="display:flex;gap:6px;margin-bottom:8px;">
+                  <button class="sec" style="flex:1;padding:9px;font-size:13.5px;" onclick="document.getElementById('upCv_${idx}').click()">
+                    Carica Foto ${idx + 1}
+                  </button>
+                  <button class="ghost" style="padding:9px 11px;font-size:13px;" onclick="scaricaSingolaSlide(${idx})" title="Scarica solo questa slide">⬇</button>
+                </div>
                 <input type="file" id="upCv_${idx}" accept="image/*" style="display:none" onchange="caricaFotoInCanvas(${idx}, this.files[0])" />
-                <input id="txtCv_${idx}" value="${esc(s.testo_sulla_foto_it)}" oninput="ridisegnaCanvas(${idx})" style="font-size:13px;padding:8px;" />
+                <textarea id="txtCv_${idx}" rows="2" oninput="canvasDaSalvare=true;ridisegnaCanvas(${idx})" style="font-size:13.5px;padding:8px;resize:vertical;">${esc(s.testo_sulla_foto_it)}</textarea>
               </div>
             `).join('')}
           </div>
@@ -936,69 +837,103 @@
         <div class="grid-equal">
           <div class="card">
             <h2>C. Video Breve di 10 Secondi</h2>
-            <p class="sub">Se invece del carosello vuoi pubblicare un video su Google Flow:</p>
             <div class="slide-box">
               <span class="pill pill-blue" style="margin-bottom:6px;">${esc((vid.allegati_passo_1 || []).join(' + '))}</span>
-              <strong style="display:block;margin-bottom:8px;">1. Genera prima la Foto Iniziale</strong>
+              <strong style="display:block;margin-bottom:8px;">1. Foto Iniziale (o usa direttamente la tua Foto 2)</strong>
               <button class="sec" onclick="copiaTesto(window._pianoAttivo.video_10_secondi.prompt_foto_iniziale, 'Foto Iniziale Video')">Copia Istruzioni Foto Iniziale</button>
             </div>
             <div class="slide-box" style="margin-bottom:0;">
               <span class="pill pill-blue" style="margin-bottom:6px;">${esc((vid.allegati_passo_2 || []).join(' + '))}</span>
-              <strong style="display:block;margin-bottom:8px;">2. Anima il Video da 10 Secondi</strong>
+              <strong style="display:block;margin-bottom:8px;">2. Movimento Naturale 10 Secondi</strong>
               <div style="font-size:14px;margin-bottom:10px;">
-                Scritta iniziale (0-4s): <strong>"${esc(vid.testo_0_4s)}"</strong><br/>
-                Scritta finale (5-10s): <strong>"${esc(vid.testo_5_10s)}"</strong>
+                0-4s: <strong>"${esc(vid.testo_0_4s)}"</strong><br/>
+                5-10s: <strong>"${esc(vid.testo_5_10s)}"</strong>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button onclick="copiaTesto(window._pianoAttivo.video_10_secondi.prompt_movimento_10s, 'Movimento Video 10s')">Copia Istruzioni Video 10s</button>
+                <button onclick="copiaTesto(window._pianoAttivo.video_10_secondi.prompt_movimento_10s, 'Video 10s')">Copia Istruzioni Video 10s</button>
                 <button class="ghost" onclick="copiaTesto(window._pianoAttivo.video_10_secondi.testo_0_4s + '\\n' + window._pianoAttivo.video_10_secondi.testo_5_10s, 'Scritte Video')">Copia Scritte</button>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <h2>D. Descrizione Post per TikTok</h2>
-            <p class="sub">Incollala nella descrizione su TikTok, scegli una canzone italiana in tendenza, aggiungi il prodotto nel Carrello Arancione e spunta "Contenuto generato dall'AI".</p>
+            <h2>D. Descrizione Post e Invio alle Bozze</h2>
+            <p class="sub">Copia la descrizione oppure passa subito al Passo 3 per spedire il post direttamente nelle Bozze della tua app TikTok.</p>
             <pre style="font-size:15px;margin-bottom:14px;">${esc(capCompleta)}</pre>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button onclick="copiaTesto(window._capAttiva, 'Descrizione e Hashtag')">Copia Descrizione + Hashtag</button>
-              <button class="sec" onclick="apriPasso(4)">Vai a Invia sull'iPhone &rarr;</button>
+              <button class="sec" onclick="copiaTesto(window._capAttiva, 'Descrizione')">Copia Descrizione</button>
+              <button onclick="apriPasso(3)">Manda nelle Bozze di TikTok &rarr;</button>
             </div>
           </div>
         </div>
       `;
 
       box.innerHTML = html;
-      setTimeout(ridisegnaTuttiCanvas, 30);
+      document.fonts.ready.then(ridisegnaTuttiCanvas);
+      setTimeout(ridisegnaTuttiCanvas, 40);
     }
 
+    window.creaPromptVoltoInline = async () => {
+      attesa('Creazione istruzioni per il nuovo volto...');
+      try {
+        const r = await fetch('/api/avatar/progetta', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_prodotto: prodottoSelezionatoId, indicazione_utente: document.getElementById('avNicchiaInline').value })
+        }).then(x => x.json());
+        window._promptAvInline = (r.progetto || {}).prompt_nano_banana_3 || '';
+        document.getElementById('avNomeInline').value = (r.progetto || {}).titolo_profilo || 'Creator';
+        document.getElementById('boxPromptVoltoInline').innerHTML = `<button class="ghost" style="width:100%;font-size:13px;" onclick="copiaTesto(window._promptAvInline, 'Istruzioni Volto')">Copia Istruzioni Volto</button>`;
+      } catch (e) { errore(e.message); }
+      finally { attesa(''); }
+    };
+
+    window.caricaFotoVoltoInline = async (file) => {
+      if (!file) return;
+      attesa('Salvataggio del nuovo volto...');
+      try {
+        const b64 = await fileInBase64(file);
+        const r = await fetch('/api/avatar/aggiungi-foto', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome_file: file.name, base64: b64, nome: document.getElementById('avNomeInline').value || 'Creator' })
+        }).then(x => x.json());
+        if (r.avatar_creato) avatarSelezionatoId = r.avatar_creato.id_avatar;
+        await aggiornaDati();
+        avvisa('Volto salvato e selezionato!');
+      } catch (e) { errore(e.message); }
+      finally { attesa(''); }
+    };
+
     window.cambiaFotoRif = async (idP, idx) => {
-      await fetch('/api/prodotti/cambia-foto', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id_prodotto: idP, indice: idx })
-      });
+      await fetch('/api/prodotti/cambia-foto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id_prodotto: idP, indice: idx }) });
       await aggiornaDati();
       avvisa('Foto di riferimento aggiornata!');
     };
 
-    // -------------------- COMPOSITORE CANVAS 1080x1920 --------------------
+    // -------------------- RENDERING CANVAS STILE TIKTOK VERO + FILTRO SENSORE IPHONE --------------------
     window.caricaFotoInCanvas = (idx, file) => {
       if (!file) return;
-      const url = URL.createObjectURL(file);
       const im = new Image();
-      im.onload = () => {
-        immaginiCanvasCaricate[idx] = im;
-        ridisegnaCanvas(idx);
-      };
-      im.src = url;
+      im.onload = () => { immaginiCanvasCaricate[idx] = im; canvasDaSalvare = true; ridisegnaCanvas(idx); };
+      im.src = URL.createObjectURL(file);
     };
 
     window.ridisegnaTuttiCanvas = () => {
-      const lbl = document.getElementById('lblSwitchTesto');
-      if (lbl) lbl.textContent = mostraScritteCanvas ? 'ATTIVE' : 'SPENTE';
       for (let i = 0; i < 4; i++) ridisegnaCanvas(i);
     };
+
+    function applicaMicroGranaSensore(ctx, W, H) {
+      // Rompe l'effetto liscio artificiale dell'AI con micro-grana luminanza reale da sensore iPhone
+      const imgData = ctx.getImageData(0, 0, W, H);
+      const d = imgData.data;
+      // Passo rapido deterministico leggero
+      for (let i = 0; i < d.length; i += 16) {
+        const n = ((i * 2654435761) % 13) - 6;
+        d[i] = Math.min(255, Math.max(0, d[i] + n));
+        d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + n));
+        d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + n));
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
 
     window.ridisegnaCanvas = (idx) => {
       const cv = document.getElementById('cv_' + idx);
@@ -1009,9 +944,16 @@
 
       const im = immaginiCanvasCaricate[idx];
       if (im) {
+        ctx.save();
+        if (filtroFotoVera) {
+          // Attenua la saturazione arancione tipica dell'AI rendendo i colori neutri da vero iPhone
+          ctx.filter = 'saturate(0.91) contrast(0.97) brightness(1.01)';
+        }
         const scale = Math.max(W / im.width, H / im.height);
         const sw = im.width * scale, sh = im.height * scale;
         ctx.drawImage(im, (W - sw) / 2, (H - sh) / 2, sw, sh);
+        ctx.restore();
+        if (filtroFotoVera) applicaMicroGranaSensore(ctx, W, H);
       } else {
         const grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, '#e0f2fe');
@@ -1019,18 +961,17 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = '#0369a1';
-        ctx.font = '700 44px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.font = '700 42px "Plus Jakarta Sans", -apple-system, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('Anteprima Slide ' + (idx + 1), W / 2, H / 2);
+        ctx.fillText('Carica qui Foto ' + (idx + 1), W / 2, H / 2);
       }
 
-      if (!mostraScritteCanvas) return;
-      const inputTxt = document.getElementById('txtCv_' + idx);
-      const testo = (inputTxt ? inputTxt.value : '').trim();
+      if (stileScritta === 'NESSUNA') return;
+      const elTxt = document.getElementById('txtCv_' + idx);
+      const testo = (elTxt ? elTxt.value : '').trim();
       if (!testo) return;
 
-      // Impaginazione testo in Safe Zone superiore-centrale (lontano dal Carrello Arancione in basso)
-      ctx.font = '800 58px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.font = '800 60px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
@@ -1048,141 +989,101 @@
       }
       if (riga) righe.push(riga);
 
-      const lineH = 78;
-      const startY = 340;
-      righe.forEach((r, i) => {
-        const y = startY + i * lineH;
-        const tw = ctx.measureText(r).width;
-        // Riquadro bianco arrotondato stile TikTok moderno ad altissima leggibilità
-        const padX = 32, padY = 16;
-        const bx = (W - tw) / 2 - padX;
-        const by = y - lineH / 2 + 4;
-        const bw = tw + padX * 2;
-        const bh = lineH - 4;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-        ctx.beginPath();
-        ctx.roundRect(bx, by, bw, bh, 22);
-        ctx.fill();
+      const lineH = 88; // Interlinea ariosa: mai righe schiacciate!
+      const baseY = posizioneScritta === 'CENTRO' ? 880 : (posizioneScritta === 'BASSO' ? 1320 : 330);
 
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(r, W / 2, y + 4);
-      });
+      if (stileScritta === 'BOX_SCURO') {
+        let maxW = 0;
+        righe.forEach(r => { maxW = Math.max(maxW, ctx.measureText(r).width); });
+        const padX = 46, padY = 34;
+        const totH = righe.length * lineH;
+        const bx = (W - maxW) / 2 - padX;
+        const by = baseY - lineH / 2 - padY + 10;
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.74)';
+        ctx.beginPath();
+        ctx.roundRect(bx, by, maxW + padX * 2, totH + padY * 2 - 20, 30);
+        ctx.fill();
+        ctx.restore();
+
+        righe.forEach((r, i) => {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(r, W / 2, baseY + i * lineH);
+        });
+      } else {
+        // STILE VIRALE TIKTOK: Testo bianco pieno con contorno nero morbido netto e ombra leggera (zero patacche bianche!)
+        righe.forEach((r, i) => {
+          const y = baseY + i * lineH;
+          ctx.save();
+          ctx.lineJoin = 'round';
+          ctx.miterLimit = 2;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 4;
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 14;
+          ctx.strokeText(r, W / 2, y);
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(r, W / 2, y);
+          ctx.restore();
+        });
+      }
     };
 
-    window.scaricaESalvaSlidePronte = async (idP) => {
+    window.scaricaSingolaSlide = (idx) => {
+      const cv = document.getElementById('cv_' + idx);
+      if (!cv) return;
+      cv.toBlob((blob) => {
+        if (!blob) return;
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = u;
+        a.download = `slide_${idx + 1}_tiktok_1080x1920.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 2000);
+      }, 'image/jpeg', 0.94);
+    };
+
+    async function sincronizzaSlideCanvas(idP) {
       const listaB64 = [];
       for (let i = 0; i < 4; i++) {
+        if (!immaginiCanvasCaricate[i]) continue;
         const cv = document.getElementById('cv_' + i);
-        if (!cv) continue;
-        const dataUrl = cv.toDataURL('image/jpeg', 0.93);
-        listaB64.push(dataUrl);
-        const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = `slide_${i + 1}_tiktok_1080x1920.jpg`;
-        a.click();
+        if (cv) listaB64.push(cv.toDataURL('image/jpeg', 0.94));
       }
-      attesa('Salvataggio delle 4 slide pronte nel pacchetto del prodotto...');
-      try {
-        await fetch('/api/studio/salva-slide', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id_prodotto: idP, slide_base64: listaB64 })
-        });
-        await aggiornaDati();
-        avvisa('4 Slide 1080×1920 scaricate e salvate!');
-      } catch (e) { errore(e.message); }
-      finally { attesa(''); }
-    };
-
-    // -------------------- PASSO 3: AVATAR --------------------
-    function disegnaAvatar() {
-      const lista = (statoApp || {}).avatar || [];
-      const box = document.getElementById('grigliaAvatar');
-      box.innerHTML = lista.map(a => {
-        const sel = a.id_avatar === avatarSelezionatoId ? 'selected' : '';
-        const img = a.percorso_foto ? `<img src="/api/immagine?percorso=${encodeURIComponent(a.percorso_foto)}" style="width:100%;height:210px;object-fit:cover;border-radius:12px;margin-bottom:10px;" />` : '';
-        return `
-          <div class="avatar-card ${sel}">
-            ${img}
-            <span class="pill pill-blue" style="margin-bottom:6px;">${esc(a.fascia_eta || 'Universale')}</span>
-            <strong style="display:block;font-size:17px;margin-bottom:4px;">${esc(a.nome)}</strong>
-            <p style="font-size:14px;color:var(--text-soft);margin:0 0 12px;">${esc(a.spiegazione_it)}</p>
-            <div style="display:flex;gap:8px;">
-              <button style="flex:1;padding:10px;" onclick="avatarSelezionatoId='${esc(a.id_avatar)}';disegnaAvatar();avvisa('Stile selezionato!');">
-                ${a.id_avatar === avatarSelezionatoId ? 'In Uso' : 'Usa Questo'}
-              </button>
-              ${a.id_avatar !== 'pov_mani_casa' ? `<button class="danger" style="padding:10px 14px;" onclick="rimuoviAv('${esc(a.id_avatar)}')">Elimina</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.rimuoviAv = async (idA) => {
-      await fetch('/api/avatar/elimina', {
+      if (!listaB64.length) return 0;
+      const r = await fetch('/api/studio/salva-slide', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id_avatar: idA })
+        body: JSON.stringify({ id_prodotto: idP, slide_base64: listaB64 })
       });
-      if (avatarSelezionatoId === idA) avatarSelezionatoId = 'pov_mani_casa';
+      if (!r.ok) throw new Error('Errore salvataggio slide');
+      canvasDaSalvare = false;
       await aggiornaDati();
-    };
+      return listaB64.length;
+    }
 
-    document.getElementById('btnProgettaAvatar').onclick = async () => {
-      attesa('Studio del profilo ideale per il mercato italiano...');
+    window.scaricaZipSlidePronte = async (idP) => {
+      const haFoto = immaginiCanvasCaricate.some(Boolean);
+      if (!haFoto) {
+        errore('Carica almeno una delle foto generate nei riquadri qui sotto prima di scaricare lo ZIP.');
+        return;
+      }
+      attesa('Preparazione archivio ZIP con tutte le slide 1080×1920 pronte...');
       try {
-        const resp = await fetch('/api/avatar/progetta', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id_prodotto: prodottoSelezionatoId,
-            indicazione_utente: document.getElementById('avNicchia').value
-          })
-        });
-        const d = await resp.json();
-        if (!resp.ok) throw new Error(d.errore || 'Errore progetto avatar');
-        const pr = d.progetto;
-        window._promptNuovoAvatar = pr.prompt_nano_banana_3;
-        document.getElementById('avNome').value = pr.titolo_profilo || '';
-        document.getElementById('boxProgettoAvatar').innerHTML = `
-          <div class="slide-box" style="margin-bottom:0;">
-            <strong style="display:block;font-size:16px;">${esc(pr.titolo_profilo)} (${esc(pr.fascia_eta)})</strong>
-            <p style="font-size:14px;color:var(--text-soft);margin:4px 0 10px;">${esc(pr.perche_converte_in_italia)}</p>
-            <button onclick="copiaTesto(window._promptNuovoAvatar, 'Istruzioni Nuovo Volto')">Copia Istruzioni per Google Flow</button>
-          </div>
-        `;
+        const n = await sincronizzaSlideCanvas(idP);
+        // Avvia download singolo file ZIP dal server (non viene mai bloccato da Safari o Chrome!)
+        window.location.href = '/api/studio/scarica-zip?id_prodotto=' + encodeURIComponent(idP);
+        avvisa(`Archivio ZIP con ${n} slide scaricato!`);
       } catch (e) { errore(e.message); }
       finally { attesa(''); }
     };
 
-    document.getElementById('inputFotoAvatar').addEventListener('change', async (e) => {
-      const f = e.target.files[0];
-      e.target.value = '';
-      if (!f) return;
-      attesa('Salvataggio della nuova persona nella tua libreria...');
-      try {
-        const b64 = await fileInBase64(f);
-        const resp = await fetch('/api/avatar/aggiungi-foto', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            nome_file: f.name,
-            base64: b64,
-            nome: document.getElementById('avNome').value,
-            note_stile: document.getElementById('avNicchia').value
-          })
-        });
-        const d = await resp.json();
-        if (!resp.ok) throw new Error(d.errore || 'Errore salvataggio avatar');
-        avatarSelezionatoId = d.avatar_creato.id_avatar;
-        await aggiornaDati();
-        avvisa('Nuova persona salvata e pronta all\'uso!');
-      } catch (err) { errore(err.message); }
-      finally { attesa(''); }
-    });
-
-    // -------------------- PASSO 4: INVIO IPHONE & STATISTICHE --------------------
-    function disegnaInvioERisultati() {
+    // -------------------- PASSO 3: BOZZE TIKTOK & STATISTICHE --------------------
+    function disegnaBozzeERisultati() {
       const lista = (((statoApp || {}).classifica || {}).prodotti_ordinati || []);
       const conn = (statoApp || {}).connettori || {};
       const sel = document.getElementById('selProdottoStat');
@@ -1190,37 +1091,81 @@
         lista.map(p => `<option value="${esc(p.id_prodotto)}" ${p.id_prodotto === prodottoSelezionatoId ? 'selected' : ''}>${esc(p.nome_prodotto)}</option>`).join('');
 
       const prod = lista.find(x => x.id_prodotto === prodottoSelezionatoId) || lista[0];
-      const boxT = document.getElementById('boxInvioTelefono');
+      const box = document.getElementById('boxBozzeTikTok');
       if (!prod) {
-        boxT.innerHTML = `<p class="sub">Nessun prodotto selezionato.</p>`;
+        box.innerHTML = `<p class="sub">Scegli prima un prodotto nel Passo 1.</p>`;
         return;
       }
       const nSlide = (prod.slide_pronte_1080x1920 || []).length;
-      boxT.innerHTML = `
+      const haVideo = Boolean(prod.video_pronto_mp4);
+      const bozzeAttive = conn.bozze_postiz_attivo || conn.bozze_tiktok_token_attivo;
+
+      box.innerHTML = `
         <div class="slide-box">
-          <strong style="display:block;font-size:17px;">${esc(prod.nome_prodotto)}</strong>
-          <div style="font-size:14px;color:var(--text-soft);margin:4px 0 12px;">
-            Slide 1080×1920 salvate: <strong>${nSlide}</strong> ·
-            Stato Telegram: <strong>${conn.telegram_attivo ? 'Collegato' : 'Da collegare qui sotto'}</strong>
+          <strong style="display:block;font-size:17px;margin-bottom:4px;">${esc(prod.nome_prodotto)}</strong>
+          <div style="font-size:14px;color:var(--text-soft);margin-bottom:14px;">
+            Slide 1080×1920 pronte: <strong>${nSlide}</strong> ·
+            Video MP4 caricato: <strong>${haVideo ? 'Sì' : 'No'}</strong> ·
+            Collegamento Bozze TikTok: <strong>${bozzeAttive ? 'Attivo' : 'Da inserire qui sotto'}</strong>
           </div>
-          <button style="width:100%;" onclick="inviaSuIphone('${esc(prod.id_prodotto)}')">
-            Invia Slide e Descrizione al Mio iPhone (Telegram)
+
+          <button class="ghost" style="width:100%;margin-bottom:10px;" onclick="document.getElementById('inVideoMp4').click()">
+            ${haVideo ? 'Sostituisci Video MP4 (scaricato da Google Flow)' : 'Hai generato il Video MP4 su Flow? Caricalo qui'}
           </button>
+          <input type="file" id="inVideoMp4" accept="video/mp4,video/quicktime" style="display:none" onchange="caricaVideoPerBozze('${esc(prod.id_prodotto)}', this.files[0])" />
+
+          <button style="width:100%;margin-bottom:10px;" onclick="mandaInBozzeTikTok('${esc(prod.id_prodotto)}')">
+            Invia Ora Direttamente nelle Bozze di TikTok
+          </button>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${nSlide ? `<button class="sec" style="flex:1;" onclick="window.location.href='/api/studio/scarica-zip?id_prodotto=${encodeURIComponent(prod.id_prodotto)}'">Scarica ZIP sul Mac</button>` : ''}
+            <button class="ghost" style="flex:1;" onclick="inviaSuIphone('${esc(prod.id_prodotto)}')">Invia su Telegram</button>
+          </div>
         </div>
       `;
     }
 
-    window.inviaSuIphone = async (idP) => {
-      attesa('Invio delle slide e della descrizione al tuo iPhone...');
+    window.caricaVideoPerBozze = async (idP, file) => {
+      if (!file) return;
+      attesa('Caricamento del video MP4 nel pacchetto...');
       try {
-        const resp = await fetch('/api/consegna/telegram', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id_prodotto: idP })
+        const b64 = await fileInBase64(file);
+        const r = await fetch('/api/studio/carica-video', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_prodotto: idP, nome_file: file.name, video_base64: b64 })
         });
-        const d = await resp.json();
-        if (!d.inviato) throw new Error(d.errore || 'Invio non riuscito');
-        avvisa(`Inviato al telefono (${d.foto_inviate || 0} foto allegate)!`);
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.errore || 'Errore video');
+        await aggiornaDati();
+        avvisa('Video MP4 pronto per le Bozze TikTok!');
+      } catch (e) { errore(e.message); }
+      finally { attesa(''); }
+    };
+
+    window.mandaInBozzeTikTok = async (idP) => {
+      attesa('Invio diretto nelle Bozze del tuo account TikTok in corso...');
+      try {
+        const r = await fetch('/api/consegna/bozze-tiktok', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_prodotto: idP, tipo_contenuto: 'AUTO' })
+        });
+        const d = await r.json();
+        if (!d.inviato) throw new Error(d.errore || 'Invio alle Bozze non riuscito');
+        avvisa('Inviato! Apri le Notifiche / Bozze nell\'app TikTok sull\'iPhone!');
+      } catch (e) { errore(e.message); }
+      finally { attesa(''); }
+    };
+
+    window.inviaSuIphone = async (idP) => {
+      attesa('Invio su Telegram in corso...');
+      try {
+        const r = await fetch('/api/consegna/telegram', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_prodotto: idP })
+        }).then(x => x.json());
+        if (!r.inviato) throw new Error(r.errore || 'Errore Telegram');
+        avvisa(`Inviato su Telegram (${r.foto_inviate || 0} foto)!`);
       } catch (e) { errore(e.message); }
       finally { attesa(''); }
     };
@@ -1233,21 +1178,17 @@
       try {
         const b64 = await fileInBase64(f);
         const resp = await fetch('/api/risultati/importa', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            base64: b64,
-            id_prodotto: document.getElementById('selProdottoStat').value
-          })
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ base64: b64, id_prodotto: document.getElementById('selProdottoStat').value })
         });
         const d = await resp.json();
         if (!resp.ok) throw new Error(d.errore || 'Errore lettura statistiche');
         const r = d.risultato;
         document.getElementById('boxEsitoStat').innerHTML = `
           <div class="slide-box" style="margin-bottom:0;">
-            <strong>Diagnosi salvata in memoria</strong>
+            <strong>Diagnosi salvata</strong>
             <div style="font-size:14px;margin:6px 0;">${esc(r.diagnosi_chiara_it)}</div>
-            <div style="font-size:14px;color:var(--primary-hover);font-weight:600;">Prossima mossa: ${esc(r.prossima_mossa_consigliata_it)}</div>
+            <div style="font-size:14px;color:var(--primary-hover);font-weight:700;">Prossima mossa: ${esc(r.prossima_mossa_consigliata_it)}</div>
           </div>
         `;
         await aggiornaDati();
@@ -1258,18 +1199,17 @@
 
     document.getElementById('btnSalvaConnettori').onclick = async () => {
       const chiavi = {
+        POSTIZ_API_KEY: document.getElementById('cfgPostiz').value,
+        TIKTOK_ACCESS_TOKEN: document.getElementById('cfgTikTokToken').value,
         TELEGRAM_BOT_TOKEN: document.getElementById('cfgTgToken').value,
         TELEGRAM_CHAT_ID: document.getElementById('cfgTgChat').value,
-        FAL_API_KEY: document.getElementById('cfgFal').value,
-        POSTIZ_API_KEY: document.getElementById('cfgPostiz').value,
       };
       const filtrato = {};
       for (const [k, v] of Object.entries(chiavi)) {
         if (v && v.trim()) filtrato[k] = v.trim();
       }
       const resp = await fetch('/api/connettori/salva', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chiavi: filtrato })
       });
       if (resp.ok) {
@@ -1279,14 +1219,14 @@
     };
 
     document.getElementById('btnVerificaAI').onclick = async () => {
-      attesa('Controllo connessione con il motore Gemini...');
+      attesa('Controllo connessione con Gemini...');
       try {
         const r = await fetch('/api/verifica-gemini').then(x => x.json());
         const st = document.getElementById('statoMotore');
         if (r.ok) {
           st.textContent = `Connesso (${r.latenza_sec}s)`;
           st.className = 'pill pill-VERDE';
-          avvisa(`Connessione perfetta in ${r.latenza_sec} secondi!`);
+          avvisa(`Connesso in ${r.latenza_sec}s!`);
         } else {
           st.textContent = 'Controlla chiave .env';
           st.className = 'pill pill-ROSSO';

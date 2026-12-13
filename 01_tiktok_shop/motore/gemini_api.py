@@ -71,6 +71,7 @@ class Configurazione:
         assicura_cartelle()
         self.ricarica()
         self._modelli_account_cache: Optional[List[str]] = None
+        self._grounding_non_disponibile: bool = False
 
     def ricarica(self) -> None:
         env = carica_env()
@@ -274,6 +275,9 @@ def chiama_gemini_json(
     if not modelli:
         raise ErroreGemini("Nessun modello Gemini disponibile trovato per la tua chiave API.")
 
+    if usa_ricerca_google and config._grounding_non_disponibile:
+        usa_ricerca_google = False
+
     errori: List[str] = []
     for idx_m, modello in enumerate(modelli):
         max_tentativi = 2 if idx_m < 2 else 1
@@ -339,8 +343,19 @@ def chiama_gemini_json(
                     raise ErroreGemini(
                         f"Chiave GEMINI_API_KEY rifiutata (HTTP {e.code}). Controlla la chiave nel file .env. Dettaglio: {dettaglio}"
                     )
-                if e.code == 503 and tentativo + 1 < max_tentativi:
-                    time.sleep(1.5)
+                # Su Google AI Studio Free Tier il tool google_search ha quota 0 (HTTP 429/400/404):
+                # disattivalo subito al primo rifiuto senza bruciare chiamate sugli altri modelli!
+                if usa_ricerca_google and e.code in (400, 404, 429):
+                    config._grounding_non_disponibile = True
+                    return chiama_gemini_json(
+                        prompt=prompt,
+                        percorsi_immagini=percorsi_immagini,
+                        temperatura=temperatura,
+                        timeout_sec=timeout_sec,
+                        usa_ricerca_google=False,
+                    )
+                if e.code in (429, 503) and tentativo + 1 < max_tentativi:
+                    time.sleep(1.8)
                     continue
                 errori.append(f"{modello} -> HTTP {e.code}")
                 break

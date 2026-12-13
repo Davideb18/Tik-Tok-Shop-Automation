@@ -19,13 +19,16 @@ import re
 import shutil
 import tempfile
 from typing import Any, Dict, List, Optional
+import urllib.request
 import uuid
+import xml.etree.ElementTree as ET
 
 from .gemini_api import (
     CARTELLA_DATI,
     ErroreGemini,
     assicura_cartelle,
     chiama_gemini_json,
+    contesto_ssl,
     fase_calendario,
 )
 from .ritaglio_foto import ritaglia_foto_prodotto
@@ -571,35 +574,74 @@ nome_prodotto, venditore, categoria, prezzo_visibile_eur, prezzo_listino_eur, co
     return creati
 
 
+def _raccogli_segnali_web_italia_gratis(timeout_sec: int = 5) -> Tuple_segnali:
+    """Raccoglie trend e notizie shopping/regali reali in Italia da feed RSS pubblici gratuiti (0 quota API)."""
+    titoli: List[str] = []
+    fonti: List[Dict[str, str]] = []
+    feed_urls = [
+        "https://news.google.com/rss/search?q=TikTok+Shop+Italia+prodotti+OR+virali&hl=it&gl=IT&ceid=IT:it",
+        "https://news.google.com/rss/search?q=idee+regalo+accessori+casa+beauty+Italia&hl=it&gl=IT&ceid=IT:it",
+        "https://trends.google.com/trending/rss?geo=IT",
+    ]
+    headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36"}
+    for u in feed_urls:
+        try:
+            req = urllib.request.Request(u, headers=headers, method="GET")
+            with urllib.request.urlopen(req, timeout=timeout_sec, context=contesto_ssl()) as resp:
+                raw_xml = resp.read()
+            root = ET.fromstring(raw_xml)
+            for item in root.findall(".//item")[:6]:
+                t_el = item.find("title")
+                l_el = item.find("link")
+                t = (t_el.text or "").strip() if t_el is not None else ""
+                lnk = (l_el.text or "").strip() if l_el is not None else ""
+                if t and t not in titoli:
+                    titoli.append(t)
+                    if lnk and len(fonti) < 6:
+                        fonti.append({"titolo": t[:70], "url": lnk})
+        except Exception:
+            continue
+    return titoli, fonti
+
+
+Tuple_segnali = tuple  # type: ignore
+
+
 def cerca_opportunita_mercato_italia(
     quanti: int = 4,
     aggiungi_al_catalogo: bool = True,
     data_rif: Optional[date] = None,
 ) -> Dict[str, Any]:
-    """Cerca sul web in tempo reale prodotti ad alta conversione in Italia (priorità oggetti auto-esplicativi 12-32 EUR)."""
+    """Individua prodotti solidi ad alta conversione in Italia combinando feed web live gratuiti + analisi Gemini (0 quota Grounding)."""
     contesto = fase_calendario(data_rif)
     esistenti = [p.get("nome_prodotto", "") for p in carica_catalogo()[:25]]
     lezioni = carica_lezioni_conversione()[-5:]
+    segnali_live, fonti_live = _raccogli_segnali_web_italia_gratis(timeout_sec=5)
 
-    prompt = f"""Usa Google Search per individuare {quanti} prodotti REALI e molto richiesti ora in Italia ({contesto['data_iso']}, {contesto['titolo']}) su TikTok Shop Italia e Amazon Movers & Shakers Italia, ideali per un profilo con 76% donne 18-34 anni.
+    prompt = f"""Sei un analista senior di TikTok Shop Italia ({contesto['data_iso']}, {contesto['titolo']}).
+Individua {quanti} tipologie di prodotto REALI, specifiche e molto vendute in questo momento nel Marketplace TikTok Shop Italia per un pubblico composto al 76% da donne italiane 18-34 anni (più acquirenti regali/casa).
+Segnali e notizie live dall'Italia letti ora sul web: {segnali_live[:14] if segnali_live else 'usa i trend stagionali reali del mercato italiano di questo mese'}.
+
 REGOLE DI SELEZIONE MERCATO:
-1. Scegli SOLO OGGETTI SOLIDI AUTO-ESPLICATIVI (Beauty & Hair Tools non liquidi come spazzole termiche/bigodini seta/specchi LED/organizer trucco, Accessori Cozy & Scrivania/Casa inverno, Accessori Moda/Regalo donna senza taglia S/M/L). EVITA creme, sieri e liquidi da spalmare sul viso!
+1. Scegli SOLO OGGETTI SOLIDI AUTO-ESPLICATIVI che si capiscono in 2 secondi in foto/video (Beauty & Hair Tools non liquidi come spazzole termiche/bigodini seta/specchi LED/organizer trucco, Accessori Cozy & Scrivania/Casa inverno come scaldamani/lampade/tazze termiche, Accessori Moda/Regalo donna senza taglia S/M/L come borse/portagioie/sciarpe). EVITA creme, sieri e liquidi da spalmare sul viso!
 2. Fascia scontrino d'impulso italiano: 12€ - 32€ (1-2 pezzi semplici).
-3. Non ripetere questi prodotti già in catalogo: {esistenti}.
+3. Non ripetere questi prodotti già presenti nel catalogo utente: {esistenti}.
 {f"4. Tieni conto di questi risultati reali passati del profilo: {lezioni}" if lezioni else ""}
 
-Riporta SOLO prodotti reali verificati sul web. Restituisci JSON con chiave "opportunita": lista di oggetti con:
-- nome_prodotto (nome chiaro italiano)
+Restituisci ESCLUSIVAMENTE questo JSON con chiave "opportunita": lista di {quanti} oggetti con:
+- nome_prodotto (nome chiaro del prodotto come si trova su TikTok Shop Italia, senza inventare marchi inesistenti)
 - categoria ("Beauty Tools" | "Accessori & Cozy" | "Casa & Scrivania" | "Moda & Regali")
-- fascia_prezzo_reale_eur (numero medio reale in euro trovato online, es. 19.90)
-- perché_vende_ora_in_italia (1 frase concreta basata sui trend reali)
-- parole_ricerca_marketplace (2-4 parole per trovarlo subito nel Marketplace TikTok Shop sull'iPhone)
+- fascia_prezzo_reale_eur (prezzo medio tipico in euro su TikTok Shop Italia, es. 19.90)
+- perché_vende_ora_in_italia (1 frase concreta sul problema pratico o desiderio che risolve ora)
+- parole_ricerca_marketplace (2-3 parole semplici in italiano da cercare nel Marketplace TikTok Shop sull'iPhone)
 - variante_singola_bloccata_en (descrizione fisica inglese di 25 parole dell'oggetto)"""
 
-    ris, meta = chiama_gemini_json(prompt, temperatura=0.25, timeout_sec=45, usa_ricerca_google=True)
+    # Usa usa_ricerca_google=False perché il piano gratuito Google AI Studio blocca con HTTP 429 il tool google_search a pagamento
+    ris, meta = chiama_gemini_json(prompt, temperatura=0.3, timeout_sec=35, usa_ricerca_google=False)
     opp_raw = ris.get("opportunita") or []
     nuovi_records: List[Dict[str, Any]] = []
     catalogo = carica_catalogo()
+    fonti_finali = fonti_live or (meta.get("fonti_web") or [])
 
     for op in opp_raw[:quanti]:
         if not isinstance(op, dict) or not str(op.get("nome_prodotto") or "").strip():
@@ -623,7 +665,7 @@ Riporta SOLO prodotti reali verificati sul web. Restituisci JSON con chiave "opp
             "origine": "MERCATO_WEB_LIVE",
             "note_utente": str(op.get("perché_vende_ora_in_italia") or ""),
             "parole_ricerca_marketplace": str(op.get("parole_ricerca_marketplace") or op["nome_prodotto"]),
-            "fonti_web": (meta.get("fonti_web") or [])[:4],
+            "fonti_web": fonti_finali[:4],
             "galleria_immagini": [],
             "indice_foto_riferimento": 0,
             "percorso_foto_riferimento": "",
@@ -642,7 +684,8 @@ Riporta SOLO prodotti reali verificati sul web. Restituisci JSON con chiave "opp
 
     return {
         "trovati": nuovi_records,
-        "fonti_web": meta.get("fonti_web") or [],
+        "fonti_web": fonti_finali,
+        "segnali_letti": len(segnali_live),
         "modello_usato": meta.get("modello_usato", ""),
         "durata_sec": meta.get("durata_sec", 0),
     }

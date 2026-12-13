@@ -31,9 +31,12 @@ from .catalogo_prodotti import (
 )
 from .consegna_e_risultati import (
     aggiorna_chiavi_connettori,
+    crea_zip_slide_pronte,
     importa_screenshot_statistiche,
+    invia_diretto_in_bozze_tiktok,
     invia_pacchetto_su_iphone,
     salva_slide_pronte_1080x1920,
+    salva_video_prodotto,
     stato_connettori,
 )
 from .gemini_api import (
@@ -141,6 +144,23 @@ class GestorePannello(BaseHTTPRequestHandler):
             self._json({"avatar": carica_libreria_avatar()})
             return
 
+        if rotta == "/api/studio/scarica-zip":
+            qs = urllib.parse.parse_qs(parsed.query)
+            id_p = (qs.get("id_prodotto") or [""])[0]
+            try:
+                prod = ottieni_prodotto(id_p)
+                dati_zip = crea_zip_slide_pronte(id_p)
+                slug = (prod or {}).get("slug") or "tiktok"
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "application/zip")
+                self.send_header("Content-Length", str(len(dati_zip)))
+                self.send_header("Content-Disposition", f'attachment; filename="carosello_{slug}_1080x1920.zip"')
+                self.end_headers()
+                self.wfile.write(dati_zip)
+            except Exception as exc:
+                self._json({"errore": str(exc)}, HTTPStatus.BAD_REQUEST)
+            return
+
         if rotta == "/api/immagine":
             qs = urllib.parse.parse_qs(parsed.query)
             percorso_str = (qs.get("percorso") or [""])[0]
@@ -239,6 +259,23 @@ class GestorePannello(BaseHTTPRequestHandler):
                 immagini_b64 = dati.get("slide_base64") or []
                 percorsi = salva_slide_pronte_1080x1920(id_p, immagini_b64)
                 self._json({"salvate": len(percorsi), "percorsi": percorsi, "prodotto": ottieni_prodotto(id_p)})
+                return
+
+            if rotta == "/api/studio/carica-video":
+                id_p = str(dati.get("id_prodotto") or "").strip()
+                b64_v = str(dati.get("video_base64") or "").strip()
+                if not b64_v:
+                    self._json({"errore": "Nessun file video ricevuto."}, HTTPStatus.BAD_REQUEST)
+                    return
+                percorso_v = salva_video_prodotto(id_p, b64_v, str(dati.get("nome_file") or "video.mp4"))
+                self._json({"video_salvato": percorso_v, "prodotto": ottieni_prodotto(id_p)})
+                return
+
+            if rotta == "/api/consegna/bozze-tiktok":
+                id_p = str(dati.get("id_prodotto") or "").strip()
+                tipo = str(dati.get("tipo_contenuto") or "AUTO")
+                esito = invia_diretto_in_bozze_tiktok(id_p, tipo_contenuto=tipo)
+                self._json(esito)
                 return
 
             if rotta == "/api/avatar/progetta":

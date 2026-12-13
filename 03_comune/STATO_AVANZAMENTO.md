@@ -1,11 +1,11 @@
-# Stato Avanzamento Progetto — TikTok Shop Studio v2
+# Stato Avanzamento Progetto — TikTok Shop Studio v2.1
 
 Ultimo aggiornamento: 2026-12-13
 
-## Completato (Studio v2)
-- [x] **Dashboard Chiara Bianca & Azzurra** (`01_tiktok_shop/interfaccia.html`): testi grandi, pulsanti chiari, flusso lineare in 4 passi comprensibile da chiunque, zero scritte tecniche inutili.
-- [x] **Catalogo Multi-Foto & Classifica 0–100** (`01_tiktok_shop/motore/catalogo_prodotti.py`): caricamento di più screenshot/foto per lo stesso prodotto, scelta automatica della foto più pulita, importazione intere classifiche da screenshot, ricerca mercato live Italia, filtro *Oggetto Auto-Esplicativo vs Crema Viso*, riconoscimento automatico prezzo reale vs coupon benvenuto 0,70€.
-- [x] **Libreria Multi-Avatar & Casting Automatico** (`01_tiktok_shop/motore/libreria_avatar.py`): selezione automatica tra *Solo Mani & Casa Vera* e Avatar salvati, più progettista guidato di nuovi volti calibrati sul target italiano.
-- [x] **Regista Creativo con Restyling Completo Foto Prodotto** (`01_tiktok_shop/motore/generatore.py`): 4 foto tutte rifatte pulite isolando 1 singola variante reale (addio collage sporchi dei venditori), Idea Video Particolare anti-massa e Video 10s compatibile sia con Google Flow (0€) sia con Kling 3.0.
-- [x] **Stampante Slide `1080x1920` + Consegna Telegram + Lettura Statistiche** (`01_tiktok_shop/motore/consegna_e_risultati.py`): compositore Canvas integrato con scritte in Safe Zone, invio foto+testi su iPhone via Telegram, lettura screenshot statistiche TikTok Studio e predisposizione chiavi future `fal.ai` / `Postiz`.
-- [x] **Suite Test Automatici**: 8/8 test superati (`python3 01_tiktok_shop/comando.py test`).
+## Completato (Studio v2.1)
+- [x] **Dashboard Semplificata in 3 Passi** (`01_tiktok_shop/interfaccia.html`): flusso lineare `Passo 1: Scegli Prodotto` -> `Passo 2: Crea Foto e Video` -> `Passo 3: Manda in Bozze TikTok`. Creazione volto ricorrente spostata in menu richiudibile opzionale dentro il Passo 2.
+- [x] **Realismo Foto Anti-AI + Mano Femminile POV** (`01_tiktok_shop/motore/generatore.py`): rimozione automatica dei cliché AI (`fairy lights`, `open notebook`, `handwritten`, `potted succulent`, `steaming mug`, `shallow depth of field`, `bokeh`, `golden hour`), imposizione fuoco profondo `f/2.4` 26mm iPhone con sfondo nitido, inquadratura casuale decentrata, singola mano femminile giovane (mai mani maschili rigide), Slide 3 macro su tessuto/materiale e copy italiano spontaneo non-televendita.
+- [x] **Tipografia Nativa TikTok + Filtro Sensore iPhone + Download `.ZIP` Unico** (`01_tiktok_shop/interfaccia.html`, `01_tiktok_shop/motore/consegna_e_risultati.py`): font `Plus Jakarta Sans` 800 bianco con contorno nero arrotondato `14px` e interlinea ariosa `88px` (senza targhette bianche separate), selettore stile/posizione, micro-grana sensore iPhone (`saturate(0.91) contrast(0.97)`), sincronizzazione automatica Canvas->Server e download `.ZIP` 1-click (`GET /api/studio/scarica-zip`) mai bloccato dal browser.
+- [x] **Invio Diretto nelle Bozze App TikTok** (`01_tiktok_shop/motore/consegna_e_risultati.py`, `01_tiktok_shop/motore/pannello_web.py`): supporto completo a **Postiz API** (`POST /upload` + `POST /posts` con `content_posting_method: "UPLOAD"` per Caroselli Foto e Video MP4) e **TikTok Content Posting API ufficiale** (`/v2/post/publish/inbox/video/init/` `FILE_UPLOAD` per Video MP4 via `TIKTOK_ACCESS_TOKEN`), oltre a Telegram e lettura screenshot statistiche TikTok Studio.
+- [x] **Ricerca Mercato Free-Tier Senza `HTTP 429`** (`01_tiktok_shop/motore/catalogo_prodotti.py`, `01_tiktok_shop/motore/gemini_api.py`): segnali live RSS Italia (`Google News` + `Google Trends`) + chiamata standard `usa_ricerca_google=False`.
+- [x] **Suite Test Automatici**: `12/12` test superati (`python3 01_tiktok_shop/comando.py test`).
