@@ -30,6 +30,7 @@ from motore.consegna_e_risultati import (
     invia_diretto_in_bozze_tiktok,
     salva_slide_pronte_1080x1920,
     salva_video_prodotto,
+    verifica_connessione_zernio,
 )
 from motore.gemini_api import CARTELLA_PACCHETTI, config, contesto_ssl
 from motore.generatore import genera_piano_studio, sanifica_prompt_visivo
@@ -321,6 +322,8 @@ class TestTikTokShopStudioV2(unittest.TestCase):
         self.assertIn("scaricaZipSlidePronte", html)
         self.assertIn("sincronizzaSlideCanvas", html)
         self.assertIn("mandaInBozzeTikTok", html)
+        self.assertIn("cfgZernio", html)
+        self.assertIn("btnTestaZernio", html)
         self.assertNotIn("id=\"tab4\"", html)
 
         c_st, body_st = chiama_http(b"GET /api/stato HTTP/1.0\r\nHost: localhost\r\n\r\n")
@@ -494,6 +497,110 @@ class TestTikTokShopStudioV2(unittest.TestCase):
                 self.assertTrue(esito_tt["inviato"])
                 self.assertEqual(esito_tt["publish_id"], "pub_123")
                 self.assertEqual(len(chiamate_tt), 2)
+        finally:
+            img.unlink(missing_ok=True)
+
+    def test_13_invio_diretto_bozze_zernio_carosello_e_video(self) -> None:
+        img = self._crea_jpeg_temp()
+        try:
+            with patch(
+                "motore.catalogo_prodotti.chiama_gemini_json",
+                return_value=({"nome_prodotto": "Scaldamani Rosa", "prezzo_visibile_eur": 14.90, "commissione_eur": 2.40}, {}),
+            ):
+                prod = aggiungi_prodotto_multifoto([img])
+                self._prod_creati.append(prod["id_prodotto"])
+
+            b64_img = "data:image/jpeg;base64," + base64.b64encode(img.read_bytes()).decode("ascii")
+            salva_slide_pronte_1080x1920(prod["id_prodotto"], [b64_img, b64_img, b64_img])
+            b64_vid = "data:video/mp4;base64," + base64.b64encode(b"\x00\x00\x00\x18ftypmp42fakevideo").decode("ascii")
+            salva_video_prodotto(prod["id_prodotto"], b64_vid, "demo.mp4")
+
+            post_inviati = []
+
+            class _RespMock:
+                def __init__(self, payload: dict):
+                    self._raw = json.dumps(payload).encode("utf-8")
+
+                def read(self) -> bytes:
+                    return self._raw
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args):
+                    return False
+
+            def finto_urlopen_zernio(req, timeout=30, context=None):
+                url = req.full_url
+                headers_lower = {k.lower(): v for k, v in req.header_items()}
+                if url.endswith("/accounts"):
+                    self.assertEqual(headers_lower.get("authorization"), "Bearer zk_free_test")
+                    return _RespMock(
+                        {
+                            "accounts": [
+                                {"_id": "acc_tt_99", "platform": "tiktok", "username": "profilo_italia", "isActive": True}
+                            ]
+                        }
+                    )
+                if url.endswith("/media/presign"):
+                    body = json.loads(req.data.decode("utf-8"))
+                    ext = "mp4" if "video" in body["contentType"] else "jpg"
+                    return _RespMock(
+                        {
+                            "uploadUrl": f"https://bucket.r2.cloudflarestorage.com/tmp/{body['filename']}",
+                            "publicUrl": f"https://media.zernio.com/tmp/{body['filename']}.{ext}",
+                        }
+                    )
+                if "r2.cloudflarestorage.com" in url:
+                    self.assertEqual(req.get_method(), "PUT")
+                    # R2 presigned PUT NON deve avere Authorization header
+                    self.assertNotIn("authorization", headers_lower)
+                    return _RespMock({})
+                if url.endswith("/posts"):
+                    body = json.loads(req.data.decode("utf-8"))
+                    post_inviati.append(body)
+                    return _RespMock({"post": {"_id": "post_z_1", "status": "published"}})
+                raise AssertionError(f"URL Zernio inatteso: {url}")
+
+            with patch(
+                "motore.consegna_e_risultati.carica_env",
+                return_value={"ZERNIO_API_KEY": "zk_free_test"},
+            ), patch("urllib.request.urlopen", side_effect=finto_urlopen_zernio):
+                chk = verifica_connessione_zernio()
+                self.assertTrue(chk["ok"])
+                self.assertTrue(chk["tiktok_collegato"])
+                self.assertEqual(chk["tiktok_username"], "profilo_italia")
+
+                esito_foto = invia_diretto_in_bozze_tiktok(prod["id_prodotto"], tipo_contenuto="FOTO")
+                self.assertTrue(esito_foto["inviato"])
+                self.assertEqual(esito_foto["elementi_inviati"], 3)
+                self.assertEqual(esito_foto["tipo_inviato"], "CAROSELLO_FOTO")
+
+                esito_vid = invia_diretto_in_bozze_tiktok(prod["id_prodotto"], tipo_contenuto="VIDEO")
+                self.assertTrue(esito_vid["inviato"])
+                self.assertEqual(esito_vid["elementi_inviati"], 1)
+                self.assertEqual(esito_vid["tipo_inviato"], "VIDEO_MP4")
+
+            self.assertEqual(len(post_inviati), 2)
+            # Verifica Carosello Foto -> Bozze TikTok (Titolo corto <= 85 char separato da Descrizione + musica opzionale)
+            p_foto = post_inviati[0]
+            self.assertTrue(p_foto["publishNow"])
+            self.assertEqual(p_foto["platforms"][0]["accountId"], "acc_tt_99")
+            self.assertEqual(p_foto["mediaItems"][0]["type"], "image")
+            self.assertEqual(p_foto["tiktokSettings"]["media_type"], "photo")
+            self.assertTrue(p_foto["tiktokSettings"]["draft"])
+            self.assertFalse(p_foto["tiktokSettings"]["auto_add_music"])
+            self.assertLessEqual(len(p_foto["tiktokSettings"]["title"]), 85)
+            self.assertNotIn("#", p_foto["tiktokSettings"]["title"])
+            self.assertNotEqual(p_foto["tiktokSettings"]["title"], p_foto["tiktokSettings"]["description"])
+            self.assertTrue(p_foto["tiktokSettings"]["content_preview_confirmed"])
+            self.assertTrue(p_foto["tiktokSettings"]["express_consent_given"])
+
+            # Verifica Video MP4 -> Bozze TikTok
+            p_vid = post_inviati[1]
+            self.assertEqual(p_vid["mediaItems"][0]["type"], "video")
+            self.assertEqual(p_vid["tiktokSettings"]["media_type"], "video")
+            self.assertTrue(p_vid["tiktokSettings"]["draft"])
         finally:
             img.unlink(missing_ok=True)
 

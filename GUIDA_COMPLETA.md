@@ -35,10 +35,11 @@ Poi apri o aggiorna nel browser: **`http://127.0.0.1:8080`**
 - **Volto opzionale**: se per un prodotto moda/capelli vuoi creare un volto ricorrente, apri la tendina *"Opzionale: vuoi creare e salvare un volto ricorrente?"* in cima al Passo 2.
 
 ### Passo 3 — Manda in Bozze TikTok & Statistiche
-- **Invio diretto nelle Bozze dell'app TikTok**:
-  1. **Foto Carosello + Video MP4 (Consigliato — Postiz)**: collega una sola volta il tuo account TikTok su Postiz e incolla la `POSTIZ_API_KEY` in fondo al Passo 3. Quando premi **"Invia Ora Direttamente nelle Bozze di TikTok"**, le slide `1080×1920` (o il video MP4 caricato) arrivano come notifica pronta nelle **Bozze / Inbox** della tua app TikTok sull'iPhone: apri la bozza, tocchi *"Aggiungi link -> Prodotto"* (Carrello Arancione), scegli una musica italiana in trend e pubblichi.
-  2. **Solo Video MP4 gratis (Token TikTok Developer)**: in alternativa puoi incollare un `TIKTOK_ACCESS_TOKEN` con permesso `video.upload` per mandare i file `.mp4` dritti nell'Inbox dell'app TikTok.
-  3. **Alternativa rapida gratis (Telegram)**: invia slide `1080×1920` + descrizione già pronte sul telefono.
+- **Invio diretto nelle Bozze dell'app TikTok (Gratis 0€/mese con Zernio)**:
+  1. Su **`zernio.com`** (piano gratis fino a 2 account, zero carta) collega il tuo profilo TikTok e genera una **API Key**.
+  2. Incollala nel riquadro **Collega Zernio** del Passo 3 -> premi **Salva Chiave** -> premi **Testa Connessione Zernio** (ti conferma `@tuoprofilo`).
+  3. Premi **"Invia Carosello Foto nelle Bozze di TikTok"** (o **"Invia Video MP4 nelle Bozze di TikTok"**): le slide `1080×1920` o il video arrivano come notifica pronta nelle **Bozze / Inbox** dell'app TikTok sull'iPhone -> tocchi *"Aggiungi link -> Prodotto"* (Carrello Arancione), scegli una musica italiana in trend e pubblichi.
+  4. Altre opzioni facoltative (Postiz, Token TikTok Developer, Telegram) restano disponibili nella tendina in fondo al Passo 3.
 
 ---
 

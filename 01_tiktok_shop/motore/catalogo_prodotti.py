@@ -25,6 +25,8 @@ import xml.etree.ElementTree as ET
 
 from .gemini_api import (
     CARTELLA_DATI,
+    CARTELLA_IMMAGINI,
+    CARTELLA_PACCHETTI,
     ErroreGemini,
     assicura_cartelle,
     chiama_gemini_json,
@@ -147,6 +149,12 @@ def elimina_prodotto(id_prodotto: str) -> bool:
     cartella_p = CARTELLA_PRODOTTI_MEDIA / id_prodotto
     if cartella_p.exists():
         shutil.rmtree(cartella_p, ignore_errors=True)
+    cartella_sl = CARTELLA_PACCHETTI / f"slide_pronte_{id_prodotto}"
+    if cartella_sl.exists():
+        shutil.rmtree(cartella_sl, ignore_errors=True)
+    if CARTELLA_IMMAGINI.exists():
+        for residuo in CARTELLA_IMMAGINI.glob(f"{id_prodotto}_*"):
+            residuo.unlink(missing_ok=True)
     return True
 
 
@@ -473,7 +481,7 @@ Restituisci ESCLUSIVAMENTE questo JSON:
         ritagliata = ritaglia_foto_prodotto(foto_salvate[idx_best], f"{id_prod}_{valutato['slug']}")
         if ritagliata and ritagliata.exists():
             dest_rif = cartella_prod / "riferimento_principale.jpg"
-            shutil.copy2(ritagliata, dest_rif)
+            shutil.move(str(ritagliata), str(dest_rif))
             percorso_rif = str(dest_rif.resolve())
     else:
         idx_best = 0
@@ -512,7 +520,7 @@ def cambia_foto_riferimento(id_prodotto: str, nuovo_indice: int) -> Dict[str, An
     rit = ritaglia_foto_prodotto(src, f"{id_prodotto}_{prod['slug']}_v{nuovo_indice}")
     dest_rif = CARTELLA_PRODOTTI_MEDIA / id_prodotto / "riferimento_principale.jpg"
     if rit and rit.exists():
-        shutil.copy2(rit, dest_rif)
+        shutil.move(str(rit), str(dest_rif))
 
     aggiornato = aggiorna_prodotto(
         id_prodotto,

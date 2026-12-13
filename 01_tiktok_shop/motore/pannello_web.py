@@ -38,6 +38,7 @@ from .consegna_e_risultati import (
     salva_slide_pronte_1080x1920,
     salva_video_prodotto,
     stato_connettori,
+    verifica_connessione_zernio,
 )
 from .gemini_api import (
     CARTELLA_DATI,
@@ -134,6 +135,10 @@ class GestorePannello(BaseHTTPRequestHandler):
 
         if rotta == "/api/verifica-gemini":
             self._json(verifica_connessione_gemini())
+            return
+
+        if rotta == "/api/consegna/verifica-zernio":
+            self._json(verifica_connessione_zernio())
             return
 
         if rotta == "/api/prodotti":
@@ -274,7 +279,8 @@ class GestorePannello(BaseHTTPRequestHandler):
             if rotta == "/api/consegna/bozze-tiktok":
                 id_p = str(dati.get("id_prodotto") or "").strip()
                 tipo = str(dati.get("tipo_contenuto") or "AUTO")
-                esito = invia_diretto_in_bozze_tiktok(id_p, tipo_contenuto=tipo)
+                auto_music = bool(dati.get("auto_add_music", False))
+                esito = invia_diretto_in_bozze_tiktok(id_p, tipo_contenuto=tipo, auto_add_music=auto_music)
                 self._json(esito)
                 return
 

@@ -377,23 +377,38 @@
       </div>
 
       <div class="card">
-        <h2>Configura Invio Automatico alle Bozze TikTok (Una Volta Sola)</h2>
-        <p class="sub">Per far arrivare sia Caroselli Foto sia Video direttamente nelle Bozze dell'app TikTok, collega il tuo account TikTok su <strong>Postiz</strong> e incolla qui la chiave API (oppure usa il Token TikTok diretto per i soli video MP4, o Telegram gratis).</p>
-        <div class="grid-equal">
+        <h2>Collega Zernio (Gratis 0€/mese — Una Volta Sola)</h2>
+        <p class="sub">Su <strong>zernio.com</strong> collega il tuo profilo TikTok, genera una <strong>API Key</strong> e incollala qui sotto: manda sia Caroselli Foto sia Video MP4 dritti nelle <strong>Bozze / Notifiche</strong> della tua app TikTok.</p>
+        <div class="grid-equal" style="align-items:end;">
           <div>
-            <label>Chiave API Postiz (consigliato: manda Foto e Video in Bozze TikTok)</label>
-            <input id="cfgPostiz" placeholder="Incolla qui la tua API Key di Postiz" />
-            <label>Token Diretto TikTok Developer (alternativa gratuita solo per Video MP4)</label>
-            <input id="cfgTikTokToken" placeholder="Facoltativo: Access Token con permesso video.upload" />
+            <label style="margin-top:0;">Zernio API Key (Gratis fino a 2 account social)</label>
+            <input id="cfgZernio" placeholder="Incolla qui la tua chiave API di Zernio" />
           </div>
-          <div>
-            <label>Telegram — Codice Bot (@BotFather, invio rapido alternativo)</label>
-            <input id="cfgTgToken" placeholder="Facoltativo: 123456789:ABC..." />
-            <label>Telegram — Il Tuo Chat ID</label>
-            <input id="cfgTgChat" placeholder="Facoltativo: 987654321" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="btnSalvaConnettori" style="flex:1;">Salva Chiave</button>
+            <button id="btnTestaZernio" class="sec" style="flex:1;">Testa Connessione Zernio</button>
           </div>
         </div>
-        <button id="btnSalvaConnettori" style="margin-top:16px;">Salva Collegamenti</button>
+        <div id="boxEsitoZernio" style="margin-top:12px;"></div>
+
+        <details style="margin-top:16px;">
+          <summary>Altre opzioni facoltative (Postiz, Token TikTok Developer o Telegram)</summary>
+          <div class="grid-equal" style="margin-top:12px;">
+            <div>
+              <label>Chiave API Postiz (alternativa a Zernio)</label>
+              <input id="cfgPostiz" placeholder="Facoltativo: API Key Postiz" />
+              <label>Token Diretto TikTok Developer (solo Video MP4)</label>
+              <input id="cfgTikTokToken" placeholder="Facoltativo: Access Token con permesso video.upload" />
+            </div>
+            <div>
+              <label>Telegram — Codice Bot (@BotFather)</label>
+              <input id="cfgTgToken" placeholder="Facoltativo: 123456789:ABC..." />
+              <label>Telegram — Il Tuo Chat ID</label>
+              <input id="cfgTgChat" placeholder="Facoltativo: 987654321" />
+            </div>
+          </div>
+          <button class="sec" style="margin-top:12px;" onclick="document.getElementById('btnSalvaConnettori').click()">Salva Opzioni Extra</button>
+        </details>
       </div>
     </section>
   </main>
@@ -1098,7 +1113,19 @@
       }
       const nSlide = (prod.slide_pronte_1080x1920 || []).length;
       const haVideo = Boolean(prod.video_pronto_mp4);
-      const bozzeAttive = conn.bozze_postiz_attivo || conn.bozze_tiktok_token_attivo;
+      const bozzeAttive = conn.bozze_zernio_attivo || conn.bozze_postiz_attivo || conn.bozze_tiktok_token_attivo;
+      const nomeCanale = conn.bozze_zernio_attivo ? 'Zernio Attivo (0€)' : (conn.bozze_postiz_attivo ? 'Postiz Attivo' : (conn.bozze_tiktok_token_attivo ? 'Token TikTok Attivo' : 'Incolla Chiave Zernio qui sotto'));
+
+      let bottoniInvio = '';
+      if (nSlide > 0) {
+        bottoniInvio += `<button style="width:100%;margin-bottom:10px;" onclick="mandaInBozzeTikTok('${esc(prod.id_prodotto)}', 'FOTO')">Invia Carosello Foto (${nSlide} Slide) nelle Bozze di TikTok</button>`;
+      }
+      if (haVideo) {
+        bottoniInvio += `<button class="${nSlide > 0 ? 'sec' : ''}" style="width:100%;margin-bottom:10px;" onclick="mandaInBozzeTikTok('${esc(prod.id_prodotto)}', 'VIDEO')">Invia Video MP4 nelle Bozze di TikTok</button>`;
+      }
+      if (!bottoniInvio) {
+        bottoniInvio = `<button style="width:100%;margin-bottom:10px;" onclick="mandaInBozzeTikTok('${esc(prod.id_prodotto)}', 'AUTO')">Invia Ora Direttamente nelle Bozze di TikTok</button>`;
+      }
 
       box.innerHTML = `
         <div class="slide-box">
@@ -1106,7 +1133,7 @@
           <div style="font-size:14px;color:var(--text-soft);margin-bottom:14px;">
             Slide 1080×1920 pronte: <strong>${nSlide}</strong> ·
             Video MP4 caricato: <strong>${haVideo ? 'Sì' : 'No'}</strong> ·
-            Collegamento Bozze TikTok: <strong>${bozzeAttive ? 'Attivo' : 'Da inserire qui sotto'}</strong>
+            Bozze TikTok: <strong style="color:${bozzeAttive ? '#15803d' : '#b45309'};">${nomeCanale}</strong>
           </div>
 
           <button class="ghost" style="width:100%;margin-bottom:10px;" onclick="document.getElementById('inVideoMp4').click()">
@@ -1114,9 +1141,12 @@
           </button>
           <input type="file" id="inVideoMp4" accept="video/mp4,video/quicktime" style="display:none" onchange="caricaVideoPerBozze('${esc(prod.id_prodotto)}', this.files[0])" />
 
-          <button style="width:100%;margin-bottom:10px;" onclick="mandaInBozzeTikTok('${esc(prod.id_prodotto)}')">
-            Invia Ora Direttamente nelle Bozze di TikTok
-          </button>
+          <label style="display:flex;align-items:center;gap:8px;margin:0 0 12px;font-weight:600;font-size:14px;cursor:pointer;">
+            <input type="checkbox" id="chkMusicaAuto" style="width:auto;margin:0;" />
+            Musica automatica TikTok (lascia spento per scegliere un suono virale dai Preferiti in 2 secondi)
+          </label>
+
+          ${bottoniInvio}
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             ${nSlide ? `<button class="sec" style="flex:1;" onclick="window.location.href='/api/studio/scarica-zip?id_prodotto=${encodeURIComponent(prod.id_prodotto)}'">Scarica ZIP sul Mac</button>` : ''}
@@ -1143,16 +1173,17 @@
       finally { attesa(''); }
     };
 
-    window.mandaInBozzeTikTok = async (idP) => {
-      attesa('Invio diretto nelle Bozze del tuo account TikTok in corso...');
+    window.mandaInBozzeTikTok = async (idP, tipo = 'AUTO') => {
+      attesa('Caricamento su Zernio e invio diretto nelle Bozze del tuo account TikTok...');
       try {
+        const chk = document.getElementById('chkMusicaAuto');
         const r = await fetch('/api/consegna/bozze-tiktok', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id_prodotto: idP, tipo_contenuto: 'AUTO' })
+          body: JSON.stringify({ id_prodotto: idP, tipo_contenuto: tipo, auto_add_music: Boolean(chk && chk.checked) })
         });
         const d = await r.json();
         if (!d.inviato) throw new Error(d.errore || 'Invio alle Bozze non riuscito');
-        avvisa('Inviato! Apri le Notifiche / Bozze nell\'app TikTok sull\'iPhone!');
+        avvisa(`Inviato (${d.metodo || 'Bozze TikTok'})! Apri le Notifiche nell'app TikTok sull'iPhone!`);
       } catch (e) { errore(e.message); }
       finally { attesa(''); }
     };
@@ -1199,6 +1230,7 @@
 
     document.getElementById('btnSalvaConnettori').onclick = async () => {
       const chiavi = {
+        ZERNIO_API_KEY: document.getElementById('cfgZernio').value,
         POSTIZ_API_KEY: document.getElementById('cfgPostiz').value,
         TIKTOK_ACCESS_TOKEN: document.getElementById('cfgTikTokToken').value,
         TELEGRAM_BOT_TOKEN: document.getElementById('cfgTgToken').value,
@@ -1208,14 +1240,37 @@
       for (const [k, v] of Object.entries(chiavi)) {
         if (v && v.trim()) filtrato[k] = v.trim();
       }
+      if (!Object.keys(filtrato).length) {
+        errore('Incolla prima la chiave API di Zernio (o un altro collegamento) prima di salvare.');
+        return;
+      }
       const resp = await fetch('/api/connettori/salva', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chiavi: filtrato })
       });
       if (resp.ok) {
         await aggiornaDati();
-        avvisa('Collegamenti salvati!');
+        avvisa('Chiave salvata! Premi "Testa Connessione Zernio" per verificare il profilo TikTok.');
       }
+    };
+
+    document.getElementById('btnTestaZernio').onclick = async () => {
+      attesa('Controllo connessione con il tuo account Zernio...');
+      try {
+        const r = await fetch('/api/consegna/verifica-zernio').then(x => x.json());
+        const box = document.getElementById('boxEsitoZernio');
+        if (!r.ok) {
+          box.innerHTML = `<div class="slide-box" style="margin:0;border-color:#fca5a5;color:#b91c1c;">${esc(r.errore)}</div>`;
+          errore(r.errore);
+          return;
+        }
+        const lista = (r.account_collegati || []).map(a => `${a.platform}: ${a.username || a.id}`).join(' · ');
+        box.innerHTML = r.tiktok_collegato
+          ? `<div class="slide-box" style="margin:0;border-color:#86efac;background:#f0fdf4;color:#15803d;"><strong>Connesso a TikTok (@${esc(r.tiktok_username)})!</strong> Pronto per inviare foto e video dritti nelle Bozze. (${esc(lista)})</div>`
+          : `<div class="slide-box" style="margin:0;border-color:#fde68a;background:#fffbeb;color:#92400e;">Chiave Zernio valida, ma nessun profilo TikTok risulta ancora collegato (${esc(lista || 'nessun account')}). Collegalo su zernio.com.</div>`;
+        avvisa(r.tiktok_collegato ? `Zernio connesso a @${r.tiktok_username}!` : 'Collega TikTok dentro Zernio');
+      } catch (e) { errore(e.message); }
+      finally { attesa(''); }
     };
 
     document.getElementById('btnVerificaAI').onclick = async () => {

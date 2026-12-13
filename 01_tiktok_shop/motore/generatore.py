@@ -202,7 +202,8 @@ Restituisci ESCLUSIVAMENTE questo JSON valido:
     "testo_0_4s": "frase hook iniziale breve",
     "testo_5_10s": "frase finale + carrello arancione"
   }},
-  "caption_pronta_it": "2 frasi naturali italiane",
+  "titolo_post_it": "Titolo corto accattivante per TikTok (max 65 caratteri, ZERO hashtag, diverso dalla caption)",
+  "caption_pronta_it": "2 frasi naturali italiane diverse dal titolo",
   "hashtag_italia": ["#tiktokshopitalia", "#consigliutili", "#ideeregalo", "#casaitalia", "#scopertetiktok"]
 }}"""
 
@@ -266,6 +267,11 @@ Restituisci ESCLUSIVAMENTE questo JSON valido:
         "come_funziona_in_3_passi": [str(x) for x in (idea_raw.get("come_funziona_in_3_passi") or [])[:4]],
     }
 
+    titolo_post_raw = str(ris.get("titolo_post_it") or "").strip()
+    titolo_post = sanifica_testo_tiktok(re.sub(r"#\S+", "", titolo_post_raw)).strip()[:85]
+    if not titolo_post:
+        titolo_post = (slides_out[0]["testo_sulla_foto_it"] if slides_out else prodotto["nome_prodotto"])[:85]
+
     piano = {
         "id_piano": "plan_" + uuid.uuid4().hex[:8],
         "generato_il": datetime.now().isoformat(timespec="seconds"),
@@ -281,6 +287,7 @@ Restituisci ESCLUSIVAMENTE questo JSON valido:
         "idea_video_particolare": idea_out,
         "carosello_4_slide": slides_out,
         "video_10_secondi": video_out,
+        "titolo_post_it": titolo_post,
         "caption_pronta_it": sanifica_testo_tiktok(str(ris.get("caption_pronta_it") or "")),
         "hashtag_italia": hashtag,
     }
