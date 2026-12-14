@@ -18,14 +18,13 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 import urllib.request
 import uuid
 import xml.etree.ElementTree as ET
 
 from .gemini_api import (
     CARTELLA_DATI,
-    CARTELLA_IMMAGINI,
     CARTELLA_PACCHETTI,
     ErroreGemini,
     assicura_cartelle,
@@ -142,9 +141,10 @@ def aggiorna_prodotto(id_prodotto: str, campi: Dict[str, Any]) -> Optional[Dict[
 
 def elimina_prodotto(id_prodotto: str) -> bool:
     catalogo = carica_catalogo()
-    nuovo = [p for p in catalogo if p.get("id_prodotto") != id_prodotto]
-    if len(nuovo) == len(catalogo):
+    rimosso = next((p for p in catalogo if p.get("id_prodotto") == id_prodotto), None)
+    if rimosso is None:
         return False
+    nuovo = [p for p in catalogo if p.get("id_prodotto") != id_prodotto]
     salva_catalogo(nuovo)
     cartella_p = CARTELLA_PRODOTTI_MEDIA / id_prodotto
     if cartella_p.exists():
@@ -152,10 +152,43 @@ def elimina_prodotto(id_prodotto: str) -> bool:
     cartella_sl = CARTELLA_PACCHETTI / f"slide_pronte_{id_prodotto}"
     if cartella_sl.exists():
         shutil.rmtree(cartella_sl, ignore_errors=True)
-    if CARTELLA_IMMAGINI.exists():
-        for residuo in CARTELLA_IMMAGINI.glob(f"{id_prodotto}_*"):
-            residuo.unlink(missing_ok=True)
+    piano = rimosso.get("piano_creativo") or {}
+    md_path = piano.get("percorso_markdown")
+    if md_path:
+        Path(md_path).unlink(missing_ok=True)
+        Path(str(md_path).replace(".md", ".json")).unlink(missing_ok=True)
     return True
+
+
+def pulisci_residui_orfani() -> Dict[str, int]:
+    """Elimina cartelle prodotto/slide e file statici .md/.json non più collegati ad alcun prodotto in catalogo."""
+    ids_attivi = {str(p.get("id_prodotto") or "") for p in carica_catalogo()}
+    cartelle_prod_rimosse = 0
+    cartelle_slide_rimosse = 0
+    file_statici_rimossi = 0
+
+    if CARTELLA_PRODOTTI_MEDIA.exists():
+        for d in CARTELLA_PRODOTTI_MEDIA.iterdir():
+            if d.is_dir() and d.name not in ids_attivi:
+                shutil.rmtree(d, ignore_errors=True)
+                cartelle_prod_rimosse += 1
+
+    if CARTELLA_PACCHETTI.exists():
+        for item in CARTELLA_PACCHETTI.iterdir():
+            if item.is_dir() and item.name.startswith("slide_pronte_"):
+                pid = item.name[len("slide_pronte_") :]
+                if pid not in ids_attivi:
+                    shutil.rmtree(item, ignore_errors=True)
+                    cartelle_slide_rimosse += 1
+            elif item.is_file() and item.suffix.lower() in (".md", ".json"):
+                item.unlink(missing_ok=True)
+                file_statici_rimossi += 1
+
+    return {
+        "cartelle_prodotti_orfane_rimosse": cartelle_prod_rimosse,
+        "cartelle_slide_orfane_rimosse": cartelle_slide_rimosse,
+        "file_statici_duplicati_rimossi": file_statici_rimossi,
+    }
 
 
 def carica_lezioni_conversione() -> List[Dict[str, Any]]:
@@ -285,7 +318,8 @@ def calcola_punteggio_e_strategia(
     pt_tempismo = min(pt_est + pt_stag, 20)
 
     # 4. Voto Affidabilità & Semplicità (0 - 15 punti)
-    pt_aff = 13
+    non_verificato = _booleano(dati.get("idea_mercato_non_verificata"))
+    pt_aff = 9 if non_verificato else 13
     if difetto:
         pt_aff -= 8
     if pezzi > 6:
@@ -339,8 +373,13 @@ def calcola_punteggio_e_strategia(
     note_chiare: List[str] = [spiegazione_dim]
     if era_coupon_benvenuto:
         if prezzo_listino:
+            stima_txt = (
+                f"(guadagno stimato ~{comm_reale:.2f}€ a vendita)"
+                if comm_reale is not None
+                else "(verifica % commissione nella scheda app)"
+            )
             note_chiare.append(
-                f"Il prezzo {prezzo_visibile:.2f}€ sullo screenshot è uno sconto primo ordine: il prezzo normale è circa {prezzo_listino:.2f}€ (guadagno stimato ~{comm_reale:.2f}€ a vendita)."
+                f"Il prezzo {prezzo_visibile:.2f}€ sullo screenshot è uno sconto primo ordine: il prezzo normale è circa {prezzo_listino:.2f}€ {stima_txt}."
             )
         else:
             note_chiare.append(
@@ -407,30 +446,26 @@ def aggiungi_prodotto_multifoto(
     cartella_prod = CARTELLA_PRODOTTI_MEDIA / id_prod
     cartella_prod.mkdir(parents=True, exist_ok=True)
 
-    foto_salvate: List[Path] = []
-    for idx, src in enumerate(immagini_valide[:10], 1):
-        est = src.suffix.lower() if src.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
-        dest = cartella_prod / f"sorgente_{idx:02d}{est}"
-        shutil.copy2(src, dest)
-        foto_salvate.append(dest)
+    foto_input = immagini_valide[:10]
+    try:
+        estratti: Dict[str, Any] = {}
+        meta_ai: Dict[str, Any] = {}
 
-    estratti: Dict[str, Any] = {}
-    meta_ai: Dict[str, Any] = {}
-
-    if foto_salvate:
-        prompt = f"""Stai analizzando {len(foto_salvate)} immagini/screenshot caricati dall'utente che riguardano LO STESSO PRODOTTO su TikTok Shop Italia (possono includere la parte alta della pagina, altre foto più pulite della galleria scorrendo a destra, prezzi/commissioni, recensioni o i video correlati con le visualizzazioni).
+        if foto_input:
+            prompt = f"""Stai analizzando {len(foto_input)} immagini/screenshot caricati dall'utente che riguardano LO STESSO PRODOTTO su TikTok Shop Italia (possono includere la parte alta della pagina, altre foto più pulite della galleria scorrendo a destra, prezzi/commissioni, recensioni o i video correlati con le visualizzazioni).
 Note aggiuntive dell'utente: "{note_utente or 'nessuna'}".
 
 REGOLA ASSOLUTA: leggi SOLO ciò che è realmente visibile nelle immagini. Se un dato non compare in nessuna immagine, metti null. Non inventare numeri.
 
 Compiti fondamentali:
-1. Scegli `indice_foto_migliore` (da 0 a {len(foto_salvate) - 1}): l'immagine dove l'oggetto fisico si vede nel modo più PULITO, grande e con meno scritte/bollini promozionali sopra.
-2. Controlla se il prezzo grande è un'offerta benvenuto primo ordine (es. 0,70€ con accanto un prezzo barrato tipo 6,99€): in quel caso metti 0.70 in `prezzo_visibile_eur` e 6.99 in `prezzo_listino_eur`.
-3. Classifica `tipo_dimostrazione` in uno solo tra:
+1. Scegli `indice_foto_migliore` (da 0 a {len(foto_input) - 1}): l'immagine dove l'oggetto fisico si vede nel modo più PULITO, grande e con meno scritte/bollini promozionali sopra.
+2. Indica `foto_migliore_e_screenshot_app`: true SOLO se l'immagine a `indice_foto_migliore` è uno screenshot intero del telefono con barra stato/prezzi/pulsanti TikTok Shop; false se è già una foto piena del prodotto senza interfaccia app.
+3. Controlla se il prezzo grande è un'offerta benvenuto primo ordine (es. 0,70€ con accanto un prezzo barrato tipo 6,99€): in quel caso metti 0.70 in `prezzo_visibile_eur` e 6.99 in `prezzo_listino_eur`.
+4. Classifica `tipo_dimostrazione` in uno solo tra:
    - "OGGETTO_AUTOESPLICATIVO" (scaldamani, spazzola, specchio, lampada, organizer, borsa, sciarpa, accessorio casa/scrivania, idea regalo solida che si capisce subito guardandola)
    - "ESTETICO_COLORE" (palette ombretti, set labbra, cofanetto regalo estetico, gioiello)
    - "RICHIEDE_PROVA_PELLE" (crema viso, siero liquido, fondotinta, mascara, prodotto che nessuno compra senza vederlo spalmato su pelle vera)
-4. Scrivi `variante_singola_bloccata_en` (30-45 parole in inglese preciso): scegli UNA SOLA variante fisica reale visibile nelle foto e descrivine forma esatta, materiale, colore preciso ed eventuale scritta/ricamo reale presente sull'oggetto, IGNORANDO completamente scritte pubblicitarie, frecce e bollini grafici del venditore.
+5. Scrivi `variante_singola_bloccata_en` (20-35 parole in inglese preciso): descrivi SOLO L'OGGETTO FISICO ISOLATO (forma, materiale, colore preciso, eventuale ricamo/scritta reale presente sull'oggetto). NON descrivere MAI lo sfondo, coperte, tavoli, mani o bollini grafici presenti nella foto sorgente!
 
 Restituisci ESCLUSIVAMENTE questo JSON:
 {{
@@ -449,42 +484,48 @@ Restituisci ESCLUSIVAMENTE questo JSON:
   "spedizione_gratuita": true/false,
   "voto_estetica_1_10": numero 1-10,
   "tipo_dimostrazione": "OGGETTO_AUTOESPLICATIVO | ESTETICO_COLORE | RICHIEDE_PROVA_PELLE",
-  "indice_foto_migliore": intero da 0 a {len(foto_salvate) - 1},
+  "indice_foto_migliore": intero da 0 a {len(foto_input) - 1},
+  "foto_migliore_e_screenshot_app": true/false,
   "foto_ha_grafiche_o_varianti": true se anche la foto migliore contiene bollini/scritte promozionali o più varianti affiancate, altrimenti false,
   "difetto_o_trappola": "stringa vuota se ok, altrimenti es. 'mostra 6 pezzi ma ne spedisce 1'",
-  "variante_singola_bloccata_en": "exact English physical description of ONE single real unit from the photo..."
+  "variante_singola_bloccata_en": "exact English physical description of ONLY ONE isolated physical object (no background, no blanket, no desk, no hands)..."
 }}"""
-        estratti, meta_ai = chiama_gemini_json(
-            prompt=prompt,
-            percorsi_immagini=foto_salvate,
-            temperatura=0.15,
-            timeout_sec=40,
+            estratti, meta_ai = chiama_gemini_json(
+                prompt=prompt,
+                percorsi_immagini=foto_input,
+                temperatura=0.15,
+                timeout_sec=40,
+            )
+
+        # Sovrascrivi con eventuali dati espliciti inseriti dall'utente
+        for k, v in dati_manuali.items():
+            if v not in (None, ""):
+                estratti[k] = v
+
+        valutato = calcola_punteggio_e_strategia(
+            estratti,
+            ha_campione_fisico=bool(dati_manuali.get("ha_campione_fisico", False)),
+            data_rif=data_rif,
         )
 
-    # Sovrascrivi con eventuali dati espliciti inseriti dall'utente
-    for k, v in dati_manuali.items():
-        if v not in (None, ""):
-            estratti[k] = v
-
-    valutato = calcola_punteggio_e_strategia(
-        estratti,
-        ha_campione_fisico=bool(dati_manuali.get("ha_campione_fisico", False)),
-        data_rif=data_rif,
-    )
-
-    # Prepara le miniature e la foto riferimento ritagliata dalla foto migliore scelta
-    percorsi_galleria = [str(p.resolve()) for p in foto_salvate]
-    percorso_rif = ""
-    if foto_salvate:
-        idx_best = int(_numero(estratti.get("indice_foto_migliore")) or 0)
-        idx_best = min(max(idx_best, 0), len(foto_salvate) - 1)
-        ritagliata = ritaglia_foto_prodotto(foto_salvate[idx_best], f"{id_prod}_{valutato['slug']}")
-        if ritagliata and ritagliata.exists():
+        # Salva SOLO la singola foto migliore come riferimento_principale.jpg (zero copie sorgente_01..10 su disco!)
+        percorso_rif = ""
+        if foto_input:
+            idx_best = int(_numero(estratti.get("indice_foto_migliore")) or 0)
+            idx_best = min(max(idx_best, 0), len(foto_input) - 1)
+            e_shot = estratti.get("foto_migliore_e_screenshot_app")
+            e_shot_bool = _booleano(e_shot) if e_shot is not None else None
             dest_rif = cartella_prod / "riferimento_principale.jpg"
-            shutil.move(str(ritagliata), str(dest_rif))
-            percorso_rif = str(dest_rif.resolve())
-    else:
-        idx_best = 0
+            ritagliata = ritaglia_foto_prodotto(foto_input[idx_best], dest_rif, e_screenshot_app=e_shot_bool)
+            if ritagliata and ritagliata.exists():
+                percorso_rif = str(ritagliata.resolve())
+        else:
+            idx_best = 0
+            shutil.rmtree(cartella_prod, ignore_errors=True)
+        percorsi_galleria = [percorso_rif] if percorso_rif else []
+    except Exception:
+        shutil.rmtree(cartella_prod, ignore_errors=True)
+        raise
 
     record: Dict[str, Any] = {
         "id_prodotto": id_prod,
@@ -517,16 +558,41 @@ def cambia_foto_riferimento(id_prodotto: str, nuovo_indice: int) -> Dict[str, An
         raise ValueError("Indice immagine non valido.")
 
     src = Path(galleria[nuovo_indice])
-    rit = ritaglia_foto_prodotto(src, f"{id_prodotto}_{prod['slug']}_v{nuovo_indice}")
     dest_rif = CARTELLA_PRODOTTI_MEDIA / id_prodotto / "riferimento_principale.jpg"
-    if rit and rit.exists():
-        shutil.move(str(rit), str(dest_rif))
+    ritaglia_foto_prodotto(src, dest_rif, e_screenshot_app=None)
 
     aggiornato = aggiorna_prodotto(
         id_prodotto,
         {
             "indice_foto_riferimento": nuovo_indice,
             "percorso_foto_riferimento": str(dest_rif.resolve()) if dest_rif.exists() else str(src.resolve()),
+        },
+    )
+    return aggiornato or prod
+
+
+def allega_foto_a_prodotto(id_prodotto: str, percorsi_immagini: List[Path]) -> Dict[str, Any]:
+    """Imposta o sostituisce la singola foto riferimento pulita del prodotto (zero accumulo di file sorgente)."""
+    prod = ottieni_prodotto(id_prodotto)
+    if not prod:
+        raise ValueError("Prodotto non trovato.")
+    valide = [Path(p) for p in (percorsi_immagini or []) if Path(p).exists()]
+    if not valide:
+        raise ValueError("Nessuna immagine valida ricevuta.")
+
+    cartella_prod = CARTELLA_PRODOTTI_MEDIA / id_prodotto
+    cartella_prod.mkdir(parents=True, exist_ok=True)
+    dest_rif = cartella_prod / "riferimento_principale.jpg"
+    ritaglia_foto_prodotto(valide[0], dest_rif, e_screenshot_app=None)
+    percorso_str = str(dest_rif.resolve())
+
+    aggiornato = aggiorna_prodotto(
+        id_prodotto,
+        {
+            "origine": "CARICATO_UTENTE",
+            "indice_foto_riferimento": 0,
+            "galleria_immagini": [percorso_str],
+            "percorso_foto_riferimento": percorso_str,
         },
     )
     return aggiornato or prod
@@ -582,7 +648,7 @@ nome_prodotto, venditore, categoria, prezzo_visibile_eur, prezzo_listino_eur, co
     return creati
 
 
-def _raccogli_segnali_web_italia_gratis(timeout_sec: int = 5) -> Tuple_segnali:
+def _raccogli_segnali_web_italia_gratis(timeout_sec: int = 5) -> Tuple[List[str], List[Dict[str, str]]]:
     """Raccoglie trend e notizie shopping/regali reali in Italia da feed RSS pubblici gratuiti (0 quota API)."""
     titoli: List[str] = []
     fonti: List[Dict[str, str]] = []
@@ -610,9 +676,6 @@ def _raccogli_segnali_web_italia_gratis(timeout_sec: int = 5) -> Tuple_segnali:
         except Exception:
             continue
     return titoli, fonti
-
-
-Tuple_segnali = tuple  # type: ignore
 
 
 def cerca_opportunita_mercato_italia(
@@ -661,18 +724,24 @@ Restituisci ESCLUSIVAMENTE questo JSON con chiave "opportunita": lista di {quant
             "prezzo_visibile_eur": prezzo_stima,
             "commissione_pct": None,
             "numero_pezzi": 1,
-            "voto_estetica_1_10": 8.4,
+            "voto_estetica_1_10": 7.8,
             "tipo_dimostrazione": "OGGETTO_AUTOESPLICATIVO",
+            "idea_mercato_non_verificata": True,
             "variante_singola_bloccata_en": op.get("variante_singola_bloccata_en") or "",
         }
         valutato = calcola_punteggio_e_strategia(dati_val, data_rif=data_rif)
         id_prod = "mkt_" + uuid.uuid4().hex[:10]
+        kw_raw = op.get("parole_ricerca_marketplace")
+        if isinstance(kw_raw, list):
+            kw_clean = ", ".join(str(x).strip() for x in kw_raw if str(x).strip())
+        else:
+            kw_clean = str(kw_raw or op["nome_prodotto"]).strip()
         rec = {
             "id_prodotto": id_prod,
             "creato_il": datetime.now().isoformat(timespec="seconds"),
             "origine": "MERCATO_WEB_LIVE",
             "note_utente": str(op.get("perché_vende_ora_in_italia") or ""),
-            "parole_ricerca_marketplace": str(op.get("parole_ricerca_marketplace") or op["nome_prodotto"]),
+            "parole_ricerca_marketplace": kw_clean or op["nome_prodotto"],
             "fonti_web": fonti_finali[:4],
             "galleria_immagini": [],
             "indice_foto_riferimento": 0,
@@ -700,9 +769,16 @@ Restituisci ESCLUSIVAMENTE questo JSON con chiave "opportunita": lista di {quant
 
 
 def ottieni_classifica_prodotti() -> Dict[str, Any]:
-    """Restituisce l'intero catalogo ordinato per punteggio profitto e spiega chiaramente il vincitore."""
+    """Restituisce l'intero catalogo ordinato per punteggio profitto (dando priorità ai prodotti reali verificati dall'utente)."""
     prodotti = carica_catalogo()
-    ordinati = sorted(prodotti, key=lambda x: int(x.get("punteggio_profitto") or 0), reverse=True)
+    ordinati = sorted(
+        prodotti,
+        key=lambda x: (
+            1 if x.get("origine") != "MERCATO_WEB_LIVE" else 0,
+            int(x.get("punteggio_profitto") or 0),
+        ),
+        reverse=True,
+    )
 
     consigliato = ordinati[0] if ordinati else None
     consiglio_testo = ""

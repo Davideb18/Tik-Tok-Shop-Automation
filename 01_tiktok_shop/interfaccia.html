@@ -243,7 +243,10 @@
     .canvas-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px;
     }
-    @media (max-width: 960px) { .canvas-grid { grid-template-columns: 1fr 1fr; } }
+    .ugc-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    @media (max-width: 960px) { .canvas-grid { grid-template-columns: 1fr 1fr; } .ugc-grid { grid-template-columns: 1fr; } }
     .canvas-slot {
       background: var(--surface-soft); border: 1.5px solid var(--border);
       border-radius: 16px; padding: 12px; text-align: center;
@@ -421,8 +424,10 @@
     let statoApp = null;
     let prodottoSelezionatoId = '';
     let avatarSelezionatoId = 'pov_mani_casa';
+    let angoloHookSelezionato = 'AUTO';
     let immaginiCanvasCaricate = [null, null, null, null];
     let canvasDaSalvare = false;
+    let testiPostDaSalvare = false;
     let stileScritta = 'BORDO_NERO_TIKTOK'; // BORDO_NERO_TIKTOK | BOX_SCURO | NESSUNA
     let posizioneScritta = 'ALTO'; // ALTO | CENTRO | BASSO
     let filtroFotoVera = true;
@@ -465,8 +470,9 @@
     }
 
     window.apriPasso = async (n) => {
-      if (n === 3 && canvasDaSalvare && prodottoSelezionatoId) {
-        await sincronizzaSlideCanvas(prodottoSelezionatoId);
+      if (n === 3 && prodottoSelezionatoId) {
+        if (testiPostDaSalvare) await salvaTestiPostSuServer(prodottoSelezionatoId, true);
+        if (canvasDaSalvare) await sincronizzaSlideCanvas(prodottoSelezionatoId);
       }
       passoCorrente = n;
       for (let i = 1; i <= 3; i++) {
@@ -626,8 +632,9 @@
         const imgUrl = p.percorso_foto_riferimento ? '/api/immagine?percorso=' + encodeURIComponent(p.percorso_foto_riferimento) : '';
         const pr = p.prezzo_reale_eur != null ? `${p.prezzo_reale_eur.toFixed(2)}€` : 'Prezzo da verificare in app';
         const gu = p.commissione_eur != null ? `Guadagno ~${p.commissione_eur.toFixed(2)}€/vendita` : 'Controlla % in app';
+        const kwPulita = String(p.parole_ricerca_marketplace || p.nome_prodotto || '').replace(/^\[|\]$/g, '').replace(/['"]/g, '');
         const orig = p.origine === 'MERCATO_WEB_LIVE'
-          ? `<span class="pill pill-blue" style="margin-left:6px;">Cerca sull'app TikTok: "${esc(p.parole_ricerca_marketplace || p.nome_prodotto)}"</span>`
+          ? `<span class="pill pill-blue" style="margin-left:6px;">Cerca sull'app TikTok: "${esc(kwPulita)}"</span>`
           : '';
 
         return `
@@ -675,10 +682,12 @@
         const resp = await fetch('/api/studio/genera', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id_prodotto: idP, id_avatar: avatarSelezionatoId })
+          body: JSON.stringify({ id_prodotto: idP, id_avatar: avatarSelezionatoId, angolo_utente: angoloHookSelezionato })
         });
         const d = await resp.json();
         if (!resp.ok) throw new Error(d.errore || 'Errore creazione contenuti');
+        if (immaginiCanvasCaricate.some(Boolean)) canvasDaSalvare = true;
+        testiPostDaSalvare = false;
         await aggiornaDati();
         avvisa('Nuove istruzioni realistiche pronte!');
       } catch (e) { errore(e.message); }
@@ -700,12 +709,6 @@
       const selettoreProd = lista.map(x => `<option value="${esc(x.id_prodotto)}" ${x.id_prodotto === prod.id_prodotto ? 'selected' : ''}>${esc(x.nome_prodotto)} (${x.punteggio_profitto}/100)</option>`).join('');
       const selettoreAv = avatarList.map(a => `<option value="${esc(a.id_avatar)}" ${a.id_avatar === avatarSelezionatoId ? 'selected' : ''}>${esc(a.nome)}</option>`).join('');
 
-      const galleria = (prod.galleria_immagini || []).map((g, idx) => {
-        const u = '/api/immagine?percorso=' + encodeURIComponent(g);
-        const sel = idx === (prod.indice_foto_riferimento || 0) ? 'border-color:var(--primary);border-width:3px;' : '';
-        return `<img src="${u}" onclick="cambiaFotoRif('${esc(prod.id_prodotto)}', ${idx})" style="width:60px;height:60px;object-fit:cover;border-radius:10px;border:1.5px solid var(--border);cursor:pointer;${sel}" />`;
-      }).join('');
-
       const urlFotoPulita = prod.percorso_foto_riferimento
         ? '/api/immagine?percorso=' + encodeURIComponent(prod.percorso_foto_riferimento) + '&t=' + Date.now()
         : '';
@@ -715,15 +718,26 @@
           <div class="grid-equal" style="align-items:end;">
             <div>
               <label style="margin-top:0;">Prodotto attivo</label>
-              <select onchange="prodottoSelezionatoId=this.value;immaginiCanvasCaricate=[null,null,null,null];disegnaStudio();">${selettoreProd}</select>
+              <select onchange="prodottoSelezionatoId=this.value;immaginiCanvasCaricate=[null,null,null,null];canvasDaSalvare=false;testiPostDaSalvare=false;disegnaStudio();">${selettoreProd}</select>
             </div>
             <div>
-              <label style="margin-top:0;">Chi mostra l'oggetto? (di base: Solo Mano Femminile & Casa Vera)</label>
-              <div style="display:flex;gap:10px;">
-                <select onchange="avatarSelezionatoId=this.value;">${selettoreAv}</select>
-                <button onclick="avviaGenerazioneStudio('${esc(prod.id_prodotto)}')" style="white-space:nowrap;">Rigenera Istruzioni</button>
-              </div>
+              <label style="margin-top:0;">Stile Hook / Angolo di Vendita (cambia se vuoi un secondo video sullo stesso prodotto)</label>
+              <select onchange="angoloHookSelezionato=this.value;">
+                <option value="AUTO" ${angoloHookSelezionato==='AUTO'?'selected':''}>Automatico (Migliore per questo oggetto)</option>
+                <option value="POV_PROBLEMA" ${angoloHookSelezionato==='POV_PROBLEMA'?'selected':''}>POV Problema Quotidiano (alto swipe)</option>
+                <option value="SCETTICA_RICREDUTA" ${angoloHookSelezionato==='SCETTICA_RICREDUTA'?'selected':''}>Scettica -> Ricreduta ("pensavo fosse inutile ma...")</option>
+                <option value="SOTTO_BUDGET" ${angoloHookSelezionato==='SOTTO_BUDGET'?'selected':''}>Anti-Spreco / Sotto Budget</option>
+                <option value="REGALO_FURBO" ${angoloHookSelezionato==='REGALO_FURBO'?'selected':''}>Idea Regalo / Auto-Regalo Furbo</option>
+              </select>
             </div>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:end;margin-top:12px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:240px;">
+              <label style="margin-top:0;">Chi mostra l'oggetto? (di base: Solo Mano Femminile & Casa Vera)</label>
+              <select onchange="avatarSelezionatoId=this.value;">${selettoreAv}</select>
+            </div>
+            <button onclick="avviaGenerazioneStudio('${esc(prod.id_prodotto)}')" style="white-space:nowrap;">Rigenera Istruzioni con Questo Hook</button>
           </div>
 
           <details style="margin-top:12px;">
@@ -748,11 +762,23 @@
               <div style="flex:1;min-width:220px;">
                 <strong style="display:block;font-size:16px;">Foto Riferimento del Tuo Prodotto</strong>
                 <span style="font-size:14px;color:var(--text-soft);">Scaricala e allegala su Google Flow sulle Foto 2, 3 e 4 per mantenere il prodotto identico.</span>
-                ${galleria ? `<div style="display:flex;gap:8px;margin-top:8px;align-items:center;">${galleria}</div>` : ''}
               </div>
-              <a href="${urlFotoPulita}" download="${esc(prod.slug)}_riferimento.jpg"><button class="sec">Scarica Foto Prodotto</button></a>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="ghost" onclick="document.getElementById('inAllegaFotoProd').click()">Sostituisci Foto</button>
+                <a href="${urlFotoPulita}" download="${esc(prod.slug)}_riferimento.jpg"><button class="sec">Scarica Foto Prodotto</button></a>
+              </div>
+              <input type="file" id="inAllegaFotoProd" accept="image/*" style="display:none" onchange="allegaFotoProdottoEsistente('${esc(prod.id_prodotto)}', this.files)" />
             </div>
-          ` : ''}
+          ` : `
+            <div style="margin-top:16px;padding:14px;border-radius:16px;background:#fffbeb;border:1.5px solid #fde68a;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+              <div>
+                <strong style="display:block;font-size:15px;color:#92400e;">Manca la foto reale del prodotto dal Marketplace</strong>
+                <span style="font-size:13.5px;color:#78350f;">Cerca questo oggetto su TikTok Shop sull'iPhone e carica qui lo screenshot per usarlo su Google Flow.</span>
+              </div>
+              <button class="sec" onclick="document.getElementById('inAllegaFotoProd').click()">Carica Foto Reale</button>
+              <input type="file" id="inAllegaFotoProd" accept="image/*" multiple style="display:none" onchange="allegaFotoProdottoEsistente('${esc(prod.id_prodotto)}', this.files)" />
+            </div>
+          `}
         </div>
       `;
 
@@ -765,8 +791,18 @@
       window._pianoAttivo = piano;
       const idea = piano.idea_video_particolare || {};
       const vid = piano.video_10_secondi || {};
+      const ugc = piano.video_ugc_virale || {};
+      const clipUgc = ugc.clip_3_scene || [];
+      const titoloPost = piano.titolo_post_it || ((piano.carosello_4_slide || [])[0] || {}).testo_sulla_foto_it || prod.nome_prodotto;
       const capCompleta = `${piano.caption_pronta_it}\n${(piano.hashtag_italia || []).join(' ')}`;
+      window._titoloAttivo = titoloPost;
       window._capAttiva = capCompleta;
+
+      const avatarAttivo = avatarList.find(a => a.id_avatar === avatarSelezionatoId) || avatarList[0];
+      const urlFotoAvatar = (avatarAttivo && avatarAttivo.percorso_foto)
+        ? '/api/immagine?percorso=' + encodeURIComponent(avatarAttivo.percorso_foto)
+        : '';
+      window._promptCreatorBase = 'Subject: Vertical 9:16 candid iPhone 16 Pro selfie portrait of a natural relatable 24-year-old Italian woman with shoulder-length wavy brown hair loosely clipped back, wearing an everyday cozy beige knit sweater, authentic unretouched skin texture, warm friendly smile, sitting in a bright everyday Italian apartment. Lighting: Neutral natural daylight from a side window. Camera: Casual arm-length handheld smartphone photo, deep f/2.4 wide 26mm focus with background room sharp. Technical: Authentic everyday phone camera look, subtle sensor grain, clean unobstructed frame.';
 
       html += `
         <div class="winner-banner">
@@ -849,36 +885,115 @@
           </div>
         </div>
 
-        <div class="grid-equal">
-          <div class="card">
-            <h2>C. Video Breve di 10 Secondi</h2>
-            <div class="slide-box">
-              <span class="pill pill-blue" style="margin-bottom:6px;">${esc((vid.allegati_passo_1 || []).join(' + '))}</span>
-              <strong style="display:block;margin-bottom:8px;">1. Foto Iniziale (o usa direttamente la tua Foto 2)</strong>
-              <button class="sec" onclick="copiaTesto(window._pianoAttivo.video_10_secondi.prompt_foto_iniziale, 'Foto Iniziale Video')">Copia Istruzioni Foto Iniziale</button>
-            </div>
-            <div class="slide-box" style="margin-bottom:0;">
-              <span class="pill pill-blue" style="margin-bottom:6px;">${esc((vid.allegati_passo_2 || []).join(' + '))}</span>
-              <strong style="display:block;margin-bottom:8px;">2. Movimento Naturale 10 Secondi</strong>
-              <div style="font-size:14px;margin-bottom:10px;">
-                0-4s: <strong>"${esc(vid.testo_0_4s)}"</strong><br/>
-                5-10s: <strong>"${esc(vid.testo_5_10s)}"</strong>
+        <div class="card">
+          <h2>C. Video UGC Virale con Voce Italiana & Uso Reale (Google Flow — Omni 1.2)</h2>
+          <p class="sub">Qui hai <strong>tutti i file e i prompt insieme</strong>: non devi cercare nulla altrove. Su <strong>labs.google/flow</strong> imposta <strong>Video &rarr; Ingredients</strong> (modello <strong>Omni 1.2 Flash</strong>, verticale <strong>9:16</strong>).</p>
+
+          <div class="grid-equal" style="margin-bottom:16px;">
+            <div class="slide-box" style="margin-bottom:0;display:flex;align-items:center;gap:14px;">
+              ${urlFotoPulita ? `<img src="${urlFotoPulita}" style="width:68px;height:68px;object-fit:cover;border-radius:12px;border:1px solid var(--border);" />` : ''}
+              <div style="flex:1;">
+                <strong style="display:block;font-size:15px;">File 1: Foto del Prodotto (obbligatoria)</strong>
+                <span style="font-size:13px;color:var(--text-soft);">Allega questa su Google Flow in <code>Ingredients</code>.</span>
+                ${urlFotoPulita ? `<div style="margin-top:8px;"><a href="${urlFotoPulita}" download="${esc(prod.slug)}_prodotto.jpg"><button class="sec" style="padding:8px 14px;font-size:13.5px;">Scarica Foto Prodotto</button></a></div>` : ''}
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button onclick="copiaTesto(window._pianoAttivo.video_10_secondi.prompt_movimento_10s, 'Video 10s')">Copia Istruzioni Video 10s</button>
-                <button class="ghost" onclick="copiaTesto(window._pianoAttivo.video_10_secondi.testo_0_4s + '\\n' + window._pianoAttivo.video_10_secondi.testo_5_10s, 'Scritte Video')">Copia Scritte</button>
+            </div>
+
+            <div class="slide-box" style="margin-bottom:0;display:flex;align-items:center;gap:14px;">
+              ${urlFotoAvatar ? `<img src="${urlFotoAvatar}" style="width:68px;height:68px;object-fit:cover;border-radius:12px;border:1px solid var(--border);" />` : ''}
+              <div style="flex:1;">
+                <strong style="display:block;font-size:15px;">File 2: Foto Creator UGC (${urlFotoAvatar ? esc(avatarAttivo.nome) : 'serve SOLO per le 3 Clip'})</strong>
+                ${urlFotoAvatar ? `
+                  <span style="font-size:13px;color:var(--text-soft);">Allegala insieme al File 1 per avere la stessa ragazza su tutte le clip.</span>
+                  <div style="margin-top:8px;"><a href="${urlFotoAvatar}" download="creator_ugc.jpg"><button class="sec" style="padding:8px 14px;font-size:13.5px;">Scarica Foto Creator</button></a></div>
+                ` : `
+                  <span style="font-size:13px;color:var(--text-soft);">Per la <strong>Clip Unica 10s</strong> NON serve. Per le <strong>3 Clip</strong>, genera 1 volta sola questa faccia su Nano Banana 3 e salvala qui:</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                    <button class="ghost" style="padding:7px 12px;font-size:13px;" onclick="copiaTesto(window._promptCreatorBase, 'Prompt Foto Creator UGC')">1. Copia Prompt Volto</button>
+                    <button class="sec" style="padding:7px 12px;font-size:13px;" onclick="document.getElementById('inFotoAvInline').click()">2. Salva Foto Volto</button>
+                  </div>
+                `}
               </div>
             </div>
           </div>
 
-          <div class="card">
-            <h2>D. Descrizione Post e Invio alle Bozze</h2>
-            <p class="sub">Copia la descrizione oppure passa subito al Passo 3 per spedire il post direttamente nelle Bozze della tua app TikTok.</p>
-            <pre style="font-size:15px;margin-bottom:14px;">${esc(capCompleta)}</pre>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="sec" onclick="copiaTesto(window._capAttiva, 'Descrizione')">Copia Descrizione</button>
-              <button onclick="apriPasso(3)">Manda nelle Bozze di TikTok &rarr;</button>
+          ${ugc.ambientazione_it ? `<div style="margin-bottom:14px;"><span class="pill pill-blue">Ambientazione: ${esc(ugc.ambientazione_it)}</span> ${ugc.testo_hook_copertina_it ? `<span class="pill pill-VERDE" style="margin-left:6px;">Scritta 0-3s su TikTok: "${esc(ugc.testo_hook_copertina_it)}"</span>` : ''}</div>` : ''}
+
+          ${ugc.prompt_unico_veloce_10s_en ? `
+            <div class="winner-banner" style="display:block;margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+                <div>
+                  <span class="pill pill-VERDE">OPZIONE 1 — VELOCE (1 SOLA CLIP DA 8-10s, ZERO MONTAGGIO)</span>
+                  <strong style="display:block;font-size:16px;margin-top:4px;">Allega SOLO File 1 (Foto Prodotto) in Video &rarr; Ingredients &rarr; Omni 1.2</strong>
+                </div>
+                <button onclick="copiaTesto(window._pianoAttivo.video_ugc_virale.prompt_unico_veloce_10s_en, 'Prompt Video Unico 10s')">Copia Prompt Video 10s</button>
+              </div>
+              <div style="font-size:14.5px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;">
+                <label style="margin:0 0 4px;font-size:12.5px;">Voce Italiana nel Video (modificabile — aggiorna il prompt in automatico)</label>
+                <input id="batUnica10s" value="${esc(ugc.battuta_unica_10s_it)}" oninput="aggiornaBattutaPromptUnico(this.value)" style="font-size:14px;padding:8px 10px;" />
+              </div>
+              <details>
+                <summary>Vedi prompt inglese Omni 1.2</summary>
+                <pre id="preUnico10s">${esc(ugc.prompt_unico_veloce_10s_en)}</pre>
+              </details>
             </div>
+          ` : ''}
+
+          ${clipUgc.length ? `
+            <div style="margin-bottom:10px;">
+              <span class="pill pill-blue">OPZIONE 2 — VIDEO CONTINUO 15s CON "EXTEND" (ZERO STACCHI FINTI, STESSA FACCIA E STESSA VOCE!)</span>
+              <p class="sub" style="margin:6px 0 0;font-size:14px;">Genera <strong>1. Clip Base</strong> (allega SOLO File 1) &rarr; clicca <strong>Add to scene</strong> &rarr; in Scene Builder clicca <strong>+ &rarr; Extend</strong> e incolla il 2° prompt &rarr; poi di nuovo <strong>+ &rarr; Extend</strong> e incolla il 3° prompt!</p>
+            </div>
+            <div class="ugc-grid">
+              ${clipUgc.map((cl, idxC) => `
+                <div class="slide-box" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+                  <div>
+                    <div style="margin-bottom:8px;">
+                      <strong style="display:block;font-size:15.5px;margin-bottom:4px;">${esc(cl.titolo_clip)}</strong>
+                      <span class="pill ${idxC === 0 ? 'pill-VERDE' : 'pill-blue'}" style="font-size:12px;">${idxC === 0 ? 'Allega SOLO File 1 (Foto Prodotto) in Ingredients' : 'Scene Builder -> + Extend (non allegare nulla, continua da solo!)'}</span>
+                    </div>
+                    <div style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px;"><strong>Azione:</strong> ${esc(cl.azione_it)}</div>
+                    <div style="font-size:14px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;">
+                      <label style="margin:0 0 4px;font-size:12px;">Voce Italiana (modificabile)</label>
+                      <textarea rows="2" oninput="aggiornaBattutaClip(${idxC}, this.value)" style="font-size:13.5px;padding:7px 9px;resize:vertical;">${esc(cl.battuta_parlata_it)}</textarea>
+                    </div>
+                  </div>
+                  <div>
+                    <button class="sec" style="width:100%;" onclick="copiaTesto(window._pianoAttivo.video_ugc_virale.clip_3_scene[${idxC}].prompt_google_flow_en, 'Prompt ${idxC === 0 ? 'Clip Base' : 'Extend ' + idxC}')">${idxC === 0 ? 'Copia Prompt Clip Base' : 'Copia Prompt + Extend ' + idxC}</button>
+                    <details>
+                      <summary>Vedi prompt inglese Omni 1.2</summary>
+                      <pre id="preClip_${idxC}">${esc(cl.prompt_google_flow_en)}</pre>
+                    </details>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="slide-box" style="margin-bottom:0;">
+              <strong style="display:block;margin-bottom:8px;">Premi "Rigenera Istruzioni" in alto per creare il nuovo Video UGC Parlato in Italiano!</strong>
+              <button class="sec" onclick="avviaGenerazioneStudio('${esc(prod.id_prodotto)}')">Genera Ora il Video UGC Parlato</button>
+            </div>
+          `}
+        </div>
+
+        <div class="card">
+          <h2>D. Titolo, Descrizione & Invio alle Bozze</h2>
+          <p class="sub">Puoi modificare direttamente Titolo (max 85 char, zero hashtag) e Descrizione qui sotto: verranno spediti esattamente così nelle Bozze TikTok.</p>
+          <div class="grid-equal">
+            <div>
+              <label style="margin-top:0;">Titolo Post TikTok (modificabile)</label>
+              <input id="inpTitoloPost" maxlength="85" value="${esc(titoloPost)}" oninput="testiPostDaSalvare=true;window._titoloAttivo=this.value;" />
+            </div>
+            <div>
+              <label style="margin-top:0;">Descrizione + Hashtag (modificabile)</label>
+              <textarea id="inpDescPost" rows="2" oninput="testiPostDaSalvare=true;window._capAttiva=this.value;" style="resize:vertical;">${esc(capCompleta)}</textarea>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button class="ghost" onclick="copiaTesto(document.getElementById('inpTitoloPost').value, 'Titolo')">Copia Titolo</button>
+            <button class="ghost" onclick="copiaTesto(document.getElementById('inpDescPost').value, 'Descrizione')">Copia Descrizione</button>
+            <button class="sec" onclick="salvaTestiPostSuServer('${esc(prod.id_prodotto)}')">Salva Testi</button>
+            <button onclick="apriPasso(3)">Manda nelle Bozze di TikTok &rarr;</button>
           </div>
         </div>
       `;
@@ -918,18 +1033,100 @@
       finally { attesa(''); }
     };
 
+    window.aggiornaBattutaClip = (idxC, nuovaFrase) => {
+      const ugc = (window._pianoAttivo || {}).video_ugc_virale;
+      if (!ugc || !ugc.clip_3_scene || !ugc.clip_3_scene[idxC]) return;
+      const cl = ugc.clip_3_scene[idxC];
+      const vecchia = cl.battuta_parlata_it || '';
+      const pulita = nuovaFrase.replace(/"/g, "'").trim();
+      if (vecchia && cl.prompt_google_flow_en.includes(vecchia)) {
+        cl.prompt_google_flow_en = cl.prompt_google_flow_en.replace(vecchia, pulita);
+      } else {
+        cl.prompt_google_flow_en = cl.prompt_google_flow_en.replace(/"[^"]*"/, `"${pulita}"`);
+      }
+      cl.battuta_parlata_it = pulita;
+      const el = document.getElementById('preClip_' + idxC);
+      if (el) el.textContent = cl.prompt_google_flow_en;
+    };
+
+    window.aggiornaBattutaPromptUnico = (nuovaFrase) => {
+      const ugc = (window._pianoAttivo || {}).video_ugc_virale;
+      if (!ugc) return;
+      const vecchia = ugc.battuta_unica_10s_it || '';
+      const pulita = nuovaFrase.replace(/"/g, "'").trim();
+      if (vecchia && (ugc.prompt_unico_veloce_10s_en || '').includes(vecchia)) {
+        ugc.prompt_unico_veloce_10s_en = ugc.prompt_unico_veloce_10s_en.replace(vecchia, pulita);
+      } else if (ugc.prompt_unico_veloce_10s_en) {
+        ugc.prompt_unico_veloce_10s_en = ugc.prompt_unico_veloce_10s_en.replace(/"[^"]*"/, `"${pulita}"`);
+      }
+      ugc.battuta_unica_10s_it = pulita;
+      const el = document.getElementById('preUnico10s');
+      if (el) el.textContent = ugc.prompt_unico_veloce_10s_en;
+    };
+
     window.cambiaFotoRif = async (idP, idx) => {
       await fetch('/api/prodotti/cambia-foto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id_prodotto: idP, indice: idx }) });
       await aggiornaDati();
       avvisa('Foto di riferimento aggiornata!');
     };
 
+    window.allegaFotoProdottoEsistente = async (idP, fileList) => {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      attesa('Salvataggio foto reale del prodotto...');
+      try {
+        const imgs = [];
+        for (const f of files.slice(0, 6)) imgs.push({ nome: f.name, base64: await fileInBase64(f) });
+        const r = await fetch('/api/prodotti/allega-foto', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_prodotto: idP, immagini: imgs })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.errore || 'Errore salvataggio foto');
+        await aggiornaDati();
+        avvisa('Foto reale aggiunta al prodotto!');
+      } catch (e) { errore(e.message); }
+      finally { attesa(''); }
+    };
+
+    window.salvaTestiPostSuServer = async (idP, silenzioso = false) => {
+      const elT = document.getElementById('inpTitoloPost');
+      const elD = document.getElementById('inpDescPost');
+      if (!elT || !elD) return;
+      const testoD = elD.value.trim();
+      const hashtags = testoD.match(/#[^\s#]+/g) || [];
+      const captionSenzaTag = testoD.replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim();
+      const r = await fetch('/api/studio/aggiorna-testi', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id_prodotto: idP,
+          titolo_post_it: elT.value.trim(),
+          caption_pronta_it: captionSenzaTag || elT.value.trim(),
+          hashtag_italia: hashtags.length ? hashtags : undefined
+        })
+      });
+      if (r.ok) {
+        testiPostDaSalvare = false;
+        if (!silenzioso) {
+          await aggiornaDati();
+          avvisa('Titolo e descrizione salvati per le Bozze TikTok!');
+        }
+      }
+    };
+
     // -------------------- RENDERING CANVAS STILE TIKTOK VERO + FILTRO SENSORE IPHONE --------------------
     window.caricaFotoInCanvas = (idx, file) => {
       if (!file) return;
+      const objUrl = URL.createObjectURL(file);
       const im = new Image();
-      im.onload = () => { immaginiCanvasCaricate[idx] = im; canvasDaSalvare = true; ridisegnaCanvas(idx); };
-      im.src = URL.createObjectURL(file);
+      im.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        immaginiCanvasCaricate[idx] = im;
+        canvasDaSalvare = true;
+        ridisegnaCanvas(idx);
+      };
+      im.onerror = () => { URL.revokeObjectURL(objUrl); };
+      im.src = objUrl;
     };
 
     window.ridisegnaTuttiCanvas = () => {
@@ -993,9 +1190,10 @@
       const parole = testo.split(/\s+/);
       const righe = [];
       let riga = '';
+      // Larghezza sicura 800px (x: 140..940) per non toccare mai le icone Like/Commenti a destra di TikTok!
       for (const p of parole) {
         const prova = riga ? riga + ' ' + p : p;
-        if (ctx.measureText(prova).width > 860 && riga) {
+        if (ctx.measureText(prova).width > 800 && riga) {
           righe.push(riga);
           riga = p;
         } else {
@@ -1005,7 +1203,10 @@
       if (riga) righe.push(riga);
 
       const lineH = 88; // Interlinea ariosa: mai righe schiacciate!
-      const baseY = posizioneScritta === 'CENTRO' ? 880 : (posizioneScritta === 'BASSO' ? 1320 : 330);
+      const extraRighe = Math.max(0, righe.length - 2) * lineH;
+      const baseY = posizioneScritta === 'CENTRO'
+        ? 860 - Math.round(extraRighe / 2)
+        : (posizioneScritta === 'BASSO' ? 1280 - extraRighe : 330);
 
       if (stileScritta === 'BOX_SCURO') {
         let maxW = 0;
@@ -1014,10 +1215,16 @@
         const totH = righe.length * lineH;
         const bx = (W - maxW) / 2 - padX;
         const by = baseY - lineH / 2 - padY + 10;
+        const bw = maxW + padX * 2;
+        const bh = totH + padY * 2 - 20;
         ctx.save();
         ctx.fillStyle = 'rgba(15, 23, 42, 0.74)';
         ctx.beginPath();
-        ctx.roundRect(bx, by, maxW + padX * 2, totH + padY * 2 - 20, 30);
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(bx, by, bw, bh, 30);
+        } else {
+          ctx.rect(bx, by, bw, bh);
+        }
         ctx.fill();
         ctx.restore();
 

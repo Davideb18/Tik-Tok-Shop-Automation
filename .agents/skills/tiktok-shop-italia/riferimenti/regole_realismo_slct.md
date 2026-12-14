@@ -1,24 +1,23 @@
-# Regole di Realismo SLCT per Nano Banana 3 & Google Flow Veo
+# Regole di Realismo Anti-AI per Google Flow (Nano Banana 3 & Omni 1.2 UGC)
 
-Adattato da `Creatify-AI/ai-ad-prompt-guide` e ottimizzato per **Nano Banana 3** (immagini/caroselli) e **Google Flow Veo / Omni 1.2** (video UGC 9:16).
+## 1. Foto Caroselli (Nano Banana 3 — Stile Telefono Vero)
+Ogni prompt foto segue `Subject -> Lighting -> Camera -> Technical` usando **solo formulazioni positive**:
+- **Subject**: una sola unità fisica reale coerente con la foto prodotto allegata (`ONLY ONE single physical item matching the attached product reference image`), descrivendo SOLO l'oggetto. Quando compaiono mani: sempre **1 sola mano femminile giovane** (20–28 anni, unghie corte naturali).
+- **Lighting**: luce quotidiana neutra di stanza italiana (finestra laterale o lampadina domestica normale).
+- **Camera**: scatto casuale decentrato da telefono (`slightly off-center casual phone snap`), senza posa da catalogo.
+- **Technical**: **fuoco profondo `f/2.4` 26mm iPhone su tutta la stanza** (`deep f/2.4 wide 26mm iPhone focus across the whole room, background radiator, plaster wall and chair completely in sharp focus`).
+- **Cliché vietati**: mai `fairy lights`, `open notebook / handwritten notes`, `potted succulent`, `steaming mug`, `shallow depth of field / bokeh`, `golden hour`, mani maschili rigide.
 
-## 1. Struttura Obbligatoria SLCT
-Ogni prompt visivo deve seguire esattamente questi 4 blocchi:
-- **Subject**: chi o cosa è nell'inquadratura, posizione spaziale precisa, abbigliamento/avatar bloccato e riferimento esatto al prodotto allegato (`the exact product from the attached reference image, preserving identical shape, color, cap, and label layout`).
-- **Lighting**: fonte luminosa fisica reale (`soft natural December afternoon window light entering from the left, mixed with warm out-of-focus fairy lights in the background`). Mai luci da studio patinate.
-- **Camera**: comportamento reale di uno smartphone tenuto a mano (`vertical 9:16 eye-level candid framing, natural handheld micro-sway, close-up from chest up`).
-- **Technical**: ottica reale (`shot on iPhone 16 Pro 24mm main lens, f/1.78 natural shallow depth of field, authentic skin texture, subtle smartphone sensor grain, clean unobstructed frame`).
+## 2. Video UGC Virale Parlato in Italiano (Google Flow — Omni 1.2 Flash)
+**Mai generare video lenti, muti o statici da 10 secondi!** Su TikTok Shop i video convertono solo con **ritmo rapido (tagli ogni 4–5s), creator reale con viso espressivo, voce italiana nativa e utilizzo fisico concreto al 100%**.
 
-## 2. Le 5 Regole Anti-Allucinazione
-1. **Esplicitazione Spaziale**: specifica sempre dove si trova il prodotto rispetto alla mano o al piano (`resting upright in the center of a beige linen bedspread`, `cradled naturally in her right palm at collarbone height`).
-2. **Limite Entità**: massimo **1 persona + 1 prodotto singolo (1-3 pezzi)** nell'inquadratura. Se il prodotto è un kit multi-pezzo (> 5 pezzi), non generarlo con AI: usa la foto reale ritagliata del venditore.
-3. **Zero Negazioni (Positive Framing)**: non inserire mai parole come `no extra fingers`, `no text`, `no distortion`, `no watermark`, `not blurry`. Sostituiscile con: `anatomically natural five-finger grip`, `clean unobstructed image`, `sharp original label detail`.
-4. **Ancoraggi Ottici Reali**: evita parole finte come `hyperrealistic, 8k masterpiece, cinematic CGI`. Usa riferimenti da fotocamera telefono reale (`raw candid iPhone 16 Pro capture, slight natural motion softness, lived-in Italian bedroom`).
-5. **Regola Micro-Movimento per Video Veo**:
-   - **CONSENTITO**: leggera rotazione di 10-15 gradi del flacone/palette verso la luce della finestra; ragazza che tiene il prodotto vicino al viso, sbatte le palpebre naturalmente e accenna un sorriso; lento movimento handheld di avvicinamento sul prodotto appoggiato su un vassoio natalizio.
-   - **VIETATO**: aprire tappi a vite, spalmare creme sul viso, usare pennelli trucco sugli occhi, aprire cerniere, cambiare 3 azioni complesse nella stessa clip.
+### Struttura Montaggio 3 Clip (`Video -> Ingredients -> Scene Builder`, 12–15s totali)
+1. **Clip 1 (0–4s) — Hook Energico in Camera**: parte **a metà azione** in un ambiente italiano reale (scrivania col PC, macchina parcheggiata al freddo, divano, specchio). La creator guarda dritta in camera, fa un gesto naturale del problema e parla velocemente in italiano colloquiale con hook a curiosità aperta (`12–16` parole).
+2. **Clip 2 (4–9s) — Utilizzo Reale al 100%**: stacco netto (`Ingredients`: allega Foto Prodotto + 1 frame della Clip 1 per volto identico). La stessa creator **usa concretamente l'oggetto** con reazione spontanea mentre parla in italiano (`13–18` parole).
+3. **Clip 3 (9–14s) — Dettaglio Vicino + Chiusura Carrello**: stacco ravvicinato sull'oggetto in mano vicino alla lente + sguardo complice e invito al carrello arancione con fascia prezzo sicura (`11–15` parole).
+4. **Scene Builder**: trascina Clip 1 + 2 + 3, taglia `0.3s` morti all'inizio/fine per tagli secchi stile TikTok, esporta `1` solo MP4 verticale `9:16`.
 
-## 3. Strategia Video 8-12 Secondi Senza Artefatti
-- **Passo A**: genera prima il fotogramma iniziale 9:16 con **Nano Banana 3** allegando `[Foto Prodotto Ritagliata]` (più la foto avatar reale dell'utente solo se configurata in `01_tiktok_shop/dati/profilo_avatar.json`).
-- **Passo B**: verifica in 3 secondi che mani e confezione siano fedeli.
-- **Passo C**: passa quel fotogramma a **Google Flow Veo** (*Frames to Video*) chiedendo **8-10 secondi** con **un solo micro-movimento continuo** (oppure 2 clip semplici da 4-5s unite in sequenza direttamente nell'app TikTok insieme a 1 foto reale ravvicinata del prodotto).
+### Sintassi Prompt Obbligatoria per Omni 1.2 (Audio Italiano Nativo)
+- Apertura: `Handheld vertical 9:16 smartphone UGC selfie video, arm's-length framing with organic energetic micro-movements.`
+- Voce italiana tra virgolette: `She looks directly into the lens with lively eye contact and expressive Italian hand gestures, speaking quickly and enthusiastically in natural colloquial Italian: "..."`
+- Chiusura audio pulita: `Audio: clear close-up smartphone microphone voice recording in fluent Italian with natural room acoustics, energetic fast pacing, clean unobstructed frame.` (MAI chiedere sottotitoli sullo schermo!).

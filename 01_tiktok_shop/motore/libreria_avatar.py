@@ -95,7 +95,8 @@ def aggiungi_avatar_da_foto(
     dest = CARTELLA_FOTO_AVATAR / f"{id_av}{est}"
     shutil.copy2(src, dest)
 
-    prompt = f"""Analizza questa foto avatar caricata dall'utente per video e foto TikTok Shop Italia.
+    try:
+        prompt = f"""Analizza questa foto avatar caricata dall'utente per video e foto TikTok Shop Italia.
 Note utente: "{note_stile or 'nessuna'}".
 Descrivi SOLO ciò che vedi realmente nella foto (nessun tratto inventato).
 Restituisci JSON con chiavi esatte:
@@ -107,10 +108,13 @@ Restituisci JSON con chiavi esatte:
   "spiegazione_it": "1 frase chiara in italiano su quali prodotti questa persona vende meglio",
   "descrizione_visiva_en": "30-45 words precise objective English description of this exact person's hair, face, skin tone, outfit, and vibe to keep consistency alongside the attached reference photo"
 }}"""
-    ris, meta = chiama_gemini_json(prompt, percorsi_immagini=[dest], temperatura=0.15, timeout_sec=35)
-    desc_en = str(ris.get("descrizione_visiva_en") or "").strip()
-    if not desc_en:
-        raise ErroreGemini("Impossibile estrarre la descrizione visiva dalla foto avatar.")
+        ris, meta = chiama_gemini_json(prompt, percorsi_immagini=[dest], temperatura=0.15, timeout_sec=35)
+        desc_en = str(ris.get("descrizione_visiva_en") or "").strip()
+        if not desc_en:
+            raise ErroreGemini("Impossibile estrarre la descrizione visiva dalla foto avatar.")
+    except Exception:
+        dest.unlink(missing_ok=True)
+        raise
 
     nuovo = {
         "id_avatar": id_av,
@@ -246,6 +250,6 @@ def scegli_casting_per_prodotto(prodotto: Dict[str, Any]) -> Dict[str, Any]:
         "suggerisci_creazione_avatar": True,
         "motivo_scelta": (
             "Impostato su 'Solo Mani & Casa Vera' (ottimo per partire subito). Se per questo prodotto vuoi anche un volto "
-            "ricorrente, premi 'Crea Avatar Adatto' nella scheda Persone & Stili."
+            "ricorrente, apri la tendina opzionale in cima al Passo 2."
         ),
     }

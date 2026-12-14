@@ -20,6 +20,7 @@ from motore.catalogo_prodotti import (
     FILE_CATALOGO,
     FILE_LEZIONI,
     aggiungi_prodotto_multifoto,
+    allega_foto_a_prodotto,
     calcola_punteggio_e_strategia,
     elimina_prodotto,
     ottieni_classifica_prodotti,
@@ -32,8 +33,9 @@ from motore.consegna_e_risultati import (
     salva_video_prodotto,
     verifica_connessione_zernio,
 )
-from motore.gemini_api import CARTELLA_PACCHETTI, config, contesto_ssl
-from motore.generatore import genera_piano_studio, sanifica_prompt_visivo
+from motore.gemini_api import CARTELLA_PACCHETTI, CARTELLA_UPLOAD_TEMP, ErroreGemini, config, contesto_ssl
+from motore.generatore import aggiorna_testi_piano, genera_piano_studio, sanifica_prompt_visivo, sanifica_testo_tiktok
+from motore.ritaglio_foto import ritaglia_foto_prodotto
 from motore.libreria_avatar import (
     FILE_LIBRERIA_AVATAR,
     aggiungi_avatar_da_foto,
@@ -50,6 +52,7 @@ class TestTikTokShopStudioV2(unittest.TestCase):
         self._bk_lez = FILE_LEZIONI.read_bytes() if FILE_LEZIONI.exists() else None
         self._bk_av = FILE_LIBRERIA_AVATAR.read_bytes() if FILE_LIBRERIA_AVATAR.exists() else None
         FILE_CATALOGO.write_text("[]", encoding="utf-8")
+        FILE_LIBRERIA_AVATAR.write_text("[]", encoding="utf-8")
         self._prod_creati: list[str] = []
         self._av_creati: list[str] = []
 
@@ -168,8 +171,10 @@ class TestTikTokShopStudioV2(unittest.TestCase):
             with patch("motore.catalogo_prodotti.chiama_gemini_json", return_value=(finta_ai, {"modello_usato": "test", "durata_sec": 1.1})):
                 rec = aggiungi_prodotto_multifoto([img1, img2], note_utente="ottime recensioni")
                 self._prod_creati.append(rec["id_prodotto"])
-                self.assertEqual(len(rec["galleria_immagini"]), 2)
-                self.assertEqual(rec["indice_foto_riferimento"], 1)
+                # Zero file sorgente_01..10 accumulati: salva solo 1 riferimento_principale.jpg pulito
+                self.assertEqual(len(rec["galleria_immagini"]), 1)
+                cartella_p = CARTELLA_PRODOTTI_MEDIA / rec["id_prodotto"]
+                self.assertEqual([f.name for f in cartella_p.iterdir()], ["riferimento_principale.jpg"])
                 self.assertTrue(Path(rec["percorso_foto_riferimento"]).exists())
 
             cls = ottieni_classifica_prodotti()
@@ -233,13 +238,42 @@ class TestTikTokShopStudioV2(unittest.TestCase):
                     {"numero": 1, "titolo_slide": "1. Problema", "mostra_prodotto": False, "prompt_inglese": "Subject: messy bathroom counter, no text. Lighting: morning. Camera: 9:16. Technical: iPhone 16 Pro.", "testo_sulla_foto_it": "Ogni mattina perdi 10 minuti a cercare tutto?"},
                     {"numero": 2, "titolo_slide": "2. Soluzione", "mostra_prodotto": True, "prompt_inglese": "Subject: organizer on counter. Lighting: daylight. Camera: 9:16. Technical: iPhone.", "testo_sulla_foto_it": "Con questo gira tutto a portata di mano"},
                     {"numero": 3, "titolo_slide": "3. Dettaglio", "mostra_prodotto": True, "prompt_inglese": "Subject: close up texture. Lighting: soft. Camera: macro. Technical: crisp.", "testo_sulla_foto_it": "Capiente e solido anche con flaconi alti"},
-                    {"numero": 4, "titolo_slide": "4. Carrello", "mostra_prodotto": True, "prompt_inglese": "Subject: tidy vanity. Lighting: warm. Camera: 9:16. Technical: iPhone.", "testo_sulla_foto_it": "Lo trovi sotto i 20 euro nel carrello qui sotto"},
+                    {"numero": 4, "titolo_slide": "4. Carrello", "mostra_prodotto": True, "prompt_inglese": "Subject: tidy vanity. Lighting: warm. Camera: 9:16. Technical: iPhone.", "testo_sulla_foto_it": "Preso a un prezzo piccolissimo, trovate tutto nel carrello qui sotto"},
                 ],
-                "video_10_secondi": {
-                    "prompt_foto_iniziale": "Subject: organizer on white vanity.",
-                    "prompt_movimento_10s": "Subject: hand gently spins the organizer, no sudden jumps.",
-                    "testo_0_4s": "Addio disordine in bagno",
-                    "testo_5_10s": "Nel carrello arancione qui sotto",
+                "video_ugc_virale": {
+                    "ambientazione_it": "In bagno la mattina mentre ti prepari",
+                    "clip_3_scene": [
+                        {
+                            "numero": 1,
+                            "titolo_clip": "Clip 1 (0-4s) — Hook",
+                            "durata_sec": "4-5s",
+                            "mostra_prodotto": False,
+                            "azione_it": "Cerca disperata i trucchi sul lavandino pieno",
+                            "battuta_parlata_it": "Raga se anche voi perdete dieci minuti ogni mattina fermatevi qui!",
+                            "prompt_google_flow_en": "Handheld vertical 9:16 smartphone UGC selfie video, speaking quickly in natural colloquial Italian: \"Raga se anche voi perdete dieci minuti ogni mattina fermatevi qui!\" Audio: clear phone mic, no subtitles.",
+                        },
+                        {
+                            "numero": 2,
+                            "titolo_clip": "Clip 2 (4-9s) — Uso Reale",
+                            "durata_sec": "4-5s",
+                            "mostra_prodotto": True,
+                            "azione_it": "Gira l'organizer con una mano mostrando tutto ordinato",
+                            "battuta_parlata_it": "Ho preso questo organizer girevole e ci sta letteralmente tutto in ordine!",
+                            "prompt_google_flow_en": "Handheld vertical 9:16 smartphone UGC selfie video spinning the organizer from the attached ingredient image, speaking fast Italian: \"Ho preso questo organizer girevole e ci sta letteralmente tutto in ordine!\" Audio: clear phone mic.",
+                        },
+                        {
+                            "numero": 3,
+                            "titolo_clip": "Clip 3 (9-14s) — Carrello",
+                            "durata_sec": "4-5s",
+                            "mostra_prodotto": True,
+                            "azione_it": "Avvicina il dettaglio alla lente e indica il carrello",
+                            "battuta_parlata_it": "Ordina adesso nel carrello arancione sotto i 20 euro!",
+                            "prompt_google_flow_en": "Handheld vertical 9:16 smartphone UGC selfie video holding the organizer closer, speaking natural Italian: \"Ve l'ho lasciato nel carrello arancione!\" Audio: clear phone mic.",
+                        },
+                    ],
+                    "prompt_unico_veloce_10s_en": "Handheld vertical 9:16 smartphone UGC selfie video using the attached ingredient image, no sudden jumps, with subtitles on screen.",
+                    "battuta_unica_10s_it": "Addio disordine in bagno, ordina adesso!",
+                    "testo_hook_copertina_it": "Addio caos sul lavandino",
                 },
                 "caption_pronta_it": "Ordine immediato in 30 secondi.",
                 "hashtag_italia": ["#tiktokshopitalia", "#casaitalia"],
@@ -252,8 +286,18 @@ class TestTikTokShopStudioV2(unittest.TestCase):
                 for sl in piano["carosello_4_slide"][1:]:
                     self.assertIn("attached product reference image", sl["prompt_inglese"].lower())
                 self.assertNotIn("no sudden jumps", piano["video_10_secondi"]["prompt_movimento_10s"].lower())
-                Path(piano["percorso_markdown"]).unlink(missing_ok=True)
-                Path(piano["percorso_markdown"].replace(".md", ".json")).unlink(missing_ok=True)
+                self.assertNotIn("snapshot", piano["video_10_secondi"]["prompt_movimento_10s"].lower())
+                self.assertNotIn("with subtitles on screen", piano["video_ugc_virale"]["prompt_unico_veloce_10s_en"].lower())
+                self.assertEqual(len(piano["video_ugc_virale"]["clip_3_scene"]), 3)
+                self.assertNotIn("no subtitles", piano["video_ugc_virale"]["clip_3_scene"][0]["prompt_google_flow_en"].lower())
+                self.assertIn("ingredient", piano["video_ugc_virale"]["clip_3_scene"][0]["prompt_google_flow_en"].lower())
+                self.assertIn("continuing seamlessly", piano["video_ugc_virale"]["clip_3_scene"][1]["prompt_google_flow_en"].lower())
+                self.assertTrue(piano["video_ugc_virale"]["clip_3_scene"][1]["e_estensione"])
+                self.assertNotIn("prezzo piccolissimo", piano["carosello_4_slide"][3]["testo_sulla_foto_it"].lower())
+                self.assertNotIn("trovate tutto", piano["carosello_4_slide"][3]["testo_sulla_foto_it"].lower())
+                self.assertNotIn("ordina adesso", piano["video_10_secondi"]["testo_5_10s"].lower())
+                # Zero file .md/.json duplicati in pacchetti_pronti/
+                self.assertNotIn("percorso_markdown", piano)
         finally:
             img.unlink(missing_ok=True)
 
@@ -348,7 +392,7 @@ class TestTikTokShopStudioV2(unittest.TestCase):
                     "categoria": "Moda & Regali",
                     "fascia_prezzo_reale_eur": 14.90,
                     "perché_vende_ora_in_italia": "Regalo economico e compatto perfetto per viaggi natalizi.",
-                    "parole_ricerca_marketplace": "portagioie viaggio velluto",
+                    "parole_ricerca_marketplace": ["portagioie viaggio", "porta gioielli velluto"],
                     "variante_singola_bloccata_en": "a compact pastel cream velvet travel jewelry box with zipper",
                 }
             ]
@@ -359,6 +403,7 @@ class TestTikTokShopStudioV2(unittest.TestCase):
         ) as mock_gem:
             out = cerca_opportunita_mercato_italia(quanti=1, aggiungi_al_catalogo=True)
             self.assertEqual(len(out["trovati"]), 1)
+            self.assertEqual(out["trovati"][0]["parole_ricerca_marketplace"], "portagioie viaggio, porta gioielli velluto")
             self._prod_creati.append(out["trovati"][0]["id_prodotto"])
             # Verifica che usa_ricerca_google sia False per non attivare HTTP 429 sul piano gratuito
             self.assertFalse(mock_gem.call_args.kwargs.get("usa_ricerca_google", True))
@@ -601,6 +646,114 @@ class TestTikTokShopStudioV2(unittest.TestCase):
             self.assertEqual(p_vid["mediaItems"][0]["type"], "video")
             self.assertEqual(p_vid["tiktokSettings"]["media_type"], "video")
             self.assertTrue(p_vid["tiktokSettings"]["draft"])
+        finally:
+            img.unlink(missing_ok=True)
+
+    def test_14_audit_coupon_senza_comm_rollback_e_testi_editabili(self) -> None:
+        # 1. Coupon benvenuto 0.70€ + listino 6.99€ SENZA commissione letta NON deve crashare (fix TypeError)
+        val = calcola_punteggio_e_strategia(
+            {
+                "nome_prodotto": "Scaldamani Senza Commissione Letta",
+                "prezzo_visibile_eur": 0.70,
+                "prezzo_listino_eur": 6.99,
+                "commissione_eur": None,
+                "commissione_pct": None,
+            }
+        )
+        self.assertTrue(val["era_coupon_benvenuto"])
+        self.assertEqual(val["prezzo_reale_eur"], 6.99)
+        self.assertIsNone(val["commissione_eur"])
+
+        # 2. Rollback pulito: se Gemini fallisce durante aggiungi_prodotto_multifoto, zero cartelle orfane
+        img = self._crea_jpeg_temp()
+        try:
+            prima = set(p.name for p in CARTELLA_PRODOTTI_MEDIA.iterdir()) if CARTELLA_PRODOTTI_MEDIA.exists() else set()
+            with patch("motore.catalogo_prodotti.chiama_gemini_json", side_effect=ErroreGemini("HTTP 503 test")):
+                with self.assertRaises(ErroreGemini):
+                    aggiungi_prodotto_multifoto([img])
+            dopo = set(p.name for p in CARTELLA_PRODOTTI_MEDIA.iterdir()) if CARTELLA_PRODOTTI_MEDIA.exists() else set()
+            self.assertEqual(prima, dopo)
+
+            # 3. Prodotto verificato utente sta sopra a idea web non verificata in classifica
+            with patch(
+                "motore.catalogo_prodotti.chiama_gemini_json",
+                return_value=({"nome_prodotto": "Prodotto Reale Utente", "prezzo_visibile_eur": 12.90, "commissione_eur": 1.80}, {}),
+            ):
+                p_reale = aggiungi_prodotto_multifoto([img])
+                self._prod_creati.append(p_reale["id_prodotto"])
+
+            from motore.catalogo_prodotti import cerca_opportunita_mercato_italia
+
+            with patch("motore.catalogo_prodotti._raccogli_segnali_web_italia_gratis", return_value=([], [])), patch(
+                "motore.catalogo_prodotti.chiama_gemini_json",
+                return_value=(
+                    {
+                        "opportunita": [
+                            {
+                                "nome_prodotto": "Idea Web Non Verificata",
+                                "categoria": "Beauty Tools",
+                                "fascia_prezzo_reale_eur": 19.90,
+                                "parole_ricerca_marketplace": ["spazzola"],
+                            }
+                        ]
+                    },
+                    {},
+                ),
+            ):
+                out_mkt = cerca_opportunita_mercato_italia(quanti=1, aggiungi_al_catalogo=True)
+                p_mkt = out_mkt["trovati"][0]
+                self._prod_creati.append(p_mkt["id_prodotto"])
+
+            cls = ottieni_classifica_prodotti()
+            self.assertEqual(cls["vincitore"]["id_prodotto"], p_reale["id_prodotto"])
+
+            # 4. Allega foto reale a idea web -> crea 1 solo riferimento_principale.jpg
+            agg = allega_foto_a_prodotto(p_mkt["id_prodotto"], [img])
+            self.assertTrue(Path(agg["percorso_foto_riferimento"]).exists())
+            self.assertEqual(agg["origine"], "CARICATO_UTENTE")
+
+            # 5. aggiorna_testi_piano pulisce # dal titolo e aggiorna descrizione/hashtag
+            from motore.catalogo_prodotti import aggiorna_prodotto
+
+            aggiorna_prodotto(p_reale["id_prodotto"], {"piano_creativo": {"titolo_post_it": "Vecchio", "caption_pronta_it": "Vecchia", "hashtag_italia": []}})
+            p_edit = aggiorna_testi_piano(
+                p_reale["id_prodotto"],
+                titolo_post_it="Titolo pulito #viahashtag senza tag",
+                caption_pronta_it="Nuova descrizione con prezzo piccolissimo",
+                hashtag_italia=["tiktokshopitalia", "#casaitalia"],
+            )
+            self.assertNotIn("#", p_edit["titolo_post_it"])
+            self.assertNotIn("prezzo piccolissimo", p_edit["caption_pronta_it"].lower())
+            self.assertEqual(p_edit["hashtag_italia"], ["#tiktokshopitalia", "#casaitalia"])
+
+            # 6. Verifica che upload_temp resti vuoto dopo richiesta HTTP POST /api/prodotti/aggiungi
+            b64 = "data:image/jpeg;base64," + base64.b64encode(img.read_bytes()).decode("ascii")
+            body = json.dumps({"immagini": [{"nome": "t.jpg", "base64": b64}]}).encode("utf-8")
+            req_raw = (
+                b"POST /api/prodotti/aggiungi HTTP/1.0\r\n"
+                b"Host: localhost\r\n"
+                b"Content-Type: application/json\r\n"
+                + f"Content-Length: {len(body)}\r\n\r\n".encode("ascii")
+                + body
+            )
+            c_s, s_s = socket.socketpair()
+            try:
+                srv = type("Srv", (), {"server_name": "localhost", "server_port": 8080})()
+                with patch("motore.catalogo_prodotti.chiama_gemini_json", side_effect=ErroreGemini("fail test")):
+                    th = threading.Thread(
+                        target=lambda: (GestorePannello(s_s, ("127.0.0.1", 0), srv), s_s.close()),
+                        daemon=True,
+                    )
+                    th.start()
+                    c_s.sendall(req_raw)
+                    c_s.shutdown(socket.SHUT_WR)
+                    while c_s.recv(4096):
+                        pass
+                    th.join(timeout=3)
+            finally:
+                c_s.close()
+            rimasti_tmp = list(CARTELLA_UPLOAD_TEMP.iterdir()) if CARTELLA_UPLOAD_TEMP.exists() else []
+            self.assertEqual(rimasti_tmp, [])
         finally:
             img.unlink(missing_ok=True)
 

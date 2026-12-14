@@ -1,4 +1,4 @@
-# Guida Rapida — TikTok Shop Studio (3 Passi)
+# Guida Rapida — TikTok Shop Studio (v2.2)
 
 Tutto il progetto è ordinato in **3 cartelle** e si usa da una sola **Dashboard chiara (Bianca e Azzurra)** divisa in **3 passi**.
 
@@ -10,40 +10,37 @@ Nel Terminale, dentro la cartella del progetto (se era già aperto premi prima `
 ```bash
 ./avvia_tiktok_shop.sh
 ```
-Poi apri o aggiorna nel browser: **`http://127.0.0.1:8080`**
+Poi apri o aggiorna nel browser (`Cmd + Shift + R`): **`http://127.0.0.1:8080`**
 
 ---
 
 ## 2. Regola Lingua Profilo (Fondamentale per Guadagnare)
 
-- **Profilo attuale da 1.154 follower -> 100% ITALIANO**: il Carrello Arancione di TikTok Shop Italia appare e paga commissioni **solo agli utenti in Italia**. Scrivere scritte e caption in italiano sposta l'algoritmo dal tuo 50% Italia attuale verso l'85-90% Italia.
-- **App Abbronzatura (`GlowRay`) -> Apri un secondo profilo nuovo in INGLESE**: per spingere i download di un'app sull'App Store non servono 1.000 follower, mentre TikTok Shop richiede obbligatoriamente i 1.000+ follower che hai già su questo account.
+- **Profilo attuale (`@glowy.tan_app`, 1.154 follower) -> 100% ITALIANO**: non eliminare i vecchi video; il Carrello Arancione TikTok Shop Italia appare e paga commissioni **solo agli utenti in Italia**.
+- **App Abbronzatura (`GlowRay`) -> Secondo profilo nuovo in INGLESE**: collegabile nel **2° slot gratuito** del tuo account Zernio quando vorrai spingerla.
 
 ---
 
-## 3. Come Funzionano i 3 Passi nella Dashboard
+## 3. I 3 Passi nella Dashboard
 
-### Passo 1 — Scegli Prodotto (*Quale ti fa guadagnare di più?*)
-- **Incolla più screenshot insieme (`Cmd + V`)**: fai 2-4 screenshot della scheda TikTok Shop (foto pulita, prezzo/commissione, recensioni/video) e premi **"Analizza e Metti in Classifica"**.
-- **Oppure cerca prodotti vincenti oggi**: clicca **"Cerca 4 Prodotti Vincenti in Italia Oggi"** (usa feed live italiani senza consumare quote extra Gemini).
-- **Classifica 0–100**: premia oggetti fisici auto-esplicativi tra `12€` e `32€` e smaschera i finti prezzi da `0,70€` dei coupon benvenuto.
+### Passo 1 — Scegli Prodotto
+- **Incolla 1–6 screenshot insieme (`Cmd + V`)**: Gemini legge prezzo reale (smascherando i coupon da `0,70€`), commissione e recensioni, estrae **1 sola foto riferimento pulita** (senza salvare file `sorgente_*` inutili) e mette i tuoi prodotti reali verificati sempre sopra le idee web.
+- **Oppure clicca "Cerca 4 Prodotti Vincenti in Italia Oggi"**: trova idee solide tra `12€` e `32€` da cercare sul Marketplace sull'iPhone.
 
-### Passo 2 — Crea Foto e Video (*Realismo Telefono + Scritte Vere TikTok + `.ZIP`*)
-- **Foto realistiche senza effetto AI**: le istruzioni eliminano lucine, piantine, tazze fumanti, quaderni con scritte finte, mani maschili rigide e sfocature da reflex, forzando **tutto a fuoco (`f/2.4` iPhone)**, luce neutra di stanza italiana e una sola mano femminile naturale (con Slide 3 macro sul materiale).
-- **Scritte stile vero TikTok + Filtro Sensore iPhone**: carica le 4 foto generate nei riquadri -> la Dashboard applica il testo bianco con **contorno nero netto** (`Plus Jakarta Sans` 800, zero targhette bianche schiacciate), posizione regolabile (`In Alto` / `Al Centro` / `Sopra il Carrello`) e un **Filtro Sensore iPhone Vero** (attenua i colori artificiali e aggiunge micro-grana reale).
-- **Download `.ZIP` in 1 click**: premi **"Scarica Tutte le Slide Pronte (.ZIP)"** per scaricare subito un singolo archivio `.zip` con tutte le slide `1080×1920` + descrizione (mai bloccato da Safari o Chrome), oppure `⬇` sotto ogni singola slide.
-- **Volto opzionale**: se per un prodotto moda/capelli vuoi creare un volto ricorrente, apri la tendina *"Opzionale: vuoi creare e salvare un volto ricorrente?"* in cima al Passo 2.
+### Passo 2 — Crea Foto e Video
+- **Scegli Stile Hook / Angolo**: puoi ruotare tra `POV Problema`, `Scettica -> Ricreduta`, `Anti-Spreco / Sotto Budget` e `Idea Regalo Furbo` per fare più contenuti diversi sullo stesso oggetto senza duplicati.
+- **Foto anti-AI & Video 10s su Google Flow**: prompt 100% positivi con fuoco profondo `f/2.4` iPhone, singola mano femminile POV (zero volti finti, zero lucine/quaderni/bokeh), e Slide 3 macro ideale anche come Start Frame per **Google Flow -> Frames to Video**.
+- **Scritte stile vero TikTok + `.ZIP`**: testo bianco con bordo nero (`Plus Jakarta Sans` 800, Safe Zone `800px` libera dalle icone a destra e dal Carrello Arancione in basso), Filtro Sensore iPhone e download `.ZIP` 1-click.
+- **Titolo e Descrizione modificabili**: in sezione **D** puoi ritoccare Titolo (`<= 85` caratteri, zero `#`) e Descrizione prima di mandarli alle Bozze.
 
-### Passo 3 — Manda in Bozze TikTok & Statistiche
-- **Invio diretto nelle Bozze dell'app TikTok (Gratis 0€/mese con Zernio)**:
-  1. Su **`zernio.com`** (piano gratis fino a 2 account, zero carta) collega il tuo profilo TikTok e genera una **API Key**.
-  2. Incollala nel riquadro **Collega Zernio** del Passo 3 -> premi **Salva Chiave** -> premi **Testa Connessione Zernio** (ti conferma `@tuoprofilo`).
-  3. Premi **"Invia Carosello Foto nelle Bozze di TikTok"** (o **"Invia Video MP4 nelle Bozze di TikTok"**): le slide `1080×1920` o il video arrivano come notifica pronta nelle **Bozze / Inbox** dell'app TikTok sull'iPhone -> tocchi *"Aggiungi link -> Prodotto"* (Carrello Arancione), scegli una musica italiana in trend e pubblichi.
-  4. Altre opzioni facoltative (Postiz, Token TikTok Developer, Telegram) restano disponibili nella tendina in fondo al Passo 3.
+### Passo 3 — Manda in Bozze TikTok (Zernio 0€/mese)
+- **Invio diretto su iPhone**: premi **"Invia Carosello Foto nelle Bozze di TikTok"** o carica il video `.mp4` da Google Flow e premi **"Invia Video MP4 nelle Bozze di TikTok"**.
+- **Dove trovarlo sull'iPhone**: app TikTok (`@glowy.tan_app`) -> **Posta in arrivo -> Notifiche di sistema** -> tocca notifica Zernio -> aggiungi suono dai **Preferiti** (2s) + **Carrello Arancione** (`Aggiungi link -> Prodotto`) -> pubblica.
+- **Impara dai numeri**: dopo `24–48h` carica screenshot statistiche da *TikTok Studio* nel Passo 3.
 
 ---
 
 ## 4. Ordine delle Cartelle
-- `01_tiktok_shop/` — Studio v2.1 attivo.
-- `02_app_glowray_archivio/` — Archivio separato dell'app `GlowRay`.
-- `03_comune/` — Statistiche reali profilo TikTok e `STATO_AVANZAMENTO.md`.
+- `01_tiktok_shop/` — Motore attivo (`1` sola foto riferimento per prodotto, pulizia automatica file temporanei all'avvio).
+- `02_app_glowray_archivio/` — Archivio separato app `GlowRay`.
+- `03_comune/` — Dati reali profilo TikTok e `STATO_AVANZAMENTO.md`.

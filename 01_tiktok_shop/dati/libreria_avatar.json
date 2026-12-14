@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id_avatar": "av_6a2f66e4",
+    "creato_il": "2026-12-13T22:22:15",
+    "tipo": "PERSONA_REALE_UTENTE",
+    "nome": "Creator",
+    "fascia_eta": "24-28 anni",
+    "genere": "Donna",
+    "categorie_ideali": [
+      "Moda & Maglieria",
+      "Casa & Cozy",
+      "Skincare Naturale",
+      "Accessori Capelli"
+    ],
+    "spiegazione_it": "Questa persona vende al meglio prodotti legati alla cura della casa, maglieria confortevole e skincare naturale grazie al suo aspetto autentico e rilassato.",
+    "descrizione_visiva_en": "A young Caucasian woman in her mid-20s with shoulder-length wavy blonde-highlighted hair half-pinned with a tortoiseshell claw clip, warm light skin tone, friendly smiling expression, wearing a cozy beige knit sweater, set indoors in a bright apartment.",
+    "percorso_foto": "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/dati/avatar/av_6a2f66e4.jpg",
+    "modello_usato": "gemini-3.5-flash-lite"
+  }
+]

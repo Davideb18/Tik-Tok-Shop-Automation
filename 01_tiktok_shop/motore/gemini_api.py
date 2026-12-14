@@ -29,13 +29,10 @@ RADICE_PROGETTO = Path(__file__).resolve().parent.parent.parent
 CARTELLA_SHOP = RADICE_PROGETTO / "01_tiktok_shop"
 CARTELLA_DATI = CARTELLA_SHOP / "dati"
 CARTELLA_PACCHETTI = CARTELLA_SHOP / "pacchetti_pronti"
-CARTELLA_IMMAGINI = CARTELLA_PACCHETTI / "immagini"
 CARTELLA_UPLOAD_TEMP = CARTELLA_PACCHETTI / "upload_temp"
 CARTELLA_COMUNE = RADICE_PROGETTO / "03_comune"
 
 FILE_ENV = RADICE_PROGETTO / ".env"
-FILE_AVATAR = CARTELLA_DATI / "profilo_avatar.json"
-FILE_STORICO = CARTELLA_DATI / "storico.json"
 FILE_PROFILO_ACCOUNT = CARTELLA_COMUNE / "profilo_account_tiktok.json"
 
 
@@ -44,8 +41,28 @@ class ErroreGemini(RuntimeError):
 
 
 def assicura_cartelle() -> None:
-    for cartella in (CARTELLA_DATI, CARTELLA_PACCHETTI, CARTELLA_IMMAGINI, CARTELLA_UPLOAD_TEMP, CARTELLA_COMUNE):
+    for cartella in (CARTELLA_DATI, CARTELLA_PACCHETTI, CARTELLA_UPLOAD_TEMP, CARTELLA_COMUNE):
         cartella.mkdir(parents=True, exist_ok=True)
+
+
+def pulisci_file_temporanei() -> int:
+    """Elimina file temporanei scaduti in upload_temp/ e vecchie cartelle vuote."""
+    rimossi = 0
+    if CARTELLA_UPLOAD_TEMP.exists():
+        for f in CARTELLA_UPLOAD_TEMP.iterdir():
+            if f.is_file():
+                try:
+                    f.unlink()
+                    rimossi += 1
+                except Exception:
+                    pass
+    vecchia_immagini = CARTELLA_PACCHETTI / "immagini"
+    if vecchia_immagini.exists() and not any(vecchia_immagini.iterdir()):
+        try:
+            vecchia_immagini.rmdir()
+        except Exception:
+            pass
+    return rimossi
 
 
 def carica_env(percorso: Path = FILE_ENV) -> Dict[str, str]:
@@ -61,7 +78,7 @@ def carica_env(percorso: Path = FILE_ENV) -> Dict[str, str]:
                 v = v[1:-1]
             valori[k] = v
     for k, v in os.environ.items():
-        if k in valori or k.startswith(("GEMINI_", "MODEL_", "TELEGRAM_", "PORTA_")):
+        if k in valori or k.startswith(("GEMINI_", "MODEL_", "TELEGRAM_", "PORTA_", "ZERNIO_", "POSTIZ_", "TIKTOK_", "FAL_")):
             valori[k] = v
     return valori
 
@@ -184,20 +201,33 @@ def scopri_modelli_account(timeout_sec: int = 12) -> List[str]:
         return []
 
 
-def _lista_modelli_ordinata(per_visione: bool = False) -> List[str]:
-    # Priorità ai modelli Flash-Lite / Flash più rapidi e stabili; quelli più lenti o Pro in coda come riserva
-    preferiti = [
-        config.modello_veloce,
-        "gemini-2.5-flash-lite",
-        "gemini-flash-lite-latest",
-        "gemini-2.5-flash",
-        "gemini-flash-latest",
-        "gemini-3-flash-preview",
-        "gemini-2.0-flash",
-        config.modello_visione,
-        "gemini-2.5-pro",
-        "gemini-pro-latest",
-    ]
+def _lista_modelli_ordinata(per_visione: bool = False, qualita_alta: bool = False) -> List[str]:
+    if qualita_alta:
+        # Per copywriting italiano, hook virali e prompt video UGC usa modelli completi (Flash/Pro), NON flash-lite!
+        preferiti = [
+            "gemini-3-flash-preview",
+            "gemini-2.5-flash",
+            "gemini-flash-latest",
+            "gemini-3.1-pro-preview",
+            "gemini-2.5-pro",
+            "gemini-pro-latest",
+            config.modello_veloce,
+            "gemini-2.5-flash-lite",
+        ]
+    else:
+        # Per estrazione rapida numeri/prezzi da screenshot: priorità ai Flash-Lite / Flash più rapidi
+        preferiti = [
+            config.modello_veloce,
+            "gemini-2.5-flash-lite",
+            "gemini-flash-lite-latest",
+            "gemini-2.5-flash",
+            "gemini-flash-latest",
+            "gemini-3-flash-preview",
+            "gemini-2.0-flash",
+            config.modello_visione,
+            "gemini-2.5-pro",
+            "gemini-pro-latest",
+        ]
     attivi_account = scopri_modelli_account()
     ordinati: List[str] = []
 
@@ -206,7 +236,12 @@ def _lista_modelli_ordinata(per_visione: bool = False) -> List[str]:
             if m and m in attivi_account and m not in ordinati:
                 ordinati.append(m)
         for m in sorted(attivi_account, reverse=True):
-            if ("flash-lite" in m or "flash" in m) and m not in ordinati:
+            if qualita_alta and "lite" in m:
+                continue
+            if ("flash" in m or "pro" in m) and m not in ordinati:
+                ordinati.append(m)
+        for m in sorted(attivi_account, reverse=True):
+            if "flash" in m and m not in ordinati:
                 ordinati.append(m)
     else:
         for m in preferiti:
@@ -249,6 +284,7 @@ def chiama_gemini_json(
     temperatura: float = 0.25,
     timeout_sec: int = 35,
     usa_ricerca_google: bool = False,
+    qualita_alta: bool = False,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Chiama Gemini e restituisce `(dati_json, metadati_chiamata)`.
 
@@ -271,7 +307,7 @@ def chiama_gemini_json(
         ha_immagini = True
     parti.append({"text": prompt})
 
-    modelli = _lista_modelli_ordinata(per_visione=ha_immagini)
+    modelli = _lista_modelli_ordinata(per_visione=ha_immagini, qualita_alta=qualita_alta)
     if not modelli:
         raise ErroreGemini("Nessun modello Gemini disponibile trovato per la tua chiave API.")
 
@@ -353,6 +389,7 @@ def chiama_gemini_json(
                         temperatura=temperatura,
                         timeout_sec=timeout_sec,
                         usa_ricerca_google=False,
+                        qualita_alta=qualita_alta,
                     )
                 if e.code in (429, 503) and tentativo + 1 < max_tentativi:
                     time.sleep(1.8)

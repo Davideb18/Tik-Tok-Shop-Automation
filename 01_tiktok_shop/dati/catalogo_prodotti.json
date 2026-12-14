@@ -1,18 +1,18 @@
 [
   {
-    "id_prodotto": "prod_dd54739c7b",
-    "creato_il": "2026-12-13T11:26:50",
+    "id_prodotto": "prod_a4c3d1f31f",
+    "creato_il": "2026-12-13T14:24:57",
     "origine": "CARICATO_UTENTE",
     "note_utente": "",
     "galleria_immagini": [
-      "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/dati/prodotti/prod_dd54739c7b/sorgente_01.png"
+      "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/dati/prodotti/prod_a4c3d1f31f/riferimento_principale.jpg"
     ],
     "indice_foto_riferimento": 0,
-    "percorso_foto_riferimento": "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/dati/prodotti/prod_dd54739c7b/riferimento_principale.jpg",
+    "percorso_foto_riferimento": "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/dati/prodotti/prod_a4c3d1f31f/riferimento_principale.jpg",
     "modello_analisi": "gemini-3.5-flash-lite",
-    "durata_analisi_sec": 2.41,
-    "nome_prodotto": "Scaldamani",
-    "slug": "scaldamani",
+    "durata_analisi_sec": 3.04,
+    "nome_prodotto": "Scaldamani Elettrico Morbido con Frasi",
+    "slug": "scaldamani-elettrico-morbido-con-frasi",
     "venditore": "Top Clic Italia",
     "categoria": "Accessori & Cozy",
     "prezzo_visibile_eur": 0.7,
@@ -27,7 +27,7 @@
     "views_video_top": "",
     "finestra_consegna": "22 - 25",
     "campione_disponibile": true,
-    "spedizione_gratuita": false,
+    "spedizione_gratuita": true,
     "tipo_dimostrazione": "OGGETTO_AUTOESPLICATIVO",
     "fascia_economica": "ALTO_VOLUME_FACILE",
     "punteggio_profitto": 83,
@@ -46,8 +46,8 @@
       "Il prezzo 0.70€ sullo screenshot è uno sconto primo ordine: il prezzo normale è circa 6.99€ (guadagno stimato ~0.87€ a vendita).",
       "Ha il Campione Gratuito/Rimborsabile attivo: puoi richiederlo dalla scheda in app."
     ],
-    "variante_singola_bloccata_en": "A soft, plush rectangular hand warmer cushion made of ultra-soft fleecy material in a light pink color. The front side features white embroidered text that reads 'Mani fredde, abbracci caldi' in a cursive script font.",
-    "foto_aveva_bollini": true,
+    "variante_singola_bloccata_en": "A single rectangular hand warmer pillow made of soft light pink plush fabric with rounded edges and white cursive embroidered text reading 'Mani fredde, abbracci caldi'.",
+    "foto_aveva_bollini": false,
     "fase_calendario": {
       "codice": "NATALE_CONSEGNA_RAPIDA",
       "titolo": "Regali di Natale (solo se arriva prima del 24 dicembre)",
@@ -55,24 +55,24 @@
       "istruzione": "Controlla la data 'Consegna entro' sullo screenshot: usa angolo regalo di Natale SOLO se arriva entro il 23 dicembre; se arriva dopo il 24 dicembre usa angolo Capodanno / auto-regalo."
     },
     "piano_creativo": {
-      "id_piano": "plan_679208ec",
-      "generato_il": "2026-12-13T11:27:18",
-      "modello_usato": "gemini-3.5-flash-lite",
-      "durata_sec": 6.5,
+      "id_piano": "plan_ede1f618",
+      "generato_il": "2026-12-13T23:34:18",
+      "modello_usato": "gemini-3-flash-preview",
+      "durata_sec": 44.01,
       "avatar_applicato": {
         "id_avatar": "pov_mani_casa",
         "nome": "Solo Mani & Casa Vera (Senza Volto)",
         "percorso_foto": ""
       },
       "motivo_casting": "Per questo tipo di oggetto le riprese da vicino con mani e ambiente reale (senza volto) sembrano 100% autentiche e convertono più di un avatar in primo piano.",
-      "strategia_in_breve": "Sfruttiamo l'angolo immediato del freddo invernale e della cozy aesthetic con immagini pulite in prima persona, puntando sulla morbidezza estrema del cuscino e sulla consegna comoda prima di Capodanno per spingere l'auto-regalo e il regalo dell'ultimo minuto.",
+      "strategia_in_breve": "Puntiamo sull'identificazione immediata con il fastidio delle 'mani di ghiaccio' tipico di chi lavora al PC o sta sul divano. Il ritmo è serrato, con un linguaggio da amica che consiglia un acquisto d'impulso utile ed economico.",
       "idea_video_particolare": {
-        "titolo_format": "POV: Il tuo compagno di scrivania quando fuori ci sono 4 gradi",
-        "perche_spacca": "Crea un contrasto immediato tra il freddo percepito e il comfort visivo estremo del tessuto peluche, generando un bisogno irresistibile in 3 secondi.",
+        "titolo_format": "POV: Hai sempre le mani gelate",
+        "perche_spacca": "L'hook visivo della creator che soffia sulle mani fredde crea empatia istantanea, spingendo l'utente a scorrere per vedere la soluzione.",
         "come_funziona_in_3_passi": [
-          "Inquadratura stretta sulle mani che battono sui tasti del PC con le dita visibilmente rigide per il freddo",
-          "Stacco netto in prima persona in cui si appoggiano le mani sul cuscino scaldamani rosa",
-          "Primo piano ravvicinato sul dettaglio ricamato mentre le mani affondano nel tessuto morbidissimo"
+          "Clip 1 (0-4s): La creator mostra il disagio delle mani fredde alla scrivania.",
+          "Clip 2 (4-9s): Introduce lo scaldamani rosa e lo usa subito con sollievo.",
+          "Clip 3 (9-14s): Mostra il dettaglio del ricamo e chiude con il prezzo shock."
         ]
       },
       "carosello_4_slide": [
@@ -83,8 +83,8 @@
           "allegati_richiesti": [
             "Nessuna foto da allegare"
           ],
-          "prompt_inglese": "Subject: First-person POV of hands resting on a cold wooden desk next to a steaming ceramic mug of hot tea in a bright modern apartment. Natural cozy winter lighting, soft morning sunbeams. Camera: Shot on iPhone 16 Pro, eye-level angle, sharp focus on hands. Technical: High resolution, realistic textures, natural color grading, vertical 9:16 aspect ratio.",
-          "testo_sulla_foto_it": "Hai le mani gelate ogni volta che ti siedi al computer?"
+          "prompt_inglese": "Subject: A single young female hand with short natural nails touching a cold white radiator in a typical Italian apartment. Lighting: Natural daylight from a window, slightly grey winter light. Camera: Deep f/2.4 wide 26mm iPhone focus across the whole room, background wall and radiator in sharp focus. Technical: Slightly off-center casual phone snap, subtle phone sensor grain, no bokeh.",
+          "testo_sulla_foto_it": "Le mie mani sono letteralmente due pezzi di ghiaccio ->"
         },
         {
           "numero": 2,
@@ -93,8 +93,8 @@
           "allegati_richiesti": [
             "Allega Foto Prodotto"
           ],
-          "prompt_inglese": "Subject: Using ONLY ONE single physical item matching the attached product reference image (A soft, plush rectangular hand warmer cushion made of ultra-soft fleecy material in a light pink color. The front side features white embroidered text that reads 'Mani fredde, abbracci caldi' in a cursive script font.), photographed cleanly in a real lived-in Italian room completely free of promotional graphics: A soft plush rectangular hand warmer cushion in light pink fleecy material placed on a cozy white knitted blanket on a sofa. White embroidered cursive text reading 'Mani fredde, abbracci caldi' clearly visible on the front. Lighting: Soft warm indoor afternoon lighting from a nearby window. Camera: Shot on iPhone 16 Pro, close-up POV angle, shallow depth of field. Technical: Ultra-realistic fabric textures, clean composition, vertical 9:16 aspect ratio.",
-          "testo_sulla_foto_it": "La svolta morbidissima per tenere le mani sempre al caldo"
+          "prompt_inglese": "Subject: Casual unposed quick smartphone snapshot of ONLY ONE single physical item matching the attached product reference image, placed slightly off-center with natural creases in a normal everyday Italian room: A single rectangular hand warmer pillow made of soft light pink plush fabric with rounded edges and white cursive embroidered text reading 'Mani fredde, abbracci caldi'. The pillow is placed naturally on a grey fabric sofa. Lighting: Normal indoor room lighting, realistic and unedited. Camera: Deep f/2.4 wide 26mm iPhone focus, everything in sharp focus including the sofa texture. Technical: Authentic phone photo, natural fabric wrinkles, a white USB-C cable visible on the side.",
+          "testo_sulla_foto_it": "Ho risolto con questo e finalmente sono al caldo."
         },
         {
           "numero": 3,
@@ -103,8 +103,8 @@
           "allegati_richiesti": [
             "Allega Foto Prodotto"
           ],
-          "prompt_inglese": "Subject: Using ONLY ONE single physical item matching the attached product reference image (A soft, plush rectangular hand warmer cushion made of ultra-soft fleecy material in a light pink color. The front side features white embroidered text that reads 'Mani fredde, abbracci caldi' in a cursive script font.), photographed cleanly in a real lived-in Italian room completely free of promotional graphics: Macro close-up of a hand gently touching and squeezing the ultra-soft fleecy light pink hand warmer cushion, showing the plush fabric texture and clean white embroidered cursive lettering. Lighting: Natural diffused daylight, cozy indoor atmosphere. Camera: Shot on iPhone 16 Pro, extreme macro shot, pin-sharp focus on the fabric fibers. Technical: High fidelity textures, realistic soft touch feel, vertical 9:16 aspect ratio.",
-          "testo_sulla_foto_it": "Tessuto ultra soffice e coccola garantita ogni singolo giorno"
+          "prompt_inglese": "Subject: Casual unposed quick smartphone snapshot of ONLY ONE single physical item matching the attached product reference image (A single rectangular hand warmer pillow made of soft light pink plush fabric with rounded edges and white cursive embroidered text reading 'Mani fredde, abbracci caldi'.), placed slightly off-center with natural creases in a normal everyday Italian room: Macro close-up of a single female hand's fingers gently pressing into the soft pink plush material of the hand warmer. The white embroidery 'Mani fredde' is partially visible. Lighting: Soft natural light. Camera: Sharp focus on the fabric texture and the fingers, deep depth of field. Technical: Real phone texture, ordinary unedited indoor phone lighting, natural skin texture on the hand.",
+          "testo_sulla_foto_it": "Il tessuto è super soffice e si scalda subito."
         },
         {
           "numero": 4,
@@ -113,38 +113,374 @@
           "allegati_richiesti": [
             "Allega Foto Prodotto"
           ],
-          "prompt_inglese": "Subject: Using ONLY ONE single physical item matching the attached product reference image (A soft, plush rectangular hand warmer cushion made of ultra-soft fleecy material in a light pink color. The front side features white embroidered text that reads 'Mani fredde, abbracci caldi' in a cursive script font.), photographed cleanly in a real lived-in Italian room completely free of promotional graphics: The light pink hand warmer cushion neatly arranged on a tidy aesthetic desk setup next to an open notebook and warm fairy lights. Lighting: Warm cozy evening glow, inviting atmosphere. Camera: Shot on iPhone 16 Pro, balanced medium shot, natural perspective. Technical: Crisp details, professional lifestyle aesthetic, vertical 9:16 aspect ratio.",
-          "testo_sulla_foto_it": "Prendi il tuo a un prezzo piccolissimo prima che finisca"
+          "prompt_inglese": "Subject: Casual unposed quick smartphone snapshot of ONLY ONE single physical item matching the attached product reference image (A single rectangular hand warmer pillow made of soft light pink plush fabric with rounded edges and white cursive embroidered text reading 'Mani fredde, abbracci caldi'.), placed slightly off-center with natural creases in a normal everyday Italian room: First-person POV of a single female hand holding the pink plush hand warmer. Background shows a corner of a normal living room with a wooden table. Lighting: Everyday home lighting. Camera: Deep f/2.4 wide 26mm iPhone focus, sharp background. Technical: Casual handheld look, realistic colors, ordinary unedited indoor phone lighting.",
+          "testo_sulla_foto_it": "Costa meno di 10 euro, lo trovi qui sotto."
         }
       ],
+      "video_ugc_virale": {
+        "ambientazione_it": "Alla scrivania con il laptop in una mattina d'inverno",
+        "clip_3_scene": [
+          {
+            "numero": 1,
+            "titolo_clip": "1. Clip Base (0–5s) — Hook & Prodotto in Scena",
+            "durata_sec": "4-5s",
+            "e_estensione": false,
+            "mostra_prodotto": true,
+            "allegati_flow": [
+              "Video -> Ingredients (Omni 1.2)",
+              "Allega File 1 (Foto Prodotto)"
+            ],
+            "azione_it": "La creator sfrega le mani tra loro con aria infreddolita davanti al PC, con lo scaldamani rosa già appoggiato sul tavolo.",
+            "battuta_parlata_it": "Ma anche voi avete sempre le mani gelate appena vi sedete al PC? Io stavo impazzendo!",
+            "prompt_google_flow_en": "Handheld vertical 9:16 smartphone UGC selfie video, arm's-length framing with organic energetic micro-movements. A natural relatable 24-year-old Italian woman with shoulder-length wavy brown hair loosely clipped back, wearing an everyday cozy knit sweater, rubbing her hands together looking cold at a desk. The exact single product from the attached ingredient image is on the desk. Speaking quickly in natural colloquial Italian: \"Ma anche voi avete sempre le mani gelate appena vi sedete al PC? Io stavo impazzendo!\" Audio: clear close-up smartphone microphone voice recording, energetic fast pacing."
+          },
+          {
+            "numero": 2,
+            "titolo_clip": "2. + Extend 1 (5–10s) — Utilizzo Reale Continuo",
+            "durata_sec": "+5s Extend",
+            "e_estensione": true,
+            "mostra_prodotto": true,
+            "allegati_flow": [
+              "Scene Builder -> clicca '+' in fondo alla clip -> Extend (Estendi)"
+            ],
+            "azione_it": "Prende lo scaldamani e infila le mani dentro, sorridendo e rilassando le spalle.",
+            "battuta_parlata_it": "Poi ho trovato questo scaldamani morbidissimo, guardate che bella la scritta ricamata, lo adoro troppo!",
+            "prompt_google_flow_en": "Continuing seamlessly from the previous clip with the exact same woman, same Italian voice, same outfit and room lighting, she picks up the pink plush hand warmer and slides her hands inside, smiling with relief. Speaking energetically in natural colloquial Italian: \"Poi ho trovato questo scaldamani morbidissimo, guardate che bella la scritta ricamata, lo adoro troppo!\" Audio: clear close-up smartphone microphone voice recording, natural room acoustics."
+          },
+          {
+            "numero": 3,
+            "titolo_clip": "3. + Extend 2 (10–15s) — Dettaglio Vicino + Carrello",
+            "durata_sec": "+5s Extend",
+            "e_estensione": true,
+            "mostra_prodotto": true,
+            "allegati_flow": [
+              "Scene Builder -> clicca '+' in fondo alla clip -> Extend (Estendi)"
+            ],
+            "azione_it": "Avvicina lo scaldamani alla camera per mostrare il tessuto e poi indica il carrello in basso.",
+            "battuta_parlata_it": "Si scalda subito e costa meno di 10 euro. È il mio auto-regalo preferito, corri al carrello!",
+            "prompt_google_flow_en": "Continuing seamlessly from the previous clip with the exact same woman, same Italian voice, same outfit and room lighting, she brings the pink plush hand warmer close to the camera lens to show the soft texture and embroidery. Speaking enthusiastically in natural colloquial Italian: \"Si scalda subito e costa meno di 10 euro. È il mio auto-regalo preferito, corri al carrello!\" Audio: clear close-up smartphone microphone voice recording, clean unobstructed frame."
+          }
+        ],
+        "prompt_unico_veloce_10s_en": "Handheld vertical 9:16 smartphone UGC selfie video (8-10s fast single shot) using the exact single product from the attached ingredient image where a 24-year-old Italian woman reacts to her cold hands at a desk, then quickly uses the pink plush hand warmer while speaking fast enthusiastic Italian: \"Se avete sempre le mani gelate come me, questo scaldamani soffice è la soluzione. Costa meno di 10 euro, lo trovi nel carrello!\" Audio: clear close-up phone mic recording, natural room acoustics, clean unobstructed frame.",
+        "battuta_unica_10s_it": "Se avete sempre le mani gelate come me, questo scaldamani soffice è la soluzione. Costa meno di 10 euro, lo trovi nel carrello!",
+        "testo_hook_copertina_it": "Soffri di mani sempre fredde?",
+        "guida_montaggio_it": "ZERO stacchi finti! Genera SOLO la Clip 1 (Video -> Ingredients, allega Foto Prodotto) -> clicca 'Add to scene' -> in Scene Builder clicca '+' in fondo alla clip -> 'Extend' e incolla Passo 2 -> poi di nuovo '+' -> 'Extend' e incolla Passo 3. Faccia, voce italiana e stanza restano identici al 100% in 1 solo video continuo!"
+      },
       "video_10_secondi": {
         "allegati_passo_1": [
-          "Allega Foto Prodotto"
+          "Video -> Ingredients: Foto Prodotto"
         ],
-        "prompt_foto_iniziale": "Subject: Using ONLY ONE single physical item matching the attached product reference image (A soft, plush rectangular hand warmer cushion made of ultra-soft fleecy material in a light pink color. The front side features white embroidered text that reads 'Mani fredde, abbracci caldi' in a cursive script font.), photographed cleanly in a real lived-in Italian room completely free of promotional graphics: A soft plush rectangular hand warmer cushion in light pink fleecy material resting on a cozy white bed comforter, featuring white embroidered cursive text reading 'Mani fredde, abbracci caldi'. Lighting: Soft morning light from a side window. Camera: Shot on iPhone 16 Pro, top-down angle, crystal clear focus. Technical: Ultra-realistic texture, vertical 9:16 aspect ratio.",
+        "prompt_foto_iniziale": "Subject: Casual unposed quick smartphone snapshot of ONLY ONE single physical item matching the attached product reference image (A single rectangular hand warmer pillow made of soft light pink plush fabric with rounded edges and white cursive embroidered text reading 'Mani fredde, abbracci caldi'.), placed slightly off-center with natural creases in a normal everyday Italian room: Macro close-up of a single female hand's fingers gently pressing into the soft pink plush material of the hand warmer. The white embroidery 'Mani fredde' is partially visible. Lighting: Soft natural light. Camera: Sharp focus on the fabric texture and the fingers, deep depth of field. Technical: Real phone texture, ordinary unedited indoor phone lighting, natural skin texture on the hand.",
         "allegati_passo_2": [
-          "Allega la Foto generata al Passo 1 (oppure la Slide 2 del carosello)"
+          "Video -> Ingredients (Omni 1.2): Allega Foto Prodotto"
         ],
-        "prompt_movimento_10s": "Subject: Using ONLY ONE single physical item matching the attached product reference image (A soft, plush rectangular hand warmer cushion made of ultra-soft fleecy material in a light pink color. The front side features white embroidered text that reads 'Mani fredde, abbracci caldi' in a cursive script font.), photographed cleanly in a real lived-in Italian room completely free of promotional graphics: Generate a single continuous 10-second vertical 9:16 smartphone video starting from the attached frame, where hands smoothly slide into the plush pink cushion to warm up. Lighting: Natural warm indoor light shifting softly. Camera: Stable handheld iPhone movement, gentle forward push-in. Technical: Smooth 60fps motion, realistic fabric folding, zero artifacts, high definition.",
-        "testo_0_4s": "La coccola più morbida che puoi farti quest'inverno",
-        "testo_5_10s": "Ordina adesso e ricevilo comodamente a casa"
+        "prompt_movimento_10s": "Handheld vertical 9:16 smartphone UGC selfie video (8-10s fast single shot) using the exact single product from the attached ingredient image where a 24-year-old Italian woman reacts to her cold hands at a desk, then quickly uses the pink plush hand warmer while speaking fast enthusiastic Italian: \"Se avete sempre le mani gelate come me, questo scaldamani soffice è la soluzione. Costa meno di 10 euro, lo trovi nel carrello!\" Audio: clear close-up phone mic recording, natural room acoustics, clean unobstructed frame.",
+        "testo_0_4s": "Soffri di mani sempre fredde?",
+        "testo_5_10s": "Si scalda subito e costa meno di 10 euro. È il mio auto-regalo preferito, corri al carrello!"
       },
-      "caption_pronta_it": "Mani sempre fredde in casa o alla scrivania? Questo cuscino scaldamani super soffice è la svolta perfetta per l'inverno a un prezzo piccolissimo!",
+      "titolo_post_it": "Addio mani gelate con meno di 10 euro ❄️",
+      "caption_pronta_it": "Il mio nuovo alleato per le sessioni di studio o lavoro. Morbidissimo e si scalda in un attimo!",
       "hashtag_italia": [
         "#tiktokshopitalia",
         "#consigliutili",
-        "#ideeregalo",
         "#casaitalia",
-        "#scopertetiktok"
-      ],
-      "percorso_markdown": "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/pacchetti_pronti/2026-12-13_scaldamani.md"
+        "#scopertetiktok",
+        "#inverno2026"
+      ]
     },
     "risultati_tiktok": [],
-    "slide_pronte_1080x1920": [
-      "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/pacchetti_pronti/slide_pronte_prod_dd54739c7b/slide_01_1080x1920.jpg",
-      "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/pacchetti_pronti/slide_pronte_prod_dd54739c7b/slide_02_1080x1920.jpg",
-      "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/pacchetti_pronti/slide_pronte_prod_dd54739c7b/slide_03_1080x1920.jpg",
-      "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/pacchetti_pronti/slide_pronte_prod_dd54739c7b/slide_04_1080x1920.jpg"
-    ]
+    "video_pronto_mp4": "/Users/davide/Desktop/Personal Project/Tik Tok Shop Automation/01_tiktok_shop/pacchetti_pronti/slide_pronte_prod_a4c3d1f31f/video_pronto.mp4"
+  },
+  {
+    "id_prodotto": "mkt_331bbb9022",
+    "creato_il": "2026-12-13T14:20:36",
+    "origine": "MERCATO_WEB_LIVE",
+    "note_utente": "Soluzione regalo economica e raffinata per custodire i gioielli durante i viaggi delle vacanze natalizie.",
+    "parole_ricerca_marketplace": "portagioie viaggio, porta gioielli piccolo",
+    "fonti_web": [
+      {
+        "titolo": "I prodotti più virali su TikTok da vendere nel 2026 - Shopify",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Xd3hCTHNUbDdjb0ZNUURsdW9CeWZtaVZpLVhGZlhUQk5MUTlZNjNZcENPSGhLTDNKcFZ5V1o2aG5XVXQyaXctRnowT2M0M3FycDJMTUxqOHVadXJ6NGFNUTJSek8?oc=5"
+      },
+      {
+        "titolo": "Oltre l’e-commerce tradizionale: con TikTok Shop crescono gli acquisti",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWlR5WEJobENUSW5ranRkZ0tJclFBVEp2MWlTU3ZHU3pDTDdXWGxWeU1YY3FIaVBRMzRCcllrYnQ5czNxQzZ0M040WWRsZXBqakFWWDNvaldyaktKVEd5NEs5bXpzWGhXZVRIT3BqREo1eTVOS0ZWd0VzQmF2QXlTNXZkMjJ5aVhHVmdTNFRwQlp2V3FPN09LR1N0SDd5WG5wTG9yOFdkM3FqUFl3U2c?oc=5"
+      },
+      {
+        "titolo": "TikTok Shop: il brico si venderà con i video? | TEN - DiyandGarden",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZ2dJYVFXU2N0cHRabVRLOFJlSnZNVC1DQkhFZkVNUW16UGdkckRsWUtvZUZ3NmJsbnlJbGZMYjRFTzZvMVFpdnZLX0cyU1BYWXRpaEloSlc4M3ZLekdib1B6TUxxUU5LSnhpdTA0aEZPQXJ5MTY5OGduVEZ3SEZncWxvSkpDTUVhUm1HOUhHbUlyNVU?oc=5"
+      },
+      {
+        "titolo": "Le origini di TikTok Shop - Giovani Reporter",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80MWxwSUZ4cWl2b3NUTmJZUVhrWFo3ZkV0MVpZTVNwbEhwUkdJZVJQSm1MS1ZzRzZaekl6WXFDOGxJYnFOX3ZxdV9DcEM2WjNqYUpPS2FIMDNHV2lVUG9nNVFSS04ydw?oc=5"
+      }
+    ],
+    "galleria_immagini": [],
+    "indice_foto_riferimento": 0,
+    "percorso_foto_riferimento": "",
+    "modello_analisi": "gemini-3.5-flash-lite",
+    "durata_analisi_sec": 2.41,
+    "nome_prodotto": "Portagioie da viaggio compatto in pelle",
+    "slug": "portagioie-da-viaggio-compatto-in-pelle",
+    "venditore": "",
+    "categoria": "Moda & Regali",
+    "prezzo_visibile_eur": 16.9,
+    "prezzo_reale_eur": 16.9,
+    "era_coupon_benvenuto": false,
+    "commissione_eur": null,
+    "commissione_pct": null,
+    "vendite_per_100_eur": null,
+    "numero_pezzi": 1,
+    "voto_estetica_1_10": 8.4,
+    "vendite_lette": "",
+    "views_video_top": "",
+    "finestra_consegna": "Controlla data in app",
+    "campione_disponibile": false,
+    "spedizione_gratuita": false,
+    "tipo_dimostrazione": "OGGETTO_AUTOESPLICATIVO",
+    "fascia_economica": "PROFITTO_IDEALE",
+    "punteggio_profitto": 89,
+    "dettaglio_punteggio": {
+      "dimostrabilita_max40": 38,
+      "economico_max25": 21,
+      "tempismo_estetica_max20": 17,
+      "affidabilita_max15": 13
+    },
+    "semaforo": "VERDE",
+    "verdetto_breve": "Consigliato — Ottimo equilibrio tra facilità di vendita e guadagno",
+    "formato_consigliato": "VIDEO_POV_E_CAROSELLO_RIFATTO",
+    "etichetta_formato": "Video Breve 10s (Mani/Oggetto) + Carosello 4 Foto Rifatte",
+    "note_strategiche": [
+      "Oggetto visivo auto-esplicativo: chi guarda capisce subito a cosa serve senza dover vedere test sulla pelle."
+    ],
+    "variante_singola_bloccata_en": "Small portable travel jewelry box organizer made of soft vegan leather with zipper closure, velvet interior lining, ring rolls, and removable dividers for safe storage of earrings, rings, and necklaces.",
+    "foto_aveva_bollini": false,
+    "fase_calendario": {
+      "codice": "NATALE_CONSEGNA_RAPIDA",
+      "titolo": "Regali di Natale (solo se arriva prima del 24 dicembre)",
+      "data_iso": "2026-12-13",
+      "istruzione": "Controlla la data 'Consegna entro' sullo screenshot: usa angolo regalo di Natale SOLO se arriva entro il 23 dicembre; se arriva dopo il 24 dicembre usa angolo Capodanno / auto-regalo."
+    },
+    "piano_creativo": null,
+    "risultati_tiktok": []
+  },
+  {
+    "id_prodotto": "mkt_5c1800d342",
+    "creato_il": "2026-12-13T14:20:36",
+    "origine": "MERCATO_WEB_LIVE",
+    "note_utente": "Mantiene calde le bevande durante le lunghe sessioni di studio o smart working invernali in casa.",
+    "parole_ricerca_marketplace": "tazza termica usb, sottocozza riscaldato",
+    "fonti_web": [
+      {
+        "titolo": "I prodotti più virali su TikTok da vendere nel 2026 - Shopify",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Xd3hCTHNUbDdjb0ZNUURsdW9CeWZtaVZpLVhGZlhUQk5MUTlZNjNZcENPSGhLTDNKcFZ5V1o2aG5XVXQyaXctRnowT2M0M3FycDJMTUxqOHVadXJ6NGFNUTJSek8?oc=5"
+      },
+      {
+        "titolo": "Oltre l’e-commerce tradizionale: con TikTok Shop crescono gli acquisti",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWlR5WEJobENUSW5ranRkZ0tJclFBVEp2MWlTU3ZHU3pDTDdXWGxWeU1YY3FIaVBRMzRCcllrYnQ5czNxQzZ0M040WWRsZXBqakFWWDNvaldyaktKVEd5NEs5bXpzWGhXZVRIT3BqREo1eTVOS0ZWd0VzQmF2QXlTNXZkMjJ5aVhHVmdTNFRwQlp2V3FPN09LR1N0SDd5WG5wTG9yOFdkM3FqUFl3U2c?oc=5"
+      },
+      {
+        "titolo": "TikTok Shop: il brico si venderà con i video? | TEN - DiyandGarden",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZ2dJYVFXU2N0cHRabVRLOFJlSnZNVC1DQkhFZkVNUW16UGdkckRsWUtvZUZ3NmJsbnlJbGZMYjRFTzZvMVFpdnZLX0cyU1BYWXRpaEloSlc4M3ZLekdib1B6TUxxUU5LSnhpdTA0aEZPQXJ5MTY5OGduVEZ3SEZncWxvSkpDTUVhUm1HOUhHbUlyNVU?oc=5"
+      },
+      {
+        "titolo": "Le origini di TikTok Shop - Giovani Reporter",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80MWxwSUZ4cWl2b3NUTmJZUVhrWFo3ZkV0MVpZTVNwbEhwUkdJZVJQSm1MS1ZzRzZaekl6WXFDOGxJYnFOX3ZxdV9DcEM2WjNqYUpPS2FIMDNHV2lVUG9nNVFSS04ydw?oc=5"
+      }
+    ],
+    "galleria_immagini": [],
+    "indice_foto_riferimento": 0,
+    "percorso_foto_riferimento": "",
+    "modello_analisi": "gemini-3.5-flash-lite",
+    "durata_analisi_sec": 2.41,
+    "nome_prodotto": "Tazza termica riscaldata USB per scrivania",
+    "slug": "tazza-termica-riscaldata-usb-per-scrivania",
+    "venditore": "",
+    "categoria": "Accessori & Cozy",
+    "prezzo_visibile_eur": 18.5,
+    "prezzo_reale_eur": 18.5,
+    "era_coupon_benvenuto": false,
+    "commissione_eur": null,
+    "commissione_pct": null,
+    "vendite_per_100_eur": null,
+    "numero_pezzi": 1,
+    "voto_estetica_1_10": 8.4,
+    "vendite_lette": "",
+    "views_video_top": "",
+    "finestra_consegna": "Controlla data in app",
+    "campione_disponibile": false,
+    "spedizione_gratuita": false,
+    "tipo_dimostrazione": "OGGETTO_AUTOESPLICATIVO",
+    "fascia_economica": "PROFITTO_IDEALE",
+    "punteggio_profitto": 89,
+    "dettaglio_punteggio": {
+      "dimostrabilita_max40": 38,
+      "economico_max25": 21,
+      "tempismo_estetica_max20": 17,
+      "affidabilita_max15": 13
+    },
+    "semaforo": "VERDE",
+    "verdetto_breve": "Consigliato — Ottimo equilibrio tra facilità di vendita e guadagno",
+    "formato_consigliato": "VIDEO_POV_E_CAROSELLO_RIFATTO",
+    "etichetta_formato": "Video Breve 10s (Mani/Oggetto) + Carosello 4 Foto Rifatte",
+    "note_strategiche": [
+      "Oggetto visivo auto-esplicativo: chi guarda capisce subito a cosa serve senza dover vedere test sulla pelle."
+    ],
+    "variante_singola_bloccata_en": "USB smart coffee mug warmer coaster with constant temperature heating pad, automatic shut-off safety feature, minimalist white ceramic mug included, perfect for keeping tea and coffee hot at desk.",
+    "foto_aveva_bollini": false,
+    "fase_calendario": {
+      "codice": "NATALE_CONSEGNA_RAPIDA",
+      "titolo": "Regali di Natale (solo se arriva prima del 24 dicembre)",
+      "data_iso": "2026-12-13",
+      "istruzione": "Controlla la data 'Consegna entro' sullo screenshot: usa angolo regalo di Natale SOLO se arriva entro il 23 dicembre; se arriva dopo il 24 dicembre usa angolo Capodanno / auto-regalo."
+    },
+    "piano_creativo": null,
+    "risultati_tiktok": []
+  },
+  {
+    "id_prodotto": "mkt_1b7fe66477",
+    "creato_il": "2026-12-13T14:20:36",
+    "origine": "MERCATO_WEB_LIVE",
+    "note_utente": "Crea onde morbide naturali durante la notte senza rovinare i capelli con il calore, ideale per i look delle feste.",
+    "parole_ricerca_marketplace": "bigodini seta, heatless curls set",
+    "fonti_web": [
+      {
+        "titolo": "I prodotti più virali su TikTok da vendere nel 2026 - Shopify",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Xd3hCTHNUbDdjb0ZNUURsdW9CeWZtaVZpLVhGZlhUQk5MUTlZNjNZcENPSGhLTDNKcFZ5V1o2aG5XVXQyaXctRnowT2M0M3FycDJMTUxqOHVadXJ6NGFNUTJSek8?oc=5"
+      },
+      {
+        "titolo": "Oltre l’e-commerce tradizionale: con TikTok Shop crescono gli acquisti",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWlR5WEJobENUSW5ranRkZ0tJclFBVEp2MWlTU3ZHU3pDTDdXWGxWeU1YY3FIaVBRMzRCcllrYnQ5czNxQzZ0M040WWRsZXBqakFWWDNvaldyaktKVEd5NEs5bXpzWGhXZVRIT3BqREo1eTVOS0ZWd0VzQmF2QXlTNXZkMjJ5aVhHVmdTNFRwQlp2V3FPN09LR1N0SDd5WG5wTG9yOFdkM3FqUFl3U2c?oc=5"
+      },
+      {
+        "titolo": "TikTok Shop: il brico si venderà con i video? | TEN - DiyandGarden",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZ2dJYVFXU2N0cHRabVRLOFJlSnZNVC1DQkhFZkVNUW16UGdkckRsWUtvZUZ3NmJsbnlJbGZMYjRFTzZvMVFpdnZLX0cyU1BYWXRpaEloSlc4M3ZLekdib1B6TUxxUU5LSnhpdTA0aEZPQXJ5MTY5OGduVEZ3SEZncWxvSkpDTUVhUm1HOUhHbUlyNVU?oc=5"
+      },
+      {
+        "titolo": "Le origini di TikTok Shop - Giovani Reporter",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80MWxwSUZ4cWl2b3NUTmJZUVhrWFo3ZkV0MVpZTVNwbEhwUkdJZVJQSm1MS1ZzRzZaekl6WXFDOGxJYnFOX3ZxdV9DcEM2WjNqYUpPS2FIMDNHV2lVUG9nNVFSS04ydw?oc=5"
+      }
+    ],
+    "galleria_immagini": [],
+    "indice_foto_riferimento": 0,
+    "percorso_foto_riferimento": "",
+    "modello_analisi": "gemini-3.5-flash-lite",
+    "durata_analisi_sec": 2.41,
+    "nome_prodotto": "Set bigodini senza calore in pura seta",
+    "slug": "set-bigodini-senza-calore-in-pura-seta",
+    "venditore": "",
+    "categoria": "Beauty Tools",
+    "prezzo_visibile_eur": 14.9,
+    "prezzo_reale_eur": 14.9,
+    "era_coupon_benvenuto": false,
+    "commissione_eur": null,
+    "commissione_pct": null,
+    "vendite_per_100_eur": null,
+    "numero_pezzi": 1,
+    "voto_estetica_1_10": 8.4,
+    "vendite_lette": "",
+    "views_video_top": "",
+    "finestra_consegna": "Controlla data in app",
+    "campione_disponibile": false,
+    "spedizione_gratuita": false,
+    "tipo_dimostrazione": "OGGETTO_AUTOESPLICATIVO",
+    "fascia_economica": "PROFITTO_IDEALE",
+    "punteggio_profitto": 89,
+    "dettaglio_punteggio": {
+      "dimostrabilita_max40": 38,
+      "economico_max25": 21,
+      "tempismo_estetica_max20": 17,
+      "affidabilita_max15": 13
+    },
+    "semaforo": "VERDE",
+    "verdetto_breve": "Consigliato — Ottimo equilibrio tra facilità di vendita e guadagno",
+    "formato_consigliato": "VIDEO_POV_E_CAROSELLO_RIFATTO",
+    "etichetta_formato": "Video Breve 10s (Mani/Oggetto) + Carosello 4 Foto Rifatte",
+    "note_strategiche": [
+      "Oggetto visivo auto-esplicativo: chi guarda capisce subito a cosa serve senza dover vedere test sulla pelle."
+    ],
+    "variante_singola_bloccata_en": "Heatless curling rod headband made from soft mulberry silk in champagne color, including two matching scrunchies and a hair claw clip for effortless overnight wavy hairstyles without heat damage.",
+    "foto_aveva_bollini": false,
+    "fase_calendario": {
+      "codice": "NATALE_CONSEGNA_RAPIDA",
+      "titolo": "Regali di Natale (solo se arriva prima del 24 dicembre)",
+      "data_iso": "2026-12-13",
+      "istruzione": "Controlla la data 'Consegna entro' sullo screenshot: usa angolo regalo di Natale SOLO se arriva entro il 23 dicembre; se arriva dopo il 24 dicembre usa angolo Capodanno / auto-regalo."
+    },
+    "piano_creativo": null,
+    "risultati_tiktok": []
+  },
+  {
+    "id_prodotto": "mkt_08ed96abb9",
+    "creato_il": "2026-12-13T14:20:36",
+    "origine": "MERCATO_WEB_LIVE",
+    "note_utente": "Permette di sistemare i capelli in pochi minuti prima delle feste di Natale senza andare dal parrucchiere.",
+    "parole_ricerca_marketplace": "spazzola termica, piastra capelli portatile",
+    "fonti_web": [
+      {
+        "titolo": "I prodotti più virali su TikTok da vendere nel 2026 - Shopify",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Xd3hCTHNUbDdjb0ZNUURsdW9CeWZtaVZpLVhGZlhUQk5MUTlZNjNZcENPSGhLTDNKcFZ5V1o2aG5XVXQyaXctRnowT2M0M3FycDJMTUxqOHVadXJ6NGFNUTJSek8?oc=5"
+      },
+      {
+        "titolo": "Oltre l’e-commerce tradizionale: con TikTok Shop crescono gli acquisti",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWlR5WEJobENUSW5ranRkZ0tJclFBVEp2MWlTU3ZHU3pDTDdXWGxWeU1YY3FIaVBRMzRCcllrYnQ5czNxQzZ0M040WWRsZXBqakFWWDNvaldyaktKVEd5NEs5bXpzWGhXZVRIT3BqREo1eTVOS0ZWd0VzQmF2QXlTNXZkMjJ5aVhHVmdTNFRwQlp2V3FPN09LR1N0SDd5WG5wTG9yOFdkM3FqUFl3U2c?oc=5"
+      },
+      {
+        "titolo": "TikTok Shop: il brico si venderà con i video? | TEN - DiyandGarden",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZ2dJYVFXU2N0cHRabVRLOFJlSnZNVC1DQkhFZkVNUW16UGdkckRsWUtvZUZ3NmJsbnlJbGZMYjRFTzZvMVFpdnZLX0cyU1BYWXRpaEloSlc4M3ZLekdib1B6TUxxUU5LSnhpdTA0aEZPQXJ5MTY5OGduVEZ3SEZncWxvSkpDTUVhUm1HOUhHbUlyNVU?oc=5"
+      },
+      {
+        "titolo": "Le origini di TikTok Shop - Giovani Reporter",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80MWxwSUZ4cWl2b3NUTmJZUVhrWFo3ZkV0MVpZTVNwbEhwUkdJZVJQSm1MS1ZzRzZaekl6WXFDOGxJYnFOX3ZxdV9DcEM2WjNqYUpPS2FIMDNHV2lVUG9nNVFSS04ydw?oc=5"
+      }
+    ],
+    "galleria_immagini": [],
+    "indice_foto_riferimento": 0,
+    "percorso_foto_riferimento": "",
+    "modello_analisi": "gemini-3.5-flash-lite",
+    "durata_analisi_sec": 2.41,
+    "nome_prodotto": "Spazzola termica lisciante ionica portatile",
+    "slug": "spazzola-termica-lisciante-ionica-portatile",
+    "venditore": "",
+    "categoria": "Beauty Tools",
+    "prezzo_visibile_eur": 24.9,
+    "prezzo_reale_eur": 24.9,
+    "era_coupon_benvenuto": false,
+    "commissione_eur": null,
+    "commissione_pct": null,
+    "vendite_per_100_eur": null,
+    "numero_pezzi": 1,
+    "voto_estetica_1_10": 8.4,
+    "vendite_lette": "",
+    "views_video_top": "",
+    "finestra_consegna": "Controlla data in app",
+    "campione_disponibile": false,
+    "spedizione_gratuita": false,
+    "tipo_dimostrazione": "OGGETTO_AUTOESPLICATIVO",
+    "fascia_economica": "PROFITTO_IDEALE",
+    "punteggio_profitto": 89,
+    "dettaglio_punteggio": {
+      "dimostrabilita_max40": 38,
+      "economico_max25": 21,
+      "tempismo_estetica_max20": 17,
+      "affidabilita_max15": 13
+    },
+    "semaforo": "VERDE",
+    "verdetto_breve": "Consigliato — Ottimo equilibrio tra facilità di vendita e guadagno",
+    "formato_consigliato": "VIDEO_POV_E_CAROSELLO_RIFATTO",
+    "etichetta_formato": "Video Breve 10s (Mani/Oggetto) + Carosello 4 Foto Rifatte",
+    "note_strategiche": [
+      "Oggetto visivo auto-esplicativo: chi guarda capisce subito a cosa serve senza dover vedere test sulla pelle."
+    ],
+    "variante_singola_bloccata_en": "Compact portable ionic heated straightening brush in glossy pink finish with ceramic bristles, digital temperature display, anti-scald design, dual voltage plug, lightweight body designed for quick daily styling.",
+    "foto_aveva_bollini": false,
+    "fase_calendario": {
+      "codice": "NATALE_CONSEGNA_RAPIDA",
+      "titolo": "Regali di Natale (solo se arriva prima del 24 dicembre)",
+      "data_iso": "2026-12-13",
+      "istruzione": "Controlla la data 'Consegna entro' sullo screenshot: usa angolo regalo di Natale SOLO se arriva entro il 23 dicembre; se arriva dopo il 24 dicembre usa angolo Capodanno / auto-regalo."
+    },
+    "piano_creativo": null,
+    "risultati_tiktok": []
   }
 ]

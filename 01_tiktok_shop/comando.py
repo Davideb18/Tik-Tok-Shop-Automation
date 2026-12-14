@@ -6,7 +6,8 @@ Comandi:
   python3 01_tiktok_shop/comando.py verifica-gemini
   python3 01_tiktok_shop/comando.py stato
   python3 01_tiktok_shop/comando.py analizza-screenshot "/percorso/screenshot.jpg"
-  python3 01_tiktok_shop/comando.py cerca-trend --quanti 3
+  python3 01_tiktok_shop/comando.py cerca-mercato --quanti 4
+  python3 01_tiktok_shop/comando.py pulisci
   python3 01_tiktok_shop/comando.py test
 """
 

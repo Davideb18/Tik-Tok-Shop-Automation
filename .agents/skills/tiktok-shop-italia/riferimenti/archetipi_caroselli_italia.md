@@ -1,16 +1,13 @@
-# Archetipi Caroselli & Hook Italia (Donne 18-34)
+# Archetipi Caroselli & Hook Italia (Alto Swipe & Conversione)
 
-Adattato da `tomoyaf/tiktok-slideshow-skill` e `vargHQ/skills` per il pubblico femminile italiano 18-34 su TikTok Shop.
+## Regole Copy Nativo TikTok (Donne Italiane 18–34)
+1. **Slide 1 = Calamita Swipe (Loop Aperto)**: zero prodotto visibile, zero domande da televendita. Deve lasciare tensione aperta (`->`) che costringe lo swipe a Slide 2.
+2. **8–12 parole max per slide**: italiano parlato da ragazza di 22–26 anni, minuscolo naturale, stile grafico bianco con bordo nero (`Plus Jakarta Sans` 800, Safe Zone `x: 140..940` lontana dalle icone a destra e dal Carrello Arancione in basso).
+3. **Espressioni vietate**: `prezzo piccolissimo`, `mai più senza`, `giornate gelide`, `trovate tutto`, `ordina adesso`, `acquista ora`, `offerta imperdibile`, `la svolta perfetta`, `link in bio`, prezzi esatti al centesimo.
+4. **Titolo vs Descrizione separati**: Titolo post max `85` caratteri senza `#`; Descrizione separata con caption breve + 4–5 hashtag Italia.
 
-## Regole Testi TikTok Italia
-1. **Slide 1 mai pubblicitaria**: apri con una curiosità reale o un problema invernale/regalo, non con una scheda catalogo.
-2. **Massimo 12-16 parole per slide**: italiano colloquiale naturale, zero gergo da televendita.
-3. **Zero prezzi al centesimo nelle slide**: usa fasce sicure (`sotto i 20 euro`, `controlla l'offerta nel carrello`) per evitare violazioni *Misleading Price*.
-4. **Niente false recensioni d'uso prolungato** su contenuti AI: usa angoli onesti di scoperta, idea regalo o abbinamento.
-
-## I 5 Archetipi a Rotazione
-1. **`REGALO_FURBO_SOTTO_BUDGET`**: idee regalo beauty (solo se arriva entro il 23 dicembre; dopo il 16/12 sposta su auto-regalo).
-2. **`PROBLEMA_INVERNALE_SOLUZIONE`**: pelle secca dal freddo, labbra screpolate, capelli crespi.
-3. **`CONFRONTO_PROFUMERIA_VS_SHOP`**: estetica curata accessibile rispetto ai prezzi di profumeria.
-4. **`ROUTINE_SERALE_CLEAN_GIRL`**: routine serale veloce in ambiente casa caldo e naturale.
-5. **`GLAM_FESTE_E_CAPODANNO`**: prioritario dal 17 al 31 dicembre (look luminoso feste e Capodanno).
+## 4 Archetipi Hook a Rotazione (Anti-Duplicato)
+1. **`POV_PROBLEMA`**: situazione scomoda quotidiana su Slide 1 -> rivelazione oggetto reale su Slide 2 -> macro tattile su Slide 3 -> carrello su Slide 4.
+2. **`SCETTICA_RICREDUTA`**: scetticismo onesto (*"pensavo fosse inutile finché non l'ho visto dal vivo ->"*) -> prova materiale -> invito morbido al carrello.
+3. **`SOTTO_BUDGET`**: confronto anti-spreco (*"prima spendevo X€ per risolvere questo ->"*) -> alternativa sotto i `10€`/`20€`.
+4. **`REGALO_FURBO`**: idea regalo o auto-regalo che sembra costoso ma sta sotto budget (Natale solo se consegna <= 23 dic; poi Capodanno/inverno).

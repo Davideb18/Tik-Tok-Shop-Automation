@@ -1,11 +1,17 @@
-# Stato Avanzamento Progetto — TikTok Shop Studio v2.1
+# Stato Avanzamento Progetto — TikTok Shop Studio v2.2
 
 Ultimo aggiornamento: 2026-12-13
 
-## Completato (Studio v2.1)
-- [x] **Dashboard Semplificata in 3 Passi** (`01_tiktok_shop/interfaccia.html`): flusso lineare `Passo 1: Scegli Prodotto` -> `Passo 2: Crea Foto e Video` -> `Passo 3: Manda in Bozze TikTok`. Creazione volto ricorrente spostata in menu richiudibile opzionale dentro il Passo 2.
-- [x] **Realismo Foto Anti-AI + Mano Femminile POV** (`01_tiktok_shop/motore/generatore.py`): rimozione automatica dei cliché AI (`fairy lights`, `open notebook`, `handwritten`, `potted succulent`, `steaming mug`, `shallow depth of field`, `bokeh`, `golden hour`), imposizione fuoco profondo `f/2.4` 26mm iPhone con sfondo nitido, inquadratura casuale decentrata, singola mano femminile giovane (mai mani maschili rigide), Slide 3 macro su tessuto/materiale e copy italiano spontaneo non-televendita.
-- [x] **Tipografia Nativa TikTok + Filtro Sensore iPhone + Download `.ZIP` Unico** (`01_tiktok_shop/interfaccia.html`, `01_tiktok_shop/motore/consegna_e_risultati.py`): font `Plus Jakarta Sans` 800 bianco con contorno nero arrotondato `14px` e interlinea ariosa `88px` (senza targhette bianche separate), selettore stile/posizione, micro-grana sensore iPhone (`saturate(0.91) contrast(0.97)`), sincronizzazione automatica Canvas->Server e download `.ZIP` 1-click (`GET /api/studio/scarica-zip`) mai bloccato dal browser.
-- [x] **Invio Diretto nelle Bozze App TikTok (Zernio 0€/mese + Postiz + API TikTok)** (`01_tiktok_shop/motore/consegna_e_risultati.py`, `01_tiktok_shop/motore/pannello_web.py`): connettore primario gratuito **Zernio API v1** (`POST /media/presign` + `PUT` R2 + `POST /posts` con `tiktokSettings.draft: true`, `media_type: "photo"`/`"video"`, più verifica live `/api/consegna/verifica-zernio`), con fallback Postiz, Token TikTok e Telegram.
-- [x] **Ricerca Mercato Free-Tier Senza `HTTP 429`** (`01_tiktok_shop/motore/catalogo_prodotti.py`, `01_tiktok_shop/motore/gemini_api.py`): segnali live RSS Italia (`Google News` + `Google Trends`) + chiamata standard `usa_ricerca_google=False`.
-- [x] **Suite Test Automatici**: `13/13` test superati (`python3 01_tiktok_shop/comando.py test`).
+## Completato (Audit End-to-End Studio v2.2)
+- [x] **Igiene File & Zero Residui** (`catalogo_prodotti.py`, `pannello_web.py`, `gemini_api.py`, `ritaglio_foto.py`):
+  - Eliminati file multipli `sorgente_*`, file duplicati `.md`/`.json` in `pacchetti_pronti/` e cartella vuota `immagini/`: **1 prodotto = 1 solo `riferimento_principale.jpg`** leggero (`~100 KB`).
+  - Pulizia garantita `try ... finally:` di tutti i file in `upload_temp/`, rollback automatico se Gemini fallisce e comando `comando.py pulisci` automatico all'avvio.
+  - Ritaglio intelligente `ritaglia_foto_prodotto`: taglia solo screenshot app reali (`e_screenshot_app=True` o rapporto iPhone `>= 1.95`), senza mai mutilare foto `9:16` pulite.
+- [x] **Motore Hook ad Alto Swipe & Realismo Anti-AI** (`generatore.py`, `.agents/skills/tiktok-shop-italia/`):
+  - 5 archetipi Hook selezionabili nel Passo 2 (`AUTO`, `POV_PROBLEMA`, `SCETTICA_RICREDUTA`, `SOTTO_BUDGET`, `REGALO_FURBO`) con loop aperto (`->`) su Slide 1.
+  - Rimozione totale cliché AI/bokeh/negazioni e blocco POV mano femminile su Slide 4 + `_blinda_video_reale` dedicato per Video 10s su Google Flow.
+  - Verifica live reale su `gemini-3.5-flash-lite` completata con zero espressioni da televendita e zero duplicati.
+- [x] **Dashboard 3 Passi + Testi Editabili + Bozze TikTok Zernio 0€** (`interfaccia.html`, `consegna_e_risultati.py`):
+  - Titolo (`<= 85` char, zero `#`) e Descrizione modificabili in Passo 2 con auto-salvataggio prima dell'invio a Zernio (`tiktokSettings.draft: true`, `auto_add_music` opzionale), più caricamento foto reale diretto sulle idee di mercato e Safe Zone Canvas `800px` libera dalle icone TikTok.
+- [x] **Skill Globale Anti-Mockup & Audit End-to-End**: installata in `~/.gemini/config/skills/zero-mockup-end-to-end-audit/SKILL.md` per tutti i progetti futuri.
+- [x] **Suite Test Automatici**: `14/14` test superati (`python3 01_tiktok_shop/comando.py test`) con `0` file lasciati su disco.

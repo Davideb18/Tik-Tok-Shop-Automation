@@ -21,6 +21,7 @@ import urllib.parse
 from .catalogo_prodotti import (
     CARTELLA_PRODOTTI_MEDIA,
     aggiungi_prodotto_multifoto,
+    allega_foto_a_prodotto,
     cambia_foto_riferimento,
     carica_lezioni_conversione,
     cerca_opportunita_mercato_italia,
@@ -28,6 +29,7 @@ from .catalogo_prodotti import (
     importa_lista_classifica_da_screenshot,
     ottieni_classifica_prodotti,
     ottieni_prodotto,
+    pulisci_residui_orfani,
 )
 from .consegna_e_risultati import (
     aggiorna_chiavi_connettori,
@@ -42,7 +44,6 @@ from .consegna_e_risultati import (
 )
 from .gemini_api import (
     CARTELLA_DATI,
-    CARTELLA_IMMAGINI,
     CARTELLA_PACCHETTI,
     CARTELLA_SHOP,
     CARTELLA_UPLOAD_TEMP,
@@ -50,9 +51,10 @@ from .gemini_api import (
     assicura_cartelle,
     config,
     fase_calendario,
+    pulisci_file_temporanei,
     verifica_connessione_gemini,
 )
-from .generatore import genera_piano_studio
+from .generatore import aggiorna_testi_piano, genera_piano_studio
 from .libreria_avatar import (
     CARTELLA_FOTO_AVATAR,
     aggiungi_avatar_da_foto,
@@ -177,11 +179,10 @@ class GestorePannello(BaseHTTPRequestHandler):
                 CARTELLA_DATI.resolve(),
                 CARTELLA_PRODOTTI_MEDIA.resolve(),
                 CARTELLA_FOTO_AVATAR.resolve(),
-                CARTELLA_IMMAGINI.resolve(),
-                CARTELLA_UPLOAD_TEMP.resolve(),
                 CARTELLA_PACCHETTI.resolve(),
             )
-            if not any(str(richiesto).startswith(str(r)) for r in radici_ok) or not richiesto.is_file():
+            autorizzato = any(richiesto == r or r in richiesto.parents for r in radici_ok)
+            if not autorizzato or not richiesto.is_file():
                 self._json({"errore": "File non autorizzato."}, HTTPStatus.FORBIDDEN)
                 return
             dati = richiesto.read_bytes()
@@ -208,29 +209,53 @@ class GestorePannello(BaseHTTPRequestHandler):
             if rotta == "/api/prodotti/aggiungi":
                 lista_img = dati.get("immagini") or []
                 percorsi: List[Path] = []
-                for voce in lista_img[:10]:
-                    if isinstance(voce, dict) and voce.get("base64"):
-                        percorsi.append(self._salva_b64_temp(str(voce["base64"]), str(voce.get("nome") or "foto.jpg")))
-                    elif isinstance(voce, str) and voce.strip():
-                        percorsi.append(self._salva_b64_temp(voce))
-                prod = aggiungi_prodotto_multifoto(
-                    percorsi_immagini=percorsi,
-                    note_utente=str(dati.get("note_utente") or ""),
-                    dati_manuali=dati.get("dati_manuali") if isinstance(dati.get("dati_manuali"), dict) else None,
-                )
-                casting = scegli_casting_per_prodotto(prod)
-                self._json({"prodotto": prod, "casting": casting, "classifica": ottieni_classifica_prodotti()})
+                try:
+                    for voce in lista_img[:10]:
+                        if isinstance(voce, dict) and voce.get("base64"):
+                            percorsi.append(self._salva_b64_temp(str(voce["base64"]), str(voce.get("nome") or "foto.jpg")))
+                        elif isinstance(voce, str) and voce.strip():
+                            percorsi.append(self._salva_b64_temp(voce))
+                    prod = aggiungi_prodotto_multifoto(
+                        percorsi_immagini=percorsi,
+                        note_utente=str(dati.get("note_utente") or ""),
+                        dati_manuali=dati.get("dati_manuali") if isinstance(dati.get("dati_manuali"), dict) else None,
+                    )
+                    casting = scegli_casting_per_prodotto(prod)
+                    self._json({"prodotto": prod, "casting": casting, "classifica": ottieni_classifica_prodotti()})
+                finally:
+                    for p in percorsi:
+                        p.unlink(missing_ok=True)
+                return
+
+            if rotta == "/api/prodotti/allega-foto":
+                id_p = str(dati.get("id_prodotto") or "").strip()
+                lista_img = dati.get("immagini") or []
+                percorsi = []
+                try:
+                    for voce in lista_img[:6]:
+                        if isinstance(voce, dict) and voce.get("base64"):
+                            percorsi.append(self._salva_b64_temp(str(voce["base64"]), str(voce.get("nome") or "foto.jpg")))
+                    prod = allega_foto_a_prodotto(id_p, percorsi)
+                    self._json({"prodotto": prod, "classifica": ottieni_classifica_prodotti()})
+                finally:
+                    for p in percorsi:
+                        p.unlink(missing_ok=True)
                 return
 
             if rotta == "/api/prodotti/importa-lista":
                 lista_img = dati.get("immagini") or []
-                percorsi = [
-                    self._salva_b64_temp(str(v["base64"]), str(v.get("nome") or "lista.jpg"))
-                    for v in lista_img[:4]
-                    if isinstance(v, dict) and v.get("base64")
-                ]
-                estratti = importa_lista_classifica_da_screenshot(percorsi)
-                self._json({"estratti": len(estratti), "classifica": ottieni_classifica_prodotti()})
+                percorsi = []
+                try:
+                    percorsi = [
+                        self._salva_b64_temp(str(v["base64"]), str(v.get("nome") or "lista.jpg"))
+                        for v in lista_img[:4]
+                        if isinstance(v, dict) and v.get("base64")
+                    ]
+                    estratti = importa_lista_classifica_da_screenshot(percorsi)
+                    self._json({"estratti": len(estratti), "classifica": ottieni_classifica_prodotti()})
+                finally:
+                    for p in percorsi:
+                        p.unlink(missing_ok=True)
                 return
 
             if rotta == "/api/prodotti/cerca-mercato":
@@ -255,6 +280,17 @@ class GestorePannello(BaseHTTPRequestHandler):
                     id_prodotto=id_p,
                     id_avatar_forzato=str(dati.get("id_avatar") or ""),
                     angolo_utente=str(dati.get("angolo_utente") or ""),
+                )
+                self._json({"prodotto": ottieni_prodotto(id_p), "piano": piano})
+                return
+
+            if rotta == "/api/studio/aggiorna-testi":
+                id_p = str(dati.get("id_prodotto") or "").strip()
+                piano = aggiorna_testi_piano(
+                    id_prodotto=id_p,
+                    titolo_post_it=dati.get("titolo_post_it"),
+                    caption_pronta_it=dati.get("caption_pronta_it"),
+                    hashtag_italia=dati.get("hashtag_italia"),
                 )
                 self._json({"prodotto": ottieni_prodotto(id_p), "piano": piano})
                 return
@@ -301,12 +337,15 @@ class GestorePannello(BaseHTTPRequestHandler):
                     self._json({"errore": "Carica la foto dell'avatar."}, HTTPStatus.BAD_REQUEST)
                     return
                 tmp = self._salva_b64_temp(b64, str(dati.get("nome_file") or "avatar.jpg"))
-                nuovo = aggiungi_avatar_da_foto(
-                    percorso_foto=tmp,
-                    nome=str(dati.get("nome") or ""),
-                    note_stile=str(dati.get("note_stile") or ""),
-                )
-                self._json({"avatar_creato": nuovo, "avatar": carica_libreria_avatar()})
+                try:
+                    nuovo = aggiungi_avatar_da_foto(
+                        percorso_foto=tmp,
+                        nome=str(dati.get("nome") or ""),
+                        note_stile=str(dati.get("note_stile") or ""),
+                    )
+                    self._json({"avatar_creato": nuovo, "avatar": carica_libreria_avatar()})
+                finally:
+                    tmp.unlink(missing_ok=True)
                 return
 
             if rotta == "/api/avatar/elimina":
@@ -325,8 +364,11 @@ class GestorePannello(BaseHTTPRequestHandler):
                     self._json({"errore": "Carica lo screenshot delle statistiche."}, HTTPStatus.BAD_REQUEST)
                     return
                 tmp = self._salva_b64_temp(b64, "statistiche.jpg")
-                voce = importa_screenshot_statistiche(tmp, id_prodotto=str(dati.get("id_prodotto") or ""))
-                self._json({"risultato": voce, "classifica": ottieni_classifica_prodotti()})
+                try:
+                    voce = importa_screenshot_statistiche(tmp, id_prodotto=str(dati.get("id_prodotto") or ""))
+                    self._json({"risultato": voce, "classifica": ottieni_classifica_prodotti()})
+                finally:
+                    tmp.unlink(missing_ok=True)
                 return
 
             if rotta == "/api/connettori/salva":
@@ -354,6 +396,8 @@ def _apri_porta(porta_base: int = 8080) -> Tuple[int, ServerRiusabile]:
 
 def avvia_pannello(porta: int = 8080) -> None:
     assicura_cartelle()
+    pulisci_file_temporanei()
+    pulisci_residui_orfani()
     porta_attiva, srv = _apri_porta(porta)
     print("===============================================================")
     print(f"  TIKTOK SHOP STUDIO ATTIVO: http://127.0.0.1:{porta_attiva}")

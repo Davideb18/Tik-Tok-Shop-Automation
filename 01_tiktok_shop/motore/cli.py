@@ -8,10 +8,13 @@ from pathlib import Path
 import sys
 from typing import List, Optional
 
-from .catalogo_prodotti import cerca_opportunita_mercato_italia, ottieni_classifica_prodotti
+from .catalogo_prodotti import (
+    cerca_opportunita_mercato_italia,
+    ottieni_classifica_prodotti,
+    pulisci_residui_orfani,
+)
 from .consegna_e_risultati import stato_connettori
-from .gemini_api import ErroreGemini, fase_calendario, verifica_connessione_gemini
-from .generatore import analizza_screenshot_rapido_cli
+from .gemini_api import ErroreGemini, fase_calendario, pulisci_file_temporanei, verifica_connessione_gemini
 from .libreria_avatar import carica_libreria_avatar
 
 
@@ -28,6 +31,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     p_mkt = sub.add_parser("cerca-mercato", help="Trova nuovi prodotti solidi ad alta conversione in Italia.")
     p_mkt.add_argument("--quanti", type=int, default=4)
+
+    sub.add_parser("pulisci", help="Rimuove file temporanei ed eventuali residui orfani non più nel catalogo.")
 
     args = parser.parse_args(argv)
     try:
@@ -69,6 +74,12 @@ def main(argv: Optional[List[str]] = None) -> int:
 
         if args.cmd == "cerca-mercato":
             print(json.dumps(cerca_opportunita_mercato_italia(quanti=args.quanti), indent=2, ensure_ascii=False))
+            return 0
+
+        if args.cmd == "pulisci":
+            tmp_n = pulisci_file_temporanei()
+            orf = pulisci_residui_orfani()
+            print(json.dumps({"file_temp_rimossi": tmp_n, **orf}, indent=2, ensure_ascii=False))
             return 0
 
     except ErroreGemini as exc:
